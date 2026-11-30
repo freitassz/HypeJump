@@ -9,7 +9,7 @@ Decidido pelo autor: antes de fazer mais bosses, a fase 1 vira o **pedaço model
 2. Ligar o Carneiro ao fim da fase 1: **feito**, aguardando teste.
 3. **Notas por fase** (S, A, B, C): **feitas**, aguardando teste.
 4. Polir o trajeto e os combates da fase 1.
-5. **Visual** (aprovado para implementar; sprites só quando o autor pedir).
+5. **Visual** (em andamento; sprites só quando o autor pedir). Paleta escolhida: **A, Amanhecer**, aplicada na fase 1 e na arena do Carneiro, aguardando teste. Cenário de ilhas no céu com nuvens em camadas **feito**, aguardando teste. Depois: (b) movimento com estilo (lenço, rastro, mundo reagindo ao Hype), (c) interface e menu com a mesma identidade, (d) sprites.
 6. **Música em camadas**: ganha instrumentos conforme a fase avança (áudio só quando o autor pedir).
 7. Testes com pessoas de fora e material de divulgação (a jogabilidade precisa chamar atenção sozinha).
 
@@ -56,6 +56,11 @@ O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carn
   - Ataques sorteados pela distância, sem repetir o anterior; no máximo 2 seguidos sem investida.
 - Peças: `break_pillar.gd`/`.tscn`, `boss_rock.gd` (projétil com `deflect()`; katana, onda e Hyper Jump devolvem em vez de destruir; `Combat.projectile_deflected`, +8 de Hype), `shockwave.gd`, `stampede_lamb.gd`. O que o boss cria fica no grupo `boss_hazards` e some ao reiniciar. `Ram.arena_rect` precisa bater com a arena.
 - Volta rápida: `ArenaZone.instant_retry` + `retry_offset`; morrer reaparece dentro da arena e a luta recomeça.
+
+## Visual: como está feito
+- `LevelTheme` (`scripts/systems/level_theme.gd`): nó `Theme`, **primeiro filho** da fase. Pinta cenário, personagem, inimigos, efeitos, HUD e o que nasce durante o jogo (`node_added`). Cores em `@export`; os padrões são o Amanhecer. Fases sem o nó mantêm as cores antigas (2 e 3).
+- Ao criar algo novo com cor própria, expor a cor e tratá-la no tema.
+- `SkyScenery` (`sky_scenery.gd`), criado pelo tema em três camadas: fundo (nuvens com paralaxe e laterais das ilhas, a partir dos retângulos de chão e parede), marcas no chão e profundezas (nuvens recortadas dentro dos buracos, face do abismo). Lê os filhos diretos da fase: nós `Floor*`, `wall.gd` e `hole.gd`. Paredes ganharam `face_color`. Custo medido: ~3 ms por quadro no pior ponto.
 
 ## Notas: como estão feitas
 - `LevelStats` soma 100 pontos: Tempo 25 (cheio até 65% do tempo alvo, zero em 130%), Mortes 25 (−10 cada), Dano 20 (−3 por golpe), Estilo 20 (70% por 5 tipos de golpe diferentes, devolver projétil conta; 30% por 3 abates no ar), Abates 10. S ≥ 85 e sem morrer; A ≥ 70; B ≥ 50; senão C. Tudo em `@export` no nó `Stats` de cada fase.

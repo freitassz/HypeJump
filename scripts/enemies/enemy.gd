@@ -8,6 +8,9 @@ const HOLE_MASK: int = 1 << 5
 const WALL_MASK: int = 1
 
 @export var max_health: int = 3
+## Cor do piscar ao apanhar e ao avisar um ataque.
+@export var flash_color: Color = Color.WHITE
+@export var warn_color: Color = Color(1.0, 0.95, 0.5)
 ## Pontos que vale ao ser abatido.
 @export var score_value: int = 100
 ## Raio usado nos acertos.
@@ -166,7 +169,7 @@ func _physics_process(delta: float) -> void:
 		health = 0
 		_die(true)
 	_visual.position.y = move_toward(_visual.position.y, -height, 220.0 * delta)
-	_body.color = Color.WHITE if _flash_left > 0.0 else _current_color()
+	_body.color = flash_color if _flash_left > 0.0 else _current_color()
 
 
 ## Voando por conta própria: não cai em buracos.

@@ -14,6 +14,7 @@ extends Enemy
 ## A cada tantos tiros vem um leque (0 desliga).
 @export var spread_every: int = 3
 @export var spread_degrees: float = 18.0
+@export var spread_warn_color: Color = Color(1.0, 0.6, 0.15)
 ## Player mais perto que isto faz o atirador saltar para longe.
 @export var panic_distance: float = 45.0
 @export var hop_speed: float = 190.0
@@ -129,6 +130,6 @@ func _current_color() -> Color:
 	if _shot_left <= windup_time and fmod(_shot_left, 0.14) > 0.07:
 		# O leque avisa em outra cor.
 		if spread_every > 0 and (_shots + 1) % spread_every == 0:
-			return Color(1.0, 0.6, 0.15)
-		return Color(1.0, 0.95, 0.5)
+			return spread_warn_color
+		return warn_color
 	return _body_color

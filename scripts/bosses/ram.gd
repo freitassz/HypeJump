@@ -76,6 +76,7 @@ const SPIKES := preload("res://scenes/objects/spikes.tscn")
 @export var phase_colors: Array[Color] = [Color(0.78, 0.7, 0.62), Color(0.9, 0.6, 0.35), Color(0.95, 0.35, 0.25)]
 @export var telegraph_color: Color = Color(1.0, 0.45, 0.3, 0.45)
 @export var curve_color: Color = Color(0.75, 0.5, 1.0, 0.7)
+@export var dust_color: Color = Color(0.85, 0.85, 0.95)
 
 var mode: Mode = Mode.STALK
 var phase: int = 1
@@ -294,7 +295,7 @@ func _head_on_collider() -> Object:
 func _crash(wall: Object) -> void:
 	_shake(0.9)
 	Effects.burst(get_parent(), global_position + _charge_direction * radius,
-			Color(0.85, 0.85, 0.95), 18, 110.0, -_charge_direction, 80.0, 0.35, 2.0)
+			dust_color, 18, 110.0, -_charge_direction, 80.0, 0.35, 2.0)
 	var pillar := wall as BreakPillar
 	_charges_left -= 1
 	if pillar:
@@ -355,7 +356,7 @@ func _process_leap(delta: float, player: Player) -> void:
 		get_parent().add_child(wave)
 		wave.global_position = global_position
 		_shake(0.8)
-		Effects.burst(get_parent(), global_position, Color(0.85, 0.85, 0.95), 24, 100.0)
+		Effects.burst(get_parent(), global_position, dust_color, 24, 100.0)
 		_set_mode(Mode.REST, rest_time + 0.2)
 
 
@@ -538,7 +539,7 @@ func _die(fell: bool = false) -> void:
 func _current_color() -> Color:
 	var blinking := mode == Mode.WINDUP or mode == Mode.STOMP or mode == Mode.STAMPEDE or mode == Mode.ROAR
 	if blinking and fmod(_mode_left, 0.14) > 0.07:
-		return Color(1.0, 0.95, 0.5)
+		return warn_color
 	var color: Color = phase_colors[phase - 1]
 	# Claro quando dá para bater.
 	return color.lightened(0.35) if mode == Mode.STUNNED else color

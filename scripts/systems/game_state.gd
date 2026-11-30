@@ -12,7 +12,7 @@ const STAGES: Array[Dictionary] = [
 		"name": "Planície",
 		"scene": "res://scenes/levels/level_1.tscn",
 		"description": "Chefe: Carneiro",
-		"color": Color(0.2, 0.26, 0.45),
+		"color": Color(0.84, 0.52, 0.6),
 	},
 	{
 		"name": "Abismo",

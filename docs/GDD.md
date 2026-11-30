@@ -95,6 +95,9 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 ## Pontos
 Valores iniciais, a ajustar: abater inimigo (corredor 100, atirador 150), +50 se estiver no ar. No fim da fase, bônus por tempo (10 por segundo abaixo do tempo alvo) e por não morrer (500). Servirão de moeda na loja. Morrer não tira pontos.
 
+## Direção visual (decidida para a Planície)
+**Amanhecer**: céu rosado (#f6c9c4), chão creme (#fff4ea), paredes lilás, buracos roxos (o céu lá embaixo), personagem roxo-escuro (#3b2f6b) e turquesa (#1fbfae) para tudo que é do jogador. **Rosa-avermelhado (#e0245e) é só perigo.** Ideia: cada fase num horário do dia (crepúsculo na fase 3).
+
 ## Notas por fase (decidido)
 Cada fase termina com uma nota (S, A, B, C) para dar motivo de repetir jogando com estilo. Valem tempo, não morrer, não apanhar, variar golpes, matar no ar e derrotar todos; S exige não morrer (números a ajustar, ver `ESTADO.md`).
 

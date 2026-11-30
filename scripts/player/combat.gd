@@ -32,6 +32,13 @@ signal projectile_deflected(at: Vector2)
 @export var knockback: float = 90.0
 @export var finisher_knockback: float = 200.0
 
+@export_group("Cores")
+@export var slash_color: Color = Color(1.0, 1.0, 1.0, 0.75)
+@export var finisher_color: Color = Color(1.0, 0.85, 0.35, 0.85)
+@export var launch_color: Color = Color(0.5, 1.0, 0.9, 0.85)
+@export var kunai_color: Color = Color(0.85, 0.95, 1.0)
+@export var wave_color: Color = Color(0.6, 1.0, 1.0, 0.9)
+
 @export_group("Golpe para cima")
 ## Diferença máxima entre apertar pulo e ataque.
 @export var launch_window: float = 0.07
@@ -287,6 +294,7 @@ func _process_special(delta: float) -> bool:
 func _fire_wave() -> void:
 	_wave_left = wave_cooldown
 	var wave := SlashWave.new()
+	wave.color = wave_color
 	wave.direction = get_aim_direction(assist_range)
 	wave.speed = wave_speed
 	wave.max_distance = wave_range
@@ -466,6 +474,7 @@ func _throw_kunai() -> void:
 	kunai.direction = get_aim_direction(assist_range)
 	kunai.speed = kunai_speed
 	kunai.damage = kunai_damage
+	kunai.color = kunai_color
 	kunai.knockback = kunai_knockback
 	kunai.hit_enemy.connect(func(enemy: Enemy) -> void: hit_landed.emit(enemy, HitKind.KUNAI))
 	var world := _player.get_parent()
@@ -514,11 +523,11 @@ func _draw_slash() -> void:
 	slash.polygon = points
 	slash.rotation = aim.angle()
 	if launching:
-		slash.color = Color(0.5, 1.0, 0.9, 0.85)
+		slash.color = launch_color
 	elif combo_step == 2:
-		slash.color = Color(1.0, 0.85, 0.35, 0.85)
+		slash.color = finisher_color
 	else:
-		slash.color = Color(1.0, 1.0, 1.0, 0.75)
+		slash.color = slash_color
 	_player.get_node("Visual").add_child(slash)
 	var tween := slash.create_tween()
 	if launching:

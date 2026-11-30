@@ -8,6 +8,7 @@ extends Control
 @export var enraged_color: Color = Color(1.0, 0.65, 0.2)
 @export var empty_color: Color = Color(0.1, 0.1, 0.2, 0.75)
 @export var outline_color: Color = Color(1.0, 1.0, 1.0, 0.8)
+@export var text_color: Color = Color.WHITE
 
 var _boss: Boss
 
@@ -36,4 +37,4 @@ func _draw() -> void:
 		draw_line(Vector2(x, origin.y), Vector2(x, origin.y + bar_height), outline_color, 1.0)
 	draw_rect(rect, outline_color, false, 1.0)
 	draw_string(get_theme_default_font(), origin + Vector2(0, -2), _boss.boss_name,
-			HORIZONTAL_ALIGNMENT_CENTER, bar_width, 8)
+			HORIZONTAL_ALIGNMENT_CENTER, bar_width, 8, text_color)

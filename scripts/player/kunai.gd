@@ -10,13 +10,14 @@ var damage: int = 1
 var knockback: float = 80.0
 var lifetime: float = 0.6
 var hit_radius: float = 4.0
+var color: Color = Color(0.85, 0.95, 1.0)
 
 
 func _ready() -> void:
 	rotation = direction.angle()
 	var blade := Polygon2D.new()
 	blade.polygon = PackedVector2Array([Vector2(6, 0), Vector2(-2, -3), Vector2(-5, 0), Vector2(-2, 3)])
-	blade.color = Color(0.85, 0.95, 1.0)
+	blade.color = color
 	add_child(blade)
 
 

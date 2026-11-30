@@ -97,5 +97,5 @@ func _on_interrupted() -> void:
 
 func _current_color() -> Color:
 	if mode == Mode.WINDUP and fmod(_mode_left, 0.14) > 0.07:
-		return Color(1.0, 0.95, 0.5)
+		return warn_color
 	return _body_color

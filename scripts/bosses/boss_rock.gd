@@ -10,6 +10,7 @@ var damage: int = 2
 var lifetime: float = 5.0
 var radius: float = 5.0
 var color: Color = Color(0.9, 0.82, 0.55)
+var deflected_color: Color = Color.WHITE
 ## Boss que recebe a pedra devolvida.
 var target: Boss
 var deflected: bool = false
@@ -35,7 +36,7 @@ func deflect() -> void:
 	deflected = true
 	lifetime = 3.0
 	remove_from_group("enemy_projectiles")
-	(get_child(0) as Polygon2D).color = Color.WHITE
+	(get_child(0) as Polygon2D).color = deflected_color
 
 
 func _physics_process(delta: float) -> void:
@@ -57,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	if deflected:
 		if global_position.distance_to(target.global_position) <= target.radius + radius:
 			target.damage_direct(damage, direction)
-			Effects.burst(get_parent(), global_position, color, 10, 100.0)
+			Effects.burst(get_parent(), global_position, deflected_color, 10, 100.0)
 			queue_free()
 		return
 	var player := get_tree().get_first_node_in_group("player") as Player

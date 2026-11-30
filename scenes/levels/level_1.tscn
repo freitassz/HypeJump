@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
@@ -16,8 +16,12 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="e_shield"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/break_pillar.tscn" id="pillar"]
+[ext_resource type="Script" path="res://scripts/systems/level_theme.gd" id="theme"]
 
 [node name="Level1" type="Node2D"]
+
+[node name="Theme" type="Node" parent="."]
+script = ExtResource("theme")
 
 [node name="FloorRun" type="Polygon2D" parent="."]
 color = Color(0.2, 0.26, 0.45, 1)

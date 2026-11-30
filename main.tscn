@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ce6jdfsqtl7yg"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="1"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=778306222]
 
-[node name="MainMenu" parent="." instance=ExtResource("1")]
+[node name="MainMenu" parent="." unique_id=1015579708 instance=ExtResource("1")]

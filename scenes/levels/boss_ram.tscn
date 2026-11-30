@@ -10,8 +10,12 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
 [ext_resource type="Script" uid="uid://dsouy1sm4kxp7" path="res://scripts/systems/level_stats.gd" id="stats"]
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/systems/level_theme.gd" id="theme"]
 
 [node name="BossRam" type="Node2D" unique_id=643754869]
+
+[node name="Theme" type="Node" parent="."]
+script = ExtResource("theme")
 
 [node name="FloorEntry" type="Polygon2D" parent="." unique_id=401238872]
 color = Color(0.2, 0.26, 0.45, 1)

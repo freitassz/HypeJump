@@ -83,6 +83,14 @@ const HOLE_MASK: int = 1 << 5
 ## Tempo no ar que resta depois de um dash saindo da parede.
 @export var wall_dash_air_time: float = 0.15
 
+@export_group("Cores de estado")
+@export var wall_color: Color = Color(1.0, 0.85, 0.3)
+@export var dash_color: Color = Color.WHITE
+## Sem o dash aéreo.
+@export var spent_color: Color = Color(0.45, 0.65, 1.0)
+## Cor do rastro; transparente usa a cor do corpo.
+@export var trail_color: Color = Color(0, 0, 0, 0)
+
 @export_group("Rastro")
 ## Distância entre as cópias (o corpo tem 12 px).
 @export var trail_spacing: float = 18.0
@@ -735,11 +743,11 @@ func _update_visual(delta: float) -> void:
 
 	# Cor indica o estado: grudado, em dash ou sem dash aéreo.
 	if state == State.WALL:
-		_body.color = Color(1.0, 0.85, 0.3)
+		_body.color = wall_color
 	elif state == State.DASH:
-		_body.color = Color.WHITE
+		_body.color = dash_color
 	elif not can_air_dash:
-		_body.color = Color(0.45, 0.65, 1.0)
+		_body.color = spent_color
 	else:
 		_body.color = _body_color
 
@@ -758,7 +766,7 @@ func _update_trail() -> void:
 func _spawn_ghost(point: Vector2) -> void:
 	var ghost := Polygon2D.new()
 	ghost.polygon = _body.polygon
-	ghost.color = _body.color
+	ghost.color = trail_color if trail_color.a > 0.0 else _body.color
 	ghost.modulate.a = trail_alpha
 	ghost.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	ghost.add_to_group("trail")
