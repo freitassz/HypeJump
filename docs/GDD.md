@@ -32,18 +32,19 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 ## Movimento (núcleo)
 - Aceleração/desaceleração suaves, velocidade alta.
 - **Dash** curto com cooldown mínimo; pode ser encadeado ao ataque.
-- **Pulo/salto sobre buracos** (top-down: "hop" com sombra) com **coyote time** e **jump buffer**.
+- **Pulo/salto: EM ABERTO** (como funciona em top-down). Candidatos: (A) hop com altura falsa e sombra, (B) dash que cobre buracos, (C) eixo Z real com plataformas elevadas. Coyote time e jump buffer valem para qualquer um.
 - Buracos: cair = respawn imediato no último ponto seguro (dano leve ou nenhum).
 - Momentum: manter velocidade enche o **Hype** (ver abaixo).
 
 ## Combate
-- **Nunca para o personagem**: ataque é executado em movimento, com mira automática/assistida.
+- **Nunca para o personagem**: ataque é executado em movimento.
+- **Mira: EM ABERTO** (mira assistida não confirmada). Opções a testar no protótipo: direção do movimento, mouse/analógico direito, assistência leve opcional.
 - Dash-attack: dar dash atravessando inimigo causa dano.
 - Armas desbloqueáveis (ex.: espada curta, rajada, boomerang) trocam o estilo.
 - Poderes extras com recarga, ligados ao Hype.
 
 ## Hype (recurso)
-Barra que sobe ao se mover rápido, atacar encadeado e desviar. Aumenta velocidade/dano e alimenta poderes. Cai se ficar parado.
+**Decidido.** Barra que sobe ao se mover rápido, atacar encadeado e desviar. Aumenta velocidade/dano e alimenta poderes. Cai se ficar parado.
 
 ## Dificuldade adaptativa (sem punição)
 - Respawn instantâneo, checkpoints frequentes.
