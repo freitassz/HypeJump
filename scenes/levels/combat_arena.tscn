@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/runner.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="6"]
+
+[node name="CombatArena" type="Node2D"]
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.2, 0.26, 0.45, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Hole" parent="." instance=ExtResource("2")]
+position = Vector2(360, 180)
+size = Vector2(64, 112)
+
+[node name="WallTop" parent="." instance=ExtResource("1")]
+position = Vector2(320, -8)
+size = Vector2(672, 16)
+
+[node name="WallBottom" parent="." instance=ExtResource("1")]
+position = Vector2(320, 368)
+size = Vector2(672, 16)
+
+[node name="WallLeft" parent="." instance=ExtResource("1")]
+position = Vector2(-8, 180)
+size = Vector2(16, 360)
+
+[node name="WallRight" parent="." instance=ExtResource("1")]
+position = Vector2(648, 180)
+size = Vector2(16, 360)
+
+[node name="Pillar" parent="." instance=ExtResource("1")]
+position = Vector2(180, 90)
+size = Vector2(16, 64)
+
+[node name="Player" parent="." instance=ExtResource("3")]
+position = Vector2(70, 180)
+
+[node name="RunnerA" parent="." instance=ExtResource("5")]
+position = Vector2(280, 180)
+
+[node name="RunnerB" parent="." instance=ExtResource("5")]
+position = Vector2(470, 290)
+
+[node name="ShooterA" parent="." instance=ExtResource("6")]
+position = Vector2(540, 80)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="DebugLabel" type="Label" parent="HUD" node_paths=PackedStringArray("player")]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 316.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+script = ExtResource("4")
+player = NodePath("../../Player")

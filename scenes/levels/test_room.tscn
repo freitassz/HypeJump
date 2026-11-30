@@ -1,0 +1,70 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="4"]
+
+[node name="TestRoom" type="Node2D"]
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.2, 0.26, 0.45, 1)
+polygon = PackedVector2Array(0, 0, 1056, 0, 1056, 320, 0, 320)
+
+[node name="HoleNarrow" parent="." instance=ExtResource("2")]
+position = Vector2(256, 160)
+size = Vector2(32, 320)
+
+[node name="HoleWide" parent="." instance=ExtResource("2")]
+position = Vector2(536, 160)
+size = Vector2(112, 320)
+
+[node name="HoleHuge" parent="." instance=ExtResource("2")]
+position = Vector2(816, 160)
+size = Vector2(192, 320)
+
+[node name="WallTop" parent="." instance=ExtResource("1")]
+position = Vector2(528, -8)
+size = Vector2(1088, 16)
+
+[node name="WallBottom" parent="." instance=ExtResource("1")]
+position = Vector2(528, 328)
+size = Vector2(1088, 16)
+
+[node name="WallLeft" parent="." instance=ExtResource("1")]
+position = Vector2(-8, 160)
+size = Vector2(16, 320)
+
+[node name="WallRight" parent="." instance=ExtResource("1")]
+position = Vector2(1064, 160)
+size = Vector2(16, 320)
+
+[node name="PracticeWall" parent="." instance=ExtResource("1")]
+position = Vector2(150, 90)
+size = Vector2(16, 64)
+
+[node name="PillarWide" parent="." instance=ExtResource("1")]
+position = Vector2(540, 70)
+size = Vector2(16, 64)
+
+[node name="PillarHugeA" parent="." instance=ExtResource("1")]
+position = Vector2(790, 220)
+size = Vector2(16, 64)
+
+[node name="PillarHugeB" parent="." instance=ExtResource("1")]
+position = Vector2(860, 120)
+size = Vector2(16, 64)
+
+[node name="Player" parent="." instance=ExtResource("3")]
+position = Vector2(80, 160)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="DebugLabel" type="Label" parent="HUD" node_paths=PackedStringArray("player")]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 316.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+script = ExtResource("4")
+player = NodePath("../../Player")

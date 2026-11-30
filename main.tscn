@@ -1,4 +1,6 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/combat_arena.tscn" id="1"]
 
 [node name="Main" type="Node2D"]
 
@@ -13,3 +15,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.07, 0.1, 0.22, 1)
+
+[node name="Level" parent="." instance=ExtResource("1")]

@@ -26,23 +26,43 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 | Mover | WASD / setas | Analógico esquerdo |
 | Pulo | Espaço | A |
 | Dash | Shift | B / RB |
-| Atacar | Clique esquerdo | X |
+| Freio rápido | Ctrl / C | LB / LT |
+| Katana | Clique esquerdo | X |
+| Kunai | Clique direito | RT |
+| Golpe para cima | Pulo + katana juntos | A + X |
 | Mirar | Mouse | Analógico direito |
 | Poder especial | K | Y |
 
 ## Movimento (núcleo)
-- Aceleração/desaceleração suaves, velocidade alta.
-- **Dash** curto com cooldown mínimo; pode ser encadeado ao ataque.
-- **Pulo (botão separado do dash)** — **decidido**: hop com altura falsa e sombra. Cruza buracos e obstáculos baixos, com coyote time e jump buffer.
-- Buracos: cair = respawn imediato no último ponto seguro (dano leve ou nenhum).
+- Sensação estilo Celeste: resposta rápida, com **momentum**. O embalo ganho no dash ou no wall jump decai devagar.
+- **Freio rápido** (botão próprio) zera o embalo.
+- **Parede**: é **escorregadia**. Gruda só quem chega **de frente**: o pulo termina de subir e o personagem escorrega devagar para baixo. Na diagonal, paralelo ou pulando já encostado, o pulo é normal, desliza pela parede e desce mais devagar.
+- **Wall jump**: grudado, o botão de pulo sai da parede; só escorregando, pular apontando para fora dela. Tocar a parede recarrega dash e pulo extra.
+- **Pulo duplo**: um pulo extra no ar, que pode mudar a direção do embalo.
+- **Dash no ar**: um por pulo. Pular durante ou logo após um dash aumenta a velocidade.
+- **Rastro**: cópias espaçadas do personagem aparecem atrás dele em alta velocidade.
+- Dash atravessa buracos. Se terminar sem chão, o movimento continua por um instante, em que dá para pular ou dar o dash aéreo. Depois cai, ainda carregando o embalo até sumir.
+- **Dash** curto com cooldown mínimo; pode ser encadeado ao ataque. No ar, mantém a altura e depois a queda recomeça dali.
+- **Pulo (botão separado do dash)** — **decidido**: hop com altura falsa e sombra, descida um pouco mais lenta que a subida. Cruza buracos, com coyote time e jump buffer.
+- Buracos: cair = respawn imediato no último ponto seguro, sem dano (em teste).
 - Momentum: manter velocidade enche o **Hype** (ver abaixo).
 
 ## Combate
 - **Nunca para o personagem**: ataque é executado em movimento.
 - **Mira: direção do mouse**, ataque em qualquer direção (360°). No controle, analógico direito. **Mira assistida: decidida**, entra no combate (etapa 4 do roadmap); intensidade a ajustar em teste.
-- **Pulo e ataque**: não se pode iniciar o pulo durante o ataque, mas existem **ataques aéreos** (atacar já pulando).
+- **Pulo e ataque**: não se inicia o pulo no meio de um golpe (exceto no golpe para cima), mas existem **ataques aéreos** (atacar já pulando).
 - Dash-attack: dar dash atravessando inimigo causa dano.
-- Armas desbloqueáveis (ex.: espada curta, rajada, boomerang) trocam o estilo.
+- **Armas atuais (em teste)**, as duas disponíveis ao mesmo tempo:
+  - **Katana**: muito rápida, combo de 3 golpes (o terceiro é mais forte). Destrói projéteis e, ao acertar, recarrega o dash aéreo.
+  - **Kunai/shuriken**: projétil de longo alcance.
+- **Golpe para cima** (em teste): pulo e katana juntos lançam o inimigo para o alto e para a frente; dá para continuar batendo nele no ar, ou jogá-lo num buraco.
+- O golpe não trava o movimento. O pulo espera o golpe acabar; o dash cancela o golpe.
+- Dash é invencível; pulo alto passa por cima de investidas e projéteis.
+- Player com 3 de vida, 1 s invencível após dano, volta ao início ao zerar.
+- Outras armas podem ser desbloqueadas depois.
+
+## Ideias futuras (não implementar ainda)
+- **Hookshot**: kunai presa a uma corda. Ao lançar, se acertar algo, o personagem se puxa até a ponta, no estilo da Hornet em Silksong.
 - Poderes extras com recarga, ligados ao Hype.
 
 ## Hype (recurso)
