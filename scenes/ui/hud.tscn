@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="boss"]
 
 [node name="HUD" type="CanvasLayer"]
+layer = 5
 
 [node name="HealthBar" type="Control" parent="."]
 offset_left = 4.0

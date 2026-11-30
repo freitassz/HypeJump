@@ -2,6 +2,7 @@ extends Control
 ## Pausa da fase: Esc no teclado, Start no controle.
 
 var _resume: Button
+var _pixel: Button
 
 
 func _ready() -> void:
@@ -19,6 +20,8 @@ func _ready() -> void:
 			func() -> void: GameState.restart(get_tree())))
 	box.add_child(MenuWidgets.button("Seleção de fases",
 			func() -> void: GameState.back_to_stage_select(get_tree())))
+	_pixel = MenuWidgets.button("", _next_pixel_size)
+	box.add_child(_pixel)
 
 
 func _input(event: InputEvent) -> void:
@@ -32,8 +35,24 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+## Percorre os tamanhos de pixel, para testar sem sair da fase.
+func _next_pixel_size() -> void:
+	var filter := get_tree().get_first_node_in_group("pixel_filter") as PixelFilter
+	if filter:
+		filter.step(1, true)
+		_update_pixel_text()
+
+
+func _update_pixel_text() -> void:
+	var filter := get_tree().get_first_node_in_group("pixel_filter") as PixelFilter
+	_pixel.visible = filter != null
+	if filter:
+		_pixel.text = PixelFilter.describe(filter.pixel_size)
+
+
 func open() -> void:
 	visible = true
+	_update_pixel_text()
 	get_tree().paused = true
 	_resume.grab_focus()
 

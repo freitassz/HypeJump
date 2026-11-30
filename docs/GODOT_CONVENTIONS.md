@@ -11,7 +11,7 @@ Contexto para quem edita o projeto (incluindo Ziva AI).
 - Comunicação entre sistemas por **sinais**; autoloads só para o essencial (ex.: `GameState`, `Respawn`).
 - Resolução base: 320x180 (16:9, em teste), janela 1280x720, filtro de textura Nearest, stretch `canvas_items`. Interpolação de física ligada e `Camera2D` em modo de física (evita tremor).
 - Camadas de colisão: 1 mundo, 2 player, 3 inimigos, 4 projéteis do player, 5 projéteis inimigos, 6 buraco/perigo, 7 itens.
-- Placeholders: formas geométricas (`Polygon2D`). Não gerar sprites, arte ou áudio sem pedido do autor.
+- Arte: formas geométricas (`Polygon2D` e `_draw`, ver `character_art.gd`) com filtro de pixel. Não gerar sprites, arte ou áudio sem pedido do autor.
 - Nunca commitar `.godot/`.
 
 ## Movimento (etapa 1)

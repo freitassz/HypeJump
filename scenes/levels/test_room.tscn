@@ -73,6 +73,7 @@ position = Vector2(656, 160)
 position = Vector2(80, 160)
 
 [node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
 
 [node name="DebugLabel" type="Label" parent="HUD" node_paths=PackedStringArray("player")]
 offset_left = 4.0

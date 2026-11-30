@@ -72,6 +72,19 @@ static func record_grade(scene_path: String, grade: String) -> bool:
 	return true
 
 
+## Opção do jogador salva em disco.
+static func get_setting(key: String, fallback: Variant) -> Variant:
+	return _load().get_value("settings", key, fallback)
+
+
+static func set_setting(key: String, value: Variant) -> void:
+	var file := _load()
+	file.set_value("settings", key, value)
+	var error := file.save(SAVE_PATH)
+	if error != OK:
+		push_warning("Não foi possível salvar a opção (erro %d)." % error)
+
+
 static func play_stage(tree: SceneTree, index: int) -> void:
 	last_stage = index
 	_change(tree, STAGES[index].scene)

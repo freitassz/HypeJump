@@ -98,6 +98,9 @@ Valores iniciais, a ajustar: abater inimigo (corredor 100, atirador 150), +50 se
 ## Direção visual (decidida para a Planície)
 **Amanhecer**: céu rosado (#f6c9c4), chão creme (#fff4ea), paredes lilás, buracos roxos (o céu lá embaixo), personagem roxo-escuro (#3b2f6b) e turquesa (#1fbfae) para tudo que é do jogador. **Rosa-avermelhado (#e0245e) é só perigo.** Ideia: cada fase num horário do dia (crepúsculo na fase 3).
 
+## Estilo de arte (em teste)
+Personagens e cenário feitos com formas geométricas que pareçam o que representam, passados por um filtro de pixel ajustável, no lugar de pixel art desenhada à mão.
+
 ## Notas por fase (decidido)
 Cada fase termina com uma nota (S, A, B, C) para dar motivo de repetir jogando com estilo. Valem tempo, não morrer, não apanhar, variar golpes, matar no ar e derrotar todos; S exige não morrer (números a ajustar, ver `ESTADO.md`).
 
