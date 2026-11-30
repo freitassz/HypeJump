@@ -31,6 +31,7 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 | Kunai | Clique direito | RT |
 | Golpe para cima | Pulo + katana juntos | A + X |
 | Mirar | Mouse | Analógico direito |
+| Pausa | Esc | Start |
 | Poder especial | F (toque: fraco; segurar: forte) | Y (igual) |
 
 ## Movimento (núcleo)
@@ -100,7 +101,7 @@ Valores iniciais, a ajustar: abater inimigo (corredor 100, atirador 150), +50 se
 
 ## Inimigos e obstáculos (a definir)
 Obstáculos: buracos, espinhos, plataformas móveis, rajadas de vento.
-Inimigos: corredor, atirador, escudo, voador. 1 boss por fase com padrões legíveis.
+Inimigos (feitos): corredor, atirador, escudo, voador. 1 boss por fase com padrões legíveis: Carneiro, Gavião e Jardineira (ver `ESTADO.md`).
 
 ## Arte e áudio
 Placeholders (quadrados coloridos) agora; arte própria 16x16 depois. Paleta clara, céu/sonho. Música depois.

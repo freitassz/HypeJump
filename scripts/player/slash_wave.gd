@@ -46,8 +46,8 @@ func _physics_process(delta: float) -> void:
 			continue
 		if _near_segment(enemy.global_position, from, to, hit_radius + enemy.radius):
 			_hits.append(enemy)
-			enemy.take_hit(damage, direction * knockback)
-			hit_enemy.emit(enemy)
+			if enemy.take_hit(damage, direction * knockback):
+				hit_enemy.emit(enemy)
 	_traveled += from.distance_to(to)
 	global_position = to
 	# Some aos poucos no fim do alcance.

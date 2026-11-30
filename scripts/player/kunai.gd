@@ -38,8 +38,8 @@ func _physics_process(delta: float) -> void:
 			continue
 		var closest := Geometry2D.get_closest_point_to_segment(enemy.global_position, from, to)
 		if closest.distance_to(enemy.global_position) <= enemy.radius + hit_radius:
-			enemy.take_hit(damage, direction * knockback)
-			hit_enemy.emit(enemy)
+			if enemy.take_hit(damage, direction * knockback):
+				hit_enemy.emit(enemy)
 			queue_free()
 			return
 	global_position = to

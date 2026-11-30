@@ -9,7 +9,36 @@ Leia este arquivo primeiro ao começar uma conversa nova.
 - **Etapa 5 (Hype + pontos): feita.** Hype aprovado; pontos por fase aguardando teste.
 - **Etapa 6 (fase 1): corrida e arena montadas**, aguardando teste. Falta o boss.
 - **Etapa 2 (sala de teste): concluída**, espinhos e checkpoint aguardando teste do autor.
-- **Próximo passo:** o autor joga a fase 1 e manda ajustes; depois, conversar sobre os padrões do boss antes de programar.
+- **Menu principal e seleção das 3 fases: feitos**, aguardando teste. Fases 2 e 3 montadas, ainda sem boss.
+- **Plano aprovado pelo autor (nesta ordem):** (1) menu e seleção de 3 fases; (2) um boss para cada fase e inimigos com IA mais inteligente e movimentos mais complexos; (3) ligar tudo, cada fase terminando no seu boss de um jeito específico (a definir); (4) visual do jogo e primeiros sprites (só quando chegar a vez e o autor pedir).
+- **Etapa 8: inimigos novos feitos**, aguardando teste. Bosses aprovados em linhas gerais, ainda não programados.
+- **Carneiro (primeiro boss): feito**, aguardando teste em `scenes/levels/boss_ram.tscn` (F6). Ainda não está ligado à fase 1.
+- **Próximo passo:** o autor testa o Carneiro; depois os outros bosses, **um de cada vez**: Carneiro (Planície), Gavião (Abismo), Jardineira (Espinheiro). Falta saber o "jeito específico" de cada fase terminar no boss (etapa 9).
+
+## Inimigos: como estão feitos
+- Base (`enemy.gd`): `predict_player`, `has_line_of_sight`, `has_clear_path`, `steer` (contorna parede e buraco insistindo no mesmo lado), `separation`, `is_flying`, `_rest_height`. `take_hit` e `launch` devolvem false quando o golpe não vale; o player só ganha acerto (Hype, pausa, dash aéreo) quando vale.
+- **Corredor:** cerca pelos lados (`flank_distance`), antecipa a investida (`charge_lead`), a mira trava no fim do aviso (`aim_lock_time`).
+- **Atirador:** rodeia, só carrega com visão, antecipa o tiro (`aim_lead`), leque a cada 3 tiros (pisca laranja), salta para longe quando o player encosta.
+- **Escudo** (`shield.tscn`, 3 de vida, 200 pts): defende golpes de frente (katana, kunai, dash, onda); passa pelas costas, golpe para cima, Hyper Jump ou durante o descanso após o encontrão (escudo apagado).
+- **Voador** (`flyer.tscn`, 2 de vida, 150 pts): voa sobre buracos, marca o chão e mergulha; pousado, pode ser jogado no buraco.
+- Valores em `@export` em cada script. Inimigos continuam sem sofrer com espinhos.
+
+## Bosses: proposta aprovada (ainda não programada)
+| Fase | Boss | Como luta | O que testa |
+|---|---|---|---|
+| Planície | Carneiro | Investe em linha reta; ao bater na parede fica atordoado | Desviar com dash e atacar na hora certa |
+| Abismo | Gavião | Voa sobre buracos, dá rasantes, deixa penas no ar | Pulo, golpe para cima e kunai |
+| Espinheiro | Jardineira | Quase parada; faz brotar espinhos e atira em padrões | Ler o chão e não parar |
+
+## Bosses: como estão feitos
+- `Boss` (`scripts/bosses/boss.gd`, herda de `Enemy`): grupo `bosses`, sem empurrão, lançamento ou queda em buraco; `is_vulnerable()` define a janela de dano; `is_enraged()` abaixo de metade da vida. Barra em `scripts/ui/boss_bar.gd` (no `hud.tscn`). Luta numa `ArenaZone`, que reinicia o boss se o player morrer.
+- **Carneiro** (`ram.gd`, `scenes/bosses/ram.tscn`, 30 de vida, 1000 pts): investida com linha de aviso (cheia quando a mira trava), atordoa ao bater de frente na parede ou pilar. **Só leva dano atordoado.** Pisão com anel de 12 tiros a cada 3 investidas ou com o player colado. Em fúria: duas investidas seguidas, mais rápidas, e 8 tiros na batida.
+
+## Menu e fases: como está feito
+- `main.tscn` abre `scenes/ui/main_menu.tscn`; a interface é montada em código (`scripts/ui/main_menu.gd`, peças em `menu_widgets.gd`).
+- `GameState` (`scripts/systems/game_state.gd`, estático, sem autoload): lista `STAGES`, recordes em `user://save.cfg`, jogar, reiniciar e voltar à seleção. Fase nova entra em `STAGES`. Nomes das fases são provisórios.
+- Pausa: Esc ou Start (`scripts/ui/pause_menu.gd`, no `hud.tscn`). A tela de resultado tem "Jogar de novo" e "Seleção de fases".
+- Fases: 1 Planície (introdução), 2 Abismo (buracos), 3 Espinheiro (espinhos, 3 ondas na arena).
 
 ## Game feel: como está feito
 Concluído em 5 passos. Valores como `@export`.
@@ -65,7 +94,7 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 - Novo sinal `Player.died`.
 
 ## O que está no jogo
-- `main.tscn` abre `scenes/levels/level_1.tscn` (fase 1).
+- Fases em `scenes/levels/level_1.tscn` a `level_3.tscn`, abertas pelo menu (ou F6 em cada uma).
 - `scenes/levels/combat_arena.tscn`: arena de teste com inimigos que voltam (jogar com F6).
 - `scenes/levels/test_room.tscn`: sala de movimento (jogar com F6).
 - Movimento: `scripts/player/player.gd`. Combate: `scripts/player/combat.gd` e `kunai.gd`. Inimigos: `scripts/enemies/`.

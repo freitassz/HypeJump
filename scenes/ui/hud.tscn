@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/hype_bar.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/ui/score_label.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/results_screen.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="pause"]
+[ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="boss"]
 
 [node name="HUD" type="CanvasLayer"]
 
@@ -46,6 +49,24 @@ horizontal_alignment = 2
 theme_override_font_sizes/font_size = 10
 script = ExtResource("4")
 
+[node name="BossBar" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("boss")
+
+[node name="BossBar" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("boss")
+
 [node name="ResultsScreen" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,3 +95,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 9
 theme_override_constants/line_spacing = 0
+
+[node name="PauseMenu" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("pause")

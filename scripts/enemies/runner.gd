@@ -1,20 +1,35 @@
 extends Enemy
-## Corredor: persegue, avisa piscando e investe em linha reta.
+## Corredor: cerca pelos lados, mira onde o player vai estar, avisa piscando e investe.
 
 enum Mode { CHASE, WINDUP, CHARGE, REST }
 
-@export var chase_speed: float = 70.0
+@export var chase_speed: float = 75.0
 ## Distância em que prepara a investida.
-@export var charge_range: float = 60.0
+@export var charge_range: float = 70.0
 @export var windup_time: float = 0.5
 @export var charge_speed: float = 220.0
-@export var charge_time: float = 0.35
+@export var charge_time: float = 0.38
 @export var rest_time: float = 0.6
+
+@export_group("IA")
+## Quanto abre para o lado ao se aproximar.
+@export var flank_distance: float = 45.0
+## Antecipação do movimento do player ao mirar a investida (segundos; 0 mira nele).
+@export var charge_lead: float = 0.25
+## No fim do aviso a mira trava, para dar tempo de desviar.
+@export var aim_lock_time: float = 0.18
 
 var mode: Mode = Mode.CHASE
 
 var _mode_left: float = 0.0
 var _charge_direction: Vector2 = Vector2.RIGHT
+## Lado pelo qual cerca (1 ou -1).
+var _side: float = 1.0
+
+
+func _ready() -> void:
+	super()
+	_side = 1.0 if randf() < 0.5 else -1.0
 
 
 func _behave(delta: float) -> void:
@@ -25,15 +40,19 @@ func _behave(delta: float) -> void:
 	_mode_left -= delta
 	match mode:
 		Mode.CHASE:
-			if offset.length() <= charge_range:
+			if offset.length() <= charge_range and has_clear_path(player.global_position):
 				_charge_direction = offset.normalized()
 				_set_mode(Mode.WINDUP, windup_time)
 			elif offset.length() <= detection_range:
-				walk(offset.normalized() * chase_speed)
+				_approach(offset)
 			else:
 				walk(Vector2.ZERO)
 		Mode.WINDUP:
 			walk(Vector2.ZERO)
+			if _mode_left > aim_lock_time:
+				var aim := predict_player(charge_lead) - global_position
+				if aim != Vector2.ZERO:
+					_charge_direction = aim.normalized()
 			if _mode_left <= 0.0:
 				_set_mode(Mode.CHARGE, charge_time)
 		Mode.CHARGE:
@@ -46,7 +65,21 @@ func _behave(delta: float) -> void:
 		Mode.REST:
 			walk(Vector2.ZERO)
 			if _mode_left <= 0.0:
+				# Troca de lado de vez em quando, para não ficar previsível.
+				if randf() < 0.5:
+					_side = -_side
 				_set_mode(Mode.CHASE, 0.0)
+
+
+## Vai na direção do player abrindo para um lado; quanto mais perto, mais direto.
+func _approach(offset: Vector2) -> void:
+	var spread := clampf((offset.length() - charge_range) / 80.0, 0.0, 1.0)
+	var target := predict_player(0.3) + offset.normalized().orthogonal() * _side * flank_distance * spread
+	var wanted := (target - global_position).normalized() + separation() * 1.5
+	var direction := steer(wanted)
+	if direction == Vector2.ZERO:
+		_side = -_side
+	walk(direction * chase_speed)
 
 
 func is_dangerous() -> bool:

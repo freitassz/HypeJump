@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="shooter"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="Script" path="res://scripts/systems/level_stats.gd" id="stats"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="e_flyer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="e_shield"]
 
 [node name="Level1" type="Node2D"]
 
@@ -201,6 +203,15 @@ revive_time = 0.0
 
 [node name="E" parent="Arena/Wave2" instance=ExtResource("shooter")]
 position = Vector2(1460, 260)
+detection_range = 600.0
+revive_time = 0.0
+
+[node name="FlyerExtra1" parent="." instance=ExtResource("e_flyer")]
+position = Vector2(888, 70)
+revive_time = 0.0
+
+[node name="ShieldExtra1" parent="Arena/Wave2" instance=ExtResource("e_shield")]
+position = Vector2(1680, 120)
 detection_range = 600.0
 revive_time = 0.0
 

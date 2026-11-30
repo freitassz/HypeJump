@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="2"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/runner.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="e_flyer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="e_shield"]
 
 [node name="CombatArena" type="Node2D"]
 
@@ -59,6 +61,12 @@ position = Vector2(470, 290)
 
 [node name="ShooterA" parent="." instance=ExtResource("6")]
 position = Vector2(540, 80)
+
+[node name="ShieldExtra1" parent="." instance=ExtResource("e_shield")]
+position = Vector2(520, 210)
+
+[node name="FlyerExtra1" parent="." instance=ExtResource("e_flyer")]
+position = Vector2(360, 90)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

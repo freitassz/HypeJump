@@ -69,7 +69,9 @@ func finish() -> void:
 	var base := score
 	score += time_bonus + death_bonus
 	score_changed.emit(score)
+	var record := GameState.record_score(get_parent().scene_file_path, score)
 	finished.emit({
+		"record": record,
 		"time": time,
 		"kills": kills,
 		"total_enemies": total_enemies,

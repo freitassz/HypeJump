@@ -22,8 +22,11 @@ Contexto para quem edita o projeto (incluindo Ziva AI).
 ## Fases (etapa 6)
 - Fase em `scenes/levels/level_N.tscn`, com nós `Stats` (`LevelStats`), portões (`gate.tscn`), arena (`arena_zone.tscn`), chegada (`goal.tscn`) e o HUD (`scenes/ui/hud.tscn`) por último.
 
+## Bosses (etapa 8)
+- Cena em `scenes/bosses/`, script em `scripts/bosses/` herdando de `Boss`. Arena de teste própria em `scenes/levels/boss_<nome>.tscn`.
+
 ## Combate (etapa 4)
 - Armas em `scripts/player/combat.gd` (nó `Combat` do player), com valores no Inspector.
 - Inimigos herdam de `scripts/enemies/enemy.gd` e ficam no grupo `enemies`; projéteis inimigos no grupo `enemy_projectiles`.
-- Arena de teste: `scenes/levels/combat_arena.tscn`. `main.tscn` abre a fase 1. A sala de movimento continua em `test_room.tscn`.
+- Arena de teste: `scenes/levels/combat_arena.tscn`. `main.tscn` abre o menu principal. A sala de movimento continua em `test_room.tscn`.
 - A ação `special` (F / botão Y; toque = fraco, segurar = forte) solta os poderes do Hype; a lógica fica no `Combat` e a barra em `scripts/player/hype.gd`.

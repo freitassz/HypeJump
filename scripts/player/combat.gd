@@ -350,8 +350,8 @@ func _on_super_landed(at: Vector2) -> void:
 		if offset.length() > super_radius + enemy.radius:
 			continue
 		var away := offset.normalized() if offset.length() > 0.5 else Vector2.RIGHT
-		enemy.launch(super_damage, away * super_push)
-		hit_landed.emit(enemy, HitKind.SUPER)
+		if enemy.launch(super_damage, away * super_push):
+			hit_landed.emit(enemy, HitKind.SUPER)
 
 
 ## Círculo no chão mostrando onde o Hyper Jump vai cair (do tamanho do impacto).
@@ -403,12 +403,15 @@ func _apply_swing() -> void:
 		if _swing_hits.has(enemy) or not enemy.is_alive() or not _in_arc(enemy.global_position, enemy.radius):
 			continue
 		_swing_hits.append(enemy)
+		var landed := false
 		if launching:
-			enemy.launch(launch_damage, aim * launch_push)
+			landed = enemy.launch(launch_damage, aim * launch_push)
 		else:
 			var finisher := combo_step == 2
 			var force := finisher_knockback if finisher else knockback
-			enemy.take_hit(finisher_damage if finisher else damage, aim * force)
+			landed = enemy.take_hit(finisher_damage if finisher else damage, aim * force)
+		if not landed:
+			continue
 		# Acertar com a katana devolve o dash aéreo.
 		_player.can_air_dash = true
 		hit_landed.emit(enemy, _current_hit_kind())
@@ -465,8 +468,8 @@ func _process_dash_attack() -> void:
 			continue
 		if enemy.global_position.distance_to(_player.global_position) <= enemy.radius + dash_hit_radius:
 			_dash_hits.append(enemy)
-			enemy.take_hit(dash_damage, _player.velocity.normalized() * dash_knockback)
-			hit_landed.emit(enemy, HitKind.DASH)
+			if enemy.take_hit(dash_damage, _player.velocity.normalized() * dash_knockback):
+				hit_landed.emit(enemy, HitKind.DASH)
 
 
 func _on_dash_started() -> void:

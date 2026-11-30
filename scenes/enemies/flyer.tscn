@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/flyer.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flyer"]
+size = Vector2(12, 12)
+
+[node name="Flyer" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1")
+max_health = 2
+score_value = 150
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 5)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-7, 0, -5, -2, 0, -3, 5, -2, 7, 0, 5, 2, 0, 3, -5, 2)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.65, 0.25, 1)
+polygon = PackedVector2Array(8, 0, -3, -4, -9, -8, -5, 0, -9, 8, -3, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_flyer")
