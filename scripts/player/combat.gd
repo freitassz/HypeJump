@@ -4,7 +4,7 @@ extends Node
 ## Nunca altera o movimento: atacar acontece em movimento.
 
 ## Qual arma ou golpe acertou; usado pelo game feel (câmera, partículas, pausa).
-enum HitKind { COMBO, FINISHER, LAUNCH, DASH, KUNAI }
+enum HitKind { COMBO, FINISHER, LAUNCH, DASH, KUNAI, WAVE, SUPER }
 
 signal hit_landed(enemy: Enemy, kind: HitKind)
 ## A katana destruiu um projétil inimigo.
@@ -57,6 +57,28 @@ signal projectile_destroyed(at: Vector2)
 ## Empurrão na direção do dash.
 @export var dash_knockback: float = 140.0
 
+@export_group("Onda de corte")
+## Custo em níveis de Hype.
+@export var wave_cost_levels: int = 1
+@export var wave_speed: float = 260.0
+@export var wave_range: float = 160.0
+@export var wave_damage: int = 2
+@export var wave_knockback: float = 120.0
+@export var wave_cooldown: float = 0.25
+## Com a barra cheia, segurar o Especial por este tempo solta o Hyper Jump;
+## soltar antes dispara a onda.
+@export var special_hold_time: float = 0.35
+
+@export_group("Hyper Jump")
+## Distância máxima da mira a partir do ponto do salto.
+@export var super_aim_radius: float = 100.0
+## 2 deixa o inimigo comum (3 de vida) vivo no ar para continuar o combo.
+@export var super_damage: int = 2
+@export var super_radius: float = 48.0
+## Empurrão para fora do centro, junto com o lançamento para o alto.
+@export var super_push: float = 70.0
+@export var super_reticle_color: Color = Color(1.0, 0.9, 0.35, 0.8)
+
 @export_group("Pausa no acerto")
 ## Congela o jogo por um instante (segundos; 0 desliga). Pausas juntas não somam: vale a maior.
 @export var pause_combo: float = 0.03
@@ -64,6 +86,9 @@ signal projectile_destroyed(at: Vector2)
 @export var pause_launch: float = 0.06
 @export var pause_dash: float = 0.04
 @export var pause_kunai: float = 0.0
+@export var pause_wave: float = 0.03
+## Pausa do impacto do Hyper Jump (mesmo sem acertar ninguém).
+@export var pause_super: float = 0.1
 ## Somado à pausa do golpe que mata.
 @export var pause_kill_bonus: float = 0.03
 @export var pause_player_hurt: float = 0.08
@@ -89,14 +114,22 @@ var _dash_hits: Array[Node] = []
 var _slash_drawn: bool = false
 ## Momento (tempo real, ms) em que a pausa atual acaba; 0 = sem pausa.
 var _pause_until_ms: int = 0
+## Há quanto tempo o Especial está segurado, enquanto ainda não decidiu o poder.
+var _special_held: float = 0.0
+var _special_pending: bool = false
+var _wave_left: float = 0.0
+var _super_origin: Vector2
+var _reticle: Node2D
 
 @onready var _player: Player = get_parent()
+@onready var _hype: Hype = _player.get_node_or_null("Hype") as Hype
 
 
 func _ready() -> void:
 	_player.dash_started.connect(_on_dash_started)
 	_player.respawned.connect(_cancel_swing)
 	_player.damaged.connect(func(_health: int) -> void: hit_pause(pause_player_hurt))
+	_player.super_landed.connect(_on_super_landed)
 	hit_landed.connect(_on_hit_landed)
 
 
@@ -118,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	_attack_buffered = maxf(_attack_buffered - delta, 0.0)
 	if _ready_in <= 0.0:
 		_combo_left = maxf(_combo_left - delta, 0.0)
+	_wave_left = maxf(_wave_left - delta, 0.0)
 	_attack_age += delta
 	_jump_age += delta
 	if Input.is_action_just_pressed("jump"):
@@ -125,9 +159,19 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		_attack_age = 0.0
 		_attack_buffered = attack_buffer
+	if Input.is_action_just_pressed("special"):
+		_special_held = 0.0
+		_special_pending = true
 
+	if _player.state == Player.State.SUPER:
+		_process_super()
+		return
 	if _player.state == Player.State.FALL:
 		_cancel_swing()
+		_special_pending = false
+		return
+
+	if _process_special(delta):
 		return
 
 	# Pulo e ataque quase juntos, em qualquer ordem: golpe para cima.
@@ -217,6 +261,117 @@ func _process_swing(delta: float) -> void:
 		launching = false
 
 
+## Toque no Especial = Onda de corte; segurar com a barra cheia = Hyper Jump.
+## Sem a barra cheia não há o que esperar: a onda sai na hora do aperto.
+## Devolve true se o Hyper Jump começou (o resto do quadro é ignorado).
+func _process_special(delta: float) -> bool:
+	if not _special_pending or _hype == null:
+		_special_pending = false
+		return false
+	if _hype.is_full() and Input.is_action_pressed("special"):
+		_special_held += delta
+		if _special_held < special_hold_time:
+			return false
+		_special_pending = false
+		_start_super()
+		return true
+	_special_pending = false
+	if _wave_left <= 0.0 and _hype.spend(_hype.level_size() * wave_cost_levels):
+		_fire_wave()
+	return false
+
+
+func _fire_wave() -> void:
+	_wave_left = wave_cooldown
+	var wave := SlashWave.new()
+	wave.direction = get_aim_direction(assist_range)
+	wave.speed = wave_speed
+	wave.max_distance = wave_range
+	wave.damage = wave_damage
+	wave.knockback = wave_knockback
+	wave.hit_enemy.connect(func(enemy: Enemy) -> void: hit_landed.emit(enemy, HitKind.WAVE))
+	wave.projectile_destroyed.connect(func(at: Vector2) -> void: projectile_destroyed.emit(at))
+	_player.get_parent().add_child(wave)
+	wave.global_position = _player.global_position + wave.direction * 6.0
+	wave.reset_physics_interpolation()
+
+
+func _start_super() -> void:
+	if not _player.start_super():
+		return
+	_hype.spend(_hype.max_value)
+	_cancel_swing()
+	_attack_buffered = 0.0
+	_super_origin = _player.global_position
+	_reticle = _make_reticle()
+	_player.get_parent().add_child(_reticle)
+	_update_super_target()
+
+
+## Lá no alto: a mira escolhe onde cair; Katana cai na hora.
+func _process_super() -> void:
+	_update_super_target()
+	if _attack_age <= 0.0 and not _player.is_super_dropping():
+		_attack_buffered = 0.0
+		_player.drop_super()
+
+
+func _update_super_target() -> void:
+	var offset: Vector2
+	if using_pad:
+		var stick := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+		if stick.length() < 0.3:
+			stick = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		offset = stick * super_aim_radius
+	else:
+		offset = _player.get_global_mouse_position() - _super_origin
+	var target := _super_origin + offset.limit_length(super_aim_radius)
+	# Depois de começar a cair, o alvo não muda mais.
+	if not _player.is_super_dropping():
+		_player.super_target = target
+	if _reticle:
+		_reticle.global_position = _player.super_target
+
+
+func _on_super_landed(at: Vector2) -> void:
+	if _reticle:
+		_reticle.queue_free()
+		_reticle = null
+	hit_pause(pause_super)
+	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
+		if shot.global_position.distance_to(at) <= super_radius:
+			projectile_destroyed.emit(shot.global_position)
+			shot.queue_free()
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Enemy
+		if not enemy.is_alive():
+			continue
+		var offset := enemy.global_position - at
+		if offset.length() > super_radius + enemy.radius:
+			continue
+		var away := offset.normalized() if offset.length() > 0.5 else Vector2.RIGHT
+		enemy.launch(super_damage, away * super_push)
+		hit_landed.emit(enemy, HitKind.SUPER)
+
+
+## Círculo no chão mostrando onde o Hyper Jump vai cair (do tamanho do impacto).
+func _make_reticle() -> Node2D:
+	var ring := Line2D.new()
+	ring.width = 1.0
+	ring.default_color = super_reticle_color
+	ring.closed = true
+	for i in 24:
+		var point := Vector2.from_angle(TAU * i / 24.0) * super_radius
+		# Achatado como a sombra (vista de cima, um pouco inclinada).
+		ring.add_point(Vector2(point.x, point.y * 0.6))
+	var cross := Polygon2D.new()
+	cross.polygon = PackedVector2Array([Vector2(0, -3), Vector2(3, 0), Vector2(0, 3), Vector2(-3, 0)])
+	cross.color = super_reticle_color
+	ring.add_child(cross)
+	ring.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	return ring
+
+
 func _current_hit_kind() -> HitKind:
 	if launching:
 		return HitKind.LAUNCH
@@ -260,7 +415,9 @@ func _apply_swing() -> void:
 
 
 func _on_hit_landed(enemy: Enemy, kind: HitKind) -> void:
-	var duration: float = [pause_combo, pause_finisher, pause_launch, pause_dash, pause_kunai][kind]
+	# O impacto do Hyper Jump já pausa uma vez em `_on_super_landed`.
+	var duration: float = [pause_combo, pause_finisher, pause_launch, pause_dash, pause_kunai,
+			pause_wave, 0.0][kind]
 	if not enemy.is_alive():
 		duration += pause_kill_bonus
 	hit_pause(duration)

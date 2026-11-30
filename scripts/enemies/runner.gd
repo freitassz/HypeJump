@@ -49,6 +49,10 @@ func _behave(delta: float) -> void:
 				_set_mode(Mode.CHASE, 0.0)
 
 
+func is_dangerous() -> bool:
+	return is_alive() and mode == Mode.CHARGE
+
+
 func _set_mode(next: Mode, time: float) -> void:
 	mode = next
 	_mode_left = time

@@ -10,8 +10,12 @@ signal jumped
 ## Tocou o chão depois de um pulo de verdade (não conta o fim de um dash no chão).
 signal landed
 signal damaged(health: int)
+## A vida zerou (antes de voltar ao checkpoint).
+signal died
+## O Hyper Jump caiu no chão neste ponto.
+signal super_landed(at: Vector2)
 
-enum State { GROUND, AIR, DASH, WALL, FALL }
+enum State { GROUND, AIR, DASH, WALL, FALL, SUPER }
 
 const HOLE_MASK: int = 1 << 5
 
@@ -96,6 +100,18 @@ const HOLE_MASK: int = 1 << 5
 ## Pulando acima dessa altura, golpes e projéteis passam por baixo.
 @export var jump_dodge_height: float = 6.0
 
+@export_group("Hyper Jump")
+## Altura do salto (a tela tem 180 px de altura).
+@export var super_height: float = 70.0
+@export var super_rise_time: float = 0.2
+## Tempo máximo no alto antes de cair sozinho (conta desde o salto).
+@export var super_hang_time: float = 0.6
+@export var super_fall_time: float = 0.12
+## Rapidez com que o corpo segue a mira lá em cima.
+@export var super_steer: float = 8.0
+## Quanto o corpo cresce no ponto mais alto (perspectiva).
+@export var super_grow: float = 0.4
+
 @export_group("Buraco")
 @export var fall_time: float = 0.3
 ## Perda do embalo enquanto cai (px/s²).
@@ -111,6 +127,8 @@ var air_jumps_left: int = 0
 var health: int = 0
 
 var _spawn_position: Vector2
+## Fração da velocidade máxima no chão atual (menor que 1 sobre espinhos).
+var _ground_speed_factor: float = 1.0
 var _invincible_left: float = 0.0
 
 var _air_left: float = 0.0
@@ -138,6 +156,13 @@ var _jumping: bool = false
 ## Altura de onde a queda recomeça após um dash no ar (-1 = arco normal do pulo).
 var _drop_height: float = -1.0
 var _trail_anchor: Vector2
+## Ponto onde o Hyper Jump vai cair (controlado pelo Combat).
+var super_target: Vector2
+var _super_time: float = 0.0
+var _super_dropping: bool = false
+var _super_drop_left: float = 0.0
+var _super_drop_height: float = 0.0
+var _super_momentum: Vector2 = Vector2.ZERO
 
 @onready var _visual: Node2D = $Visual
 @onready var _body: Polygon2D = $Visual/Body
@@ -182,12 +207,19 @@ func _physics_process(delta: float) -> void:
 			_process_wall(input, delta)
 		State.FALL:
 			_process_fall(delta)
+		State.SUPER:
+			_process_super(delta)
 
 	_update_visual(delta)
 	_update_trail()
 
 
 func _process_ground(input: Vector2, delta: float) -> void:
+	var spikes := get_spikes_at(global_position)
+	_ground_speed_factor = spikes.speed_factor if spikes else 1.0
+	# Sem empurrão: quem pisou continua em cima, lento, até sair.
+	if spikes and take_hit(global_position, spikes.damage, false) and state != State.GROUND:
+		return
 	var over_hole := is_over_hole(global_position)
 	if over_hole:
 		_coyote_left -= delta
@@ -359,7 +391,10 @@ func _move(input: Vector2, delta: float, control: float) -> Vector2:
 		var target := max_speed * minf(input.length(), 1.0)
 		velocity = direction * move_toward(speed, target, momentum_decay * drag * delta)
 
-	velocity = velocity.limit_length(max_momentum)
+	var limit := max_momentum
+	if state == State.GROUND and _ground_speed_factor < 1.0:
+		limit = max_speed * _ground_speed_factor
+	velocity = velocity.limit_length(limit)
 	var incoming := velocity
 	move_and_slide()
 	return incoming
@@ -551,6 +586,61 @@ func _jump_requested() -> bool:
 
 
 ## Usado pelo golpe para cima: pula agora se ainda houver como.
+## Começa o Hyper Jump. O Combat decide quando (barra cheia) e move `super_target`.
+func start_super() -> bool:
+	if state == State.FALL or state == State.SUPER:
+		return false
+	_super_momentum = velocity
+	super_target = global_position
+	state = State.SUPER
+	_super_time = 0.0
+	_super_dropping = false
+	_jumping = false
+	_drop_height = -1.0
+	_buffer_left = 0.0
+	jumped.emit()
+	return true
+
+
+## Cai já no ponto mirado (ou quando o tempo no alto acaba).
+func drop_super() -> void:
+	if state != State.SUPER or _super_dropping:
+		return
+	_super_dropping = true
+	_super_drop_left = super_fall_time
+	_super_drop_height = _height
+
+
+func is_super_dropping() -> bool:
+	return state == State.SUPER and _super_dropping
+
+
+func _process_super(delta: float) -> void:
+	_super_time += delta
+	var next: Vector2
+	if not _super_dropping:
+		var rise := clampf(_super_time / maxf(super_rise_time, 0.01), 0.0, 1.0)
+		_height = sin(rise * PI * 0.5) * super_height
+		next = global_position.lerp(super_target, 1.0 - exp(-super_steer * delta))
+		if _super_time >= super_hang_time:
+			drop_super()
+	else:
+		_super_drop_left -= delta
+		var progress := clampf(1.0 - _super_drop_left / maxf(super_fall_time, 0.01), 0.0, 1.0)
+		_height = _super_drop_height * (1.0 - progress * progress)
+		# Chega exatamente ao alvo no fim da queda.
+		var steps := maxf(_super_drop_left / delta, 1.0)
+		next = global_position + (super_target - global_position) / steps
+	velocity = (next - global_position) / delta
+	move_and_slide()
+	if _super_dropping and _super_drop_left <= 0.0:
+		_height = 0.0
+		velocity = _super_momentum
+		_jumping = true
+		super_landed.emit(global_position)
+		_land()
+
+
 ## Direção do dash atual (ou do último).
 func get_dash_direction() -> Vector2:
 	return _dash_direction
@@ -562,19 +652,19 @@ func is_airborne() -> bool:
 
 func can_be_hit() -> bool:
 	# Dash é defesa; o pulo alto passa por cima.
-	if state == State.FALL or state == State.DASH or _invincible_left > 0.0:
+	if state == State.FALL or state == State.DASH or state == State.SUPER or _invincible_left > 0.0:
 		return false
 	return not (state == State.AIR and _height > jump_dodge_height)
 
 
-func take_hit(from: Vector2, damage: int = 1) -> bool:
+func take_hit(from: Vector2, damage: int = 1, knockback: bool = true) -> bool:
 	if not can_be_hit():
 		return false
 	health -= damage
 	_invincible_left = hurt_invincibility
 	if health <= 0:
 		_die()
-	else:
+	elif knockback:
 		var away := (global_position - from).normalized()
 		velocity = away * hurt_knockback
 	damaged.emit(health)
@@ -582,9 +672,23 @@ func take_hit(from: Vector2, damage: int = 1) -> bool:
 
 
 func _die() -> void:
+	died.emit()
 	health = max_health
 	safe_position = _spawn_position
 	_respawn()
+
+
+## Novo ponto de retorno quando a vida zera.
+func set_checkpoint(point: Vector2) -> void:
+	_spawn_position = point
+
+
+func get_spikes_at(point: Vector2) -> Spikes:
+	for node in get_tree().get_nodes_in_group("spikes"):
+		var spikes := node as Spikes
+		if spikes.contains(point):
+			return spikes
+	return null
 
 
 func is_over_hole(point: Vector2) -> bool:
@@ -598,14 +702,18 @@ func is_over_hole(point: Vector2) -> bool:
 
 func _save_safe_position() -> void:
 	for offset: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-		if is_over_hole(global_position + offset * safe_ground_margin):
+		var point := global_position + offset * safe_ground_margin
+		if is_over_hole(point) or get_spikes_at(point):
 			return
 	safe_position = global_position
 
 
 func _update_visual(delta: float) -> void:
 	var target_height := 0.0
-	if state == State.WALL and not _jumping:
+	if state == State.SUPER:
+		# A altura do Hyper Jump é controlada em `_process_super`.
+		target_height = _height
+	elif state == State.WALL and not _jumping:
 		# Escorrega: a altura desce aos poucos até o fim do agarre.
 		target_height = _height * maxf(1.0 - delta / maxf(_wall_left, delta), 0.0)
 	elif _jumping and state == State.DASH and _dash_in_air:
@@ -621,6 +729,8 @@ func _update_visual(delta: float) -> void:
 
 	var fall_scale := clampf(_fall_left / fall_time, 0.0, 1.0) if state == State.FALL else 1.0
 	_visual.scale = Vector2.ONE * fall_scale
+	if state == State.SUPER:
+		_visual.scale = Vector2.ONE * (1.0 + super_grow * _height / maxf(super_height, 1.0))
 	_shadow.visible = state != State.FALL
 
 	# Cor indica o estado: grudado, em dash ou sem dash aéreo.

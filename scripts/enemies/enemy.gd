@@ -7,6 +7,8 @@ signal died
 const HOLE_MASK: int = 1 << 5
 
 @export var max_health: int = 3
+## Pontos que vale ao ser abatido.
+@export var score_value: int = 100
 ## Raio usado nos acertos.
 @export var radius: float = 6.0
 @export var detection_range: float = 170.0
@@ -33,6 +35,8 @@ const HOLE_MASK: int = 1 << 5
 @export var death_size: float = 2.0
 
 var health: int = 0
+## Se estava no ar quando morreu (vale Hype extra).
+var died_airborne: bool = false
 
 var _stun_left: float = 0.0
 var _air_left: float = 0.0
@@ -63,6 +67,11 @@ func is_airborne() -> bool:
 	return _air_left > 0.0
 
 
+## Se está atacando agora (investida etc.); passar por ele assim conta como desvio.
+func is_dangerous() -> bool:
+	return false
+
+
 func take_hit(damage: int, push: Vector2) -> void:
 	if _dead:
 		return
@@ -77,6 +86,27 @@ func take_hit(damage: int, push: Vector2) -> void:
 		_start_air(juggle_time, maxf(_visual_height(), launch_height * 0.5))
 	if health <= 0:
 		_die()
+
+
+## Guarda o inimigo fora do jogo (arena ainda não começou), inteiro e no lugar de origem.
+func make_dormant() -> void:
+	_revive()
+	velocity = Vector2.ZERO
+	_air_left = 0.0
+	_flash_left = 0.0
+	remove_from_group("enemies")
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## Entra em jogo, parado por `stun` segundos. Em arena, quem morre não volta.
+func wake(stun: float) -> void:
+	revive_time = 0.0
+	_stun_left = stun
+	add_to_group("enemies")
+	visible = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+	reset_physics_interpolation()
 
 
 ## Joga para cima e para a frente.
@@ -171,6 +201,7 @@ func _die(fell: bool = false) -> void:
 		# Na cor do corpo, saindo da altura em que estava (pode ter morrido no ar).
 		Effects.burst(get_parent(), _visual.global_position, _body_color, death_amount,
 				death_speed, Vector2.ZERO, 180.0, death_lifetime, death_size)
+	died_airborne = is_airborne()
 	_dead = true
 	_dead_left = revive_time
 	_air_left = 0.0

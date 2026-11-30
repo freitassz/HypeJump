@@ -15,6 +15,8 @@ extends Node
 @export var color_launch: Color = Color(0.5, 1.0, 0.9)
 @export var color_dash: Color = Color(1.0, 0.75, 0.85)
 @export var color_kunai: Color = Color(0.85, 0.95, 1.0)
+@export var color_wave: Color = Color(0.6, 1.0, 1.0)
+@export var color_super: Color = Color(1.0, 0.9, 0.35)
 
 @export_group("Dash")
 @export var dash_amount: int = 8
@@ -33,6 +35,13 @@ extends Node
 @export var shot_amount: int = 6
 @export var shot_speed: float = 70.0
 @export var shot_color: Color = Color(1.0, 0.6, 0.15)
+
+@export_group("Hyper Jump")
+@export var super_amount: int = 28
+@export var super_speed: float = 140.0
+@export var super_lifetime: float = 0.45
+@export var super_size: float = 2.0
+@export var super_squash: float = 0.4
 
 @export_group("Deformação do player")
 @export var squash_enabled: bool = true
@@ -53,6 +62,7 @@ func _ready() -> void:
 	_player.dash_started.connect(_on_dash_started)
 	_player.landed.connect(_on_landed)
 	_player.jumped.connect(_on_jumped)
+	_player.super_landed.connect(_on_super_landed)
 	if _combat:
 		_combat.hit_landed.connect(_on_hit_landed)
 		_combat.projectile_destroyed.connect(_on_projectile_destroyed)
@@ -67,7 +77,8 @@ func _on_hit_landed(enemy: Enemy, kind: Combat.HitKind) -> void:
 	if kind == Combat.HitKind.LAUNCH:
 		# O golpe para cima joga as faíscas para o alto (para cima na tela).
 		direction = Vector2.UP
-	var color: Color = [color_combo, color_finisher, color_launch, color_dash, color_kunai][kind]
+	var color: Color = [color_combo, color_finisher, color_launch, color_dash, color_kunai,
+			color_wave, color_super][kind]
 	var amount := hit_finisher_amount if kind == Combat.HitKind.FINISHER else hit_amount
 	Effects.burst(_world(), enemy.global_position, color, amount, hit_speed,
 			direction, hit_spread, hit_lifetime, hit_size)
@@ -90,6 +101,13 @@ func _on_landed() -> void:
 			land_speed, Vector2.ZERO, 180.0, land_lifetime)
 	# Achatar na vertical = esticar negativo para cima.
 	_squash(Vector2.UP, -land_squash)
+
+
+func _on_super_landed(at: Vector2) -> void:
+	# Anel grande de impacto, mais um achatado forte.
+	Effects.burst(_world(), at + Vector2(0, 5), color_super, super_amount, super_speed,
+			Vector2.ZERO, 180.0, super_lifetime, super_size)
+	_squash(Vector2.UP, -super_squash)
 
 
 func _squash(direction: Vector2, amount: float) -> void:

@@ -8,6 +8,8 @@ extends Label
 
 func _ready() -> void:
 	visible = start_visible
+	if player == null:
+		player = get_tree().get_first_node_in_group("player") as Player
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,8 +21,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	text = "vida %d  vel %d  %s  dash aereo %s  pulo extra %d" % [
-		player.health,
+	var hype := player.get_node_or_null("Hype") as Hype
+	text = "hype %d  vel %d  %s  dash aereo %s  pulo extra %d" % [
+		roundi(hype.value) if hype else 0,
 		roundi(player.velocity.length()),
 		Player.State.keys()[player.state],
 		"ok" if player.can_air_dash else "--",

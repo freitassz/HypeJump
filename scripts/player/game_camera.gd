@@ -27,6 +27,8 @@ extends Camera2D
 @export var shake_launch: float = 0.65
 @export var shake_kill: float = 0.5
 @export var shake_damage: float = 0.85
+## Impacto do Hyper Jump (o mais forte).
+@export var shake_super: float = 1.0
 
 var _trauma: float = 0.0
 var _lookahead: Vector2 = Vector2.ZERO
@@ -45,6 +47,7 @@ func _ready() -> void:
 	if _player:
 		_player.damaged.connect(func(_health: int) -> void: shake(shake_damage))
 		_player.respawned.connect(_on_respawned)
+		_player.super_landed.connect(func(_at: Vector2) -> void: shake(shake_super))
 	if _combat:
 		_combat.hit_landed.connect(_on_hit_landed)
 

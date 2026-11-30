@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b5y50p7h51gjh" path="res://scripts/player/combat.gd" id="2_combat"]
 [ext_resource type="Script" uid="uid://c1vjrl5s6kjca" path="res://scripts/player/game_camera.gd" id="3_camera"]
 [ext_resource type="Script" path="res://scripts/player/player_effects.gd" id="4_effects"]
+[ext_resource type="Script" path="res://scripts/player/hype.gd" id="5_hype"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 12)
@@ -38,3 +39,6 @@ script = ExtResource("2_combat")
 
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("4_effects")
+
+[node name="Hype" type="Node" parent="."]
+script = ExtResource("5_hype")

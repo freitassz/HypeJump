@@ -16,11 +16,14 @@ Contexto para quem edita o projeto (incluindo Ziva AI).
 
 ## Movimento (etapa 1)
 - Lógica em `scripts/player/player.gd` (estados `GROUND`, `AIR`, `DASH`, `WALL`, `FALL`); valores ajustáveis no Inspector do nó `Player`.
-- `scenes/objects/wall.tscn` e `hole.tscn` são redimensionáveis pela propriedade `size`.
+- `scenes/objects/wall.tscn`, `hole.tscn`, `spikes.tscn` e `checkpoint.tscn` são redimensionáveis pela propriedade `size`.
 - Sala de teste: `scenes/levels/test_room.tscn`.
+
+## Fases (etapa 6)
+- Fase em `scenes/levels/level_N.tscn`, com nós `Stats` (`LevelStats`), portões (`gate.tscn`), arena (`arena_zone.tscn`), chegada (`goal.tscn`) e o HUD (`scenes/ui/hud.tscn`) por último.
 
 ## Combate (etapa 4)
 - Armas em `scripts/player/combat.gd` (nó `Combat` do player), com valores no Inspector.
 - Inimigos herdam de `scripts/enemies/enemy.gd` e ficam no grupo `enemies`; projéteis inimigos no grupo `enemy_projectiles`.
-- Arena de teste: `scenes/levels/combat_arena.tscn` (cena usada por `main.tscn`). A sala de movimento continua em `test_room.tscn`.
-- A ação `special` ainda não existe no InputMap.
+- Arena de teste: `scenes/levels/combat_arena.tscn`. `main.tscn` abre a fase 1. A sala de movimento continua em `test_room.tscn`.
+- A ação `special` (F / botão Y; toque = fraco, segurar = forte) solta os poderes do Hype; a lógica fica no `Combat` e a barra em `scripts/player/hype.gd`.

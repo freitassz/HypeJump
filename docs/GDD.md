@@ -31,7 +31,7 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 | Kunai | Clique direito | RT |
 | Golpe para cima | Pulo + katana juntos | A + X |
 | Mirar | Mouse | Analógico direito |
-| Poder especial | K | Y |
+| Poder especial | F (toque: fraco; segurar: forte) | Y (igual) |
 
 ## Movimento (núcleo)
 - Sensação estilo Celeste: resposta rápida, com **momentum**. O embalo ganho no dash ou no wall jump decai devagar.
@@ -58,16 +58,41 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 - **Golpe para cima** (em teste): pulo e katana juntos lançam o inimigo para o alto e para a frente; dá para continuar batendo nele no ar, ou jogá-lo num buraco.
 - O golpe não trava o movimento. O pulo espera o golpe acabar; o dash cancela o golpe.
 - Dash é invencível; pulo alto passa por cima de investidas e projéteis.
-- Player com 3 de vida, 1 s invencível após dano, volta ao início ao zerar.
+- Player com 3 de vida, 1 s invencível após dano; ao zerar, volta ao último checkpoint (ou ao início).
+- **Espinhos** (decidido): pisar tira 1 de vida e deixa o personagem lento enquanto estiver em cima, sem teleportar nem empurrar. Diferente do buraco: dá para atravessar pagando o preço. Pulo e dash passam por cima.
 - Outras armas podem ser desbloqueadas depois.
 
 ## Ideias futuras (não implementar ainda)
 - **Hookshot**: kunai presa a uma corda. Ao lançar, se acertar algo, o personagem se puxa até a ponta, no estilo da Hornet em Silksong.
 - Poderes extras com recarga, ligados ao Hype.
+- **Poderes para a loja** (ideias aprovadas pelo autor, para comprar no hub; trocam o poder base ou o super):
+  - Base (custa 1 nível de Hype):
+    - **Leque de kunais**: 5 kunais em leque na direção da mira; bom para limpar grupos à distância.
+    - **Dash relâmpago**: dash longo e invencível que corta tudo no caminho.
+  - Super (barra cheia):
+    - **Modo Hype**: por ~5 s tudo acelera; dash sem recarga, katana com mais alcance e dano.
+    - **Corte instantâneo**: o tempo para, todos os inimigos na tela são marcados e cortados de uma vez.
+  - Item ou melhoria: **bônus passivo por nível de Hype** (um pouco mais de velocidade e dano a cada nível cheio; usar poder gasta o bônus).
 - **Opções de câmera para o jogador**: menu para ajustar zoom (mais perto ou mais longe) e as demais configurações da câmera, como intensidade do tremor e quanto ela olha à frente do movimento e da mira. Os valores já existem como `@export` em `scripts/player/game_camera.gd`; falta expor num menu.
 
 ## Hype (recurso)
-**Decidido.** Barra que sobe ao se mover rápido, atacar encadeado e desviar. Aumenta velocidade/dano e alimenta poderes. Cai se ficar parado.
+**Decidido.** Barra que sobe ao se mover rápido, atacar encadeado e desviar, e alimenta os poderes especiais. Cai se ficar parado. **Não dá bônus passivo** de velocidade ou dano: serve só para os poderes.
+
+### Barra
+- 0 a 100, dividida em **3 níveis**. Um nível completo fica "travado": ficar parado não o esvazia, só a parte incompleta acima dele cai (sem punição severa).
+- **Sobe** (valores iniciais, a ajustar):
+  - Velocidade: acima de ~120, ganha de 8/s até 20/s perto de 300 (embalo de dash e wall jump).
+  - Katana: +4 por acerto, +8 no terceiro golpe, +6 no golpe para cima. Dash-attack +5. Kunai +2.
+  - Matar: +6; matar inimigo no ar: +10 extra.
+  - Desvio: dash atravessando projétil ou inimigo, ou pulo alto por cima de uma investida: +8.
+- **Cai**: parado ou lento (abaixo de ~40) por mais de 1 s, perde 15/s até o nível travado. Levar dano: −20 (pode destravar um nível).
+
+### Poderes (botão Especial: F / Y)
+- **Poder base: Onda de corte** — toque no Especial. Custa **1 nível**. A katana solta uma meia-lua na direção da mira que atravessa inimigos (dano 2) e destrói projéteis, com alcance de ~160 px. Funciona no chão, no ar e em movimento.
+- **Super: Hyper Jump** — **segurar o Especial** (~0,35 s). Só com a **barra cheia**; gasta tudo. O personagem salta muito alto e invencível; enquanto está no ar, uma mira no chão segue o mouse ou analógico (raio limitado). Cai sozinho depois de ~0,6 s, ou antes ao apertar Katana, com impacto em área (dano 2, raio ~48 px) que lança todos os inimigos atingidos para o alto, pronto para continuar o combo. O embalo continua depois da queda.
+
+## Pontos
+Valores iniciais, a ajustar: abater inimigo (corredor 100, atirador 150), +50 se estiver no ar. No fim da fase, bônus por tempo (10 por segundo abaixo do tempo alvo) e por não morrer (500). Servirão de moeda na loja. Morrer não tira pontos.
 
 ## Dificuldade adaptativa (sem punição)
 - Respawn instantâneo, checkpoints frequentes.

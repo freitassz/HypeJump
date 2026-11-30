@@ -4,20 +4,23 @@ Leia este arquivo primeiro ao começar uma conversa nova.
 
 ## Onde estamos
 - **Etapa 1 (movimento): concluída.** Ajustes finos podem vir depois.
-- **Etapa 4 (combate): primeira versão jogável**, feita antes das etapas 2 e 3. Testada pelo autor, que achou divertido lutar em movimento. Ainda em ajuste.
-- **Etapa 2 (sala de teste): parcial.** Há buracos, paredes e respawn; faltam espinhos e checkpoints.
-- **Etapa 3 (game feel): em andamento**, passos 1 a 4 de 5 feitos; falta o ajuste de números depois de jogar.
+- **Etapa 3 (game feel): concluída**, aprovada pelo autor.
+- **Etapa 4 (combate): primeira versão jogável.** Ainda em ajuste.
+- **Etapa 5 (Hype + pontos): feita.** Hype aprovado; pontos por fase aguardando teste.
+- **Etapa 6 (fase 1): corrida e arena montadas**, aguardando teste. Falta o boss.
+- **Etapa 2 (sala de teste): concluída**, espinhos e checkpoint aguardando teste do autor.
+- **Próximo passo:** o autor joga a fase 1 e manda ajustes; depois, conversar sobre os padrões do boss antes de programar.
 
-## Próximo passo: game feel (em andamento)
-Plano aprovado em 5 passos, cada um testável sozinho. Valores como `@export`.
+## Game feel: como está feito
+Concluído em 5 passos. Valores como `@export`.
 
 | Passo | Conteúdo | Situação |
 |---|---|---|
 | 1. Câmera | Tremor e olhar à frente (movimento + mira) | Feito |
 | 2. Impacto | Pausa por tipo de golpe (combo 0,03 s, terceiro 0,07, para cima 0,06, dash 0,04, kunai 0, matar +0,03, levar dano 0,08); pausas não somam, vale a maior; empurrão próprio do dash-attack e da kunai; jogador sem recuo | Feito |
 | 3. Partículas | `CPUParticles2D` sem textura: acerto, dash, pouso (só após pulo), morte de inimigo, projétil destruído | Feito |
-| 4. Retorno visual | Inimigo deforma ao apanhar; jogador deforma leve no pulo/pouso/dash (desligável); vida em ícones; HUD de depuração liga/desliga com F3 | **Feito, aguardando teste do autor** |
-| 5. Ajuste de números | Conforme a lista do autor | Próximo |
+| 4. Retorno visual | Inimigo deforma ao apanhar; jogador deforma leve no pulo/pouso/dash (desligável); vida em ícones; HUD de depuração liga/desliga com F3 | Feito |
+| 5. Ajuste de números | Conforme a lista do autor | Aprovado pelo autor |
 
 Decisões tomadas:
 - A pausa no acerto congela o jogo todo (`Engine.time_scale`), como já era.
@@ -38,11 +41,35 @@ Como está feito:
 
 Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvido com interpolação de física e câmera em modo de física; não desfazer.
 
+## Hype: como está feito
+- `scripts/player/hype.gd` (`Hype`, nó `Hype` do player): valor 0 a 100, níveis, ganho, perda e desvios; todos os números no Inspector. `spend()`, `is_full()`, `full_levels()`, sinal `changed`.
+- Desvio: estar em dash ou no alto do pulo (sem poder levar dano) a até `dodge_radius` de um projétil inimigo ou de um inimigo com `is_dangerous()` (corredor investindo). Cada ameaça conta uma vez até pisar no chão.
+- `Enemy.died_airborne` marca morte no ar (Hype extra).
+- Ação `special` no InputMap: F e botão Y (3). Toque = onda; segurar `special_hold_time` (0,35 s) com a barra cheia = Hyper Jump. Sem a barra cheia, a onda sai no aperto.
+- Onda de corte: `scripts/player/slash_wave.gd` (`SlashWave`), disparada pelo `Combat` (grupo "Onda de corte"). Com a barra cheia, a onda sai ao soltar o botão.
+- Hyper Jump: estado `SUPER` em `player.gd` (grupo "Hyper Jump": altura, tempos, perspectiva), invencível; o `Combat` move o alvo (`super_target`) pela mira, desenha a mira no chão e aplica o impacto no sinal `Player.super_landed`. Dano 2 (não 3, para o inimigo comum sobreviver lançado e o combo continuar).
+- Novos `Combat.HitKind`: `WAVE` e `SUPER`. Os poderes não enchem a barra.
+- HUD: `scripts/ui/hype_bar.gd` (nó `HUD/HypeBar`), 3 segmentos; cheia, pisca. O HUD de depuração mostra o valor do Hype no lugar da vida.
+
+## Espinhos e checkpoint: como está feito
+- `scenes/objects/spikes.tscn` (`Spikes`, redimensionável por `size`): pisar tira `damage` de vida sem empurrão, dá a invencibilidade normal e limita a velocidade no chão a `speed_factor` (0,45) da máxima. Continuar em cima fere de novo quando a invencibilidade acaba. Pulo e dash passam por cima. Não usam a camada 6 (senão contariam como buraco); o player consulta o grupo `spikes`. O último chão seguro nunca é salvo sobre eles. Inimigos não são afetados.
+- `scenes/objects/checkpoint.tscn` (`Checkpoint`): passar por ele o acende (só um por vez) e chama `Player.set_checkpoint`; ao zerar a vida, o player volta para ele. Cair em buraco continua voltando ao último chão seguro. Inimigos não são reiniciados.
+- Estão na arena e na sala de teste.
+
+## Fase 1 e pontos: como está feito
+- Trajeto: buraco estreito, slalom de paredes, faixa de espinhos, checkpoint, buraco largo, 2 inimigos, ponte entre buracos, checkpoint, arena com 2 ondas (3 e 5 inimigos), corredor de saída e chegada.
+- `LevelStats` (`scripts/systems/level_stats.gd`, nó `Stats`): pontos, tempo, mortes, abates. Corredor 100, atirador 150 (`Enemy.score_value`), +50 se morrer no ar. Cada inimigo pontua uma vez. Bônus no fim: 10 por segundo abaixo de 180 s e 500 sem morrer. Pontos não são salvos entre partidas (loja ainda não existe).
+- `ArenaZone` (`scenes/objects/arena_zone.tscn`): filhos diretos são ondas com os inimigos; `entry_gates` e `exit_gates` apontam para `Gate`. Inimigos ficam dormentes (`make_dormant`/`wake`) até a vez deles e não voltam depois de mortos. Morrer na arena a reinicia.
+- `Goal` encerra a fase; `scripts/ui/results_screen.gd` pausa o jogo e Pulo ou Katana recarrega a cena.
+- `scenes/ui/hud.tscn`: vida, Hype, pontos, resultado e HUD de depuração (começa escondido, F3). Colocar por último na cena da fase. A arena e a sala de teste ainda usam o HUD antigo, sem pontos.
+- Novo sinal `Player.died`.
+
 ## O que está no jogo
-- `main.tscn` abre `scenes/levels/combat_arena.tscn`: 2 corredores, 1 atirador, 1 buraco, 1 pilar.
+- `main.tscn` abre `scenes/levels/level_1.tscn` (fase 1).
+- `scenes/levels/combat_arena.tscn`: arena de teste com inimigos que voltam (jogar com F6).
 - `scenes/levels/test_room.tscn`: sala de movimento (jogar com F6).
 - Movimento: `scripts/player/player.gd`. Combate: `scripts/player/combat.gd` e `kunai.gd`. Inimigos: `scripts/enemies/`.
-- O texto no topo da tela é um HUD de depuração (`scripts/ui/debug_hud.gd`).
+- HUD: vida e Hype no canto; o texto de depuração (`scripts/ui/debug_hud.gd`) liga e desliga com F3.
 
 ## Preferências do autor
 - **Não gerar sprites, arte ou áudio sem pedido.** Usar formas geométricas.
@@ -57,5 +84,4 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 
 ## Pontos a observar
 - Um dash sobre o buraco estreito já alcança o outro lado sem pulo (`dash_end_grace`).
-- A ação `special` e o poder especial ainda não existem.
 - A pasta antiga `Documentação` ficou obsoleta; a documentação válida é a deste projeto.
