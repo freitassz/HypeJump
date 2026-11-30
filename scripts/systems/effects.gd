@@ -37,3 +37,35 @@ static func burst(parent: Node, at: Vector2, color: Color, amount: int, speed: f
 	particles.global_position = at
 	particles.emitting = true
 	return particles
+
+
+## Deforma `node` esticando ao longo de `direction` e volta ao normal em `duration`.
+## `amount` positivo estica na direção (e afina no outro eixo); negativo achata.
+## Mexe só no `transform` do nó; outro squash no mesmo nó substitui o anterior.
+static func squash(node: Node2D, direction: Vector2, amount: float, duration: float) -> void:
+	if node == null or is_zero_approx(amount) or duration <= 0.0 or direction == Vector2.ZERO:
+		return
+	if not node.has_meta(&"squash_base"):
+		node.set_meta(&"squash_base", node.transform)
+	var base: Transform2D = node.get_meta(&"squash_base")
+	if node.has_meta(&"squash_tween"):
+		var old: Tween = node.get_meta(&"squash_tween")
+		if old and old.is_valid():
+			old.kill()
+	var d := direction.normalized()
+	var tween := node.create_tween()
+	# Segura a deformação no começo e volta suave.
+	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_method(func(t: float) -> void:
+		node.transform = stretch_transform(d, t) * base, amount, 0.0, duration)
+	node.set_meta(&"squash_tween", tween)
+
+
+## Escala `1 + amount` ao longo de `d` e o inverso no eixo perpendicular (mantém a área).
+static func stretch_transform(d: Vector2, amount: float) -> Transform2D:
+	var along := maxf(1.0 + amount, 0.1)
+	var across := 1.0 / along
+	var p := d.orthogonal()
+	var x := d * (along * d.x) + p * (across * p.x)
+	var y := d * (along * d.y) + p * (across * p.y)
+	return Transform2D(x, y, Vector2.ZERO)

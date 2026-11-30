@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="health_bar"]
 
 [node name="TestRoom" type="Node2D"]
 
@@ -62,9 +63,17 @@ position = Vector2(80, 160)
 
 [node name="DebugLabel" type="Label" parent="HUD" node_paths=PackedStringArray("player")]
 offset_left = 4.0
-offset_top = 2.0
+offset_top = 12.0
 offset_right = 316.0
-offset_bottom = 14.0
+offset_bottom = 24.0
 theme_override_font_sizes/font_size = 8
 script = ExtResource("4")
 player = NodePath("../../Player")
+
+[node name="HealthBar" type="Control" parent="HUD"]
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 40.0
+offset_bottom = 11.0
+mouse_filter = 2
+script = ExtResource("health_bar")

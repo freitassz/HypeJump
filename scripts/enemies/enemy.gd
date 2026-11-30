@@ -21,6 +21,11 @@ const HOLE_MASK: int = 1 << 5
 ## Volta depois de morrer, para facilitar os testes (0 = não volta).
 @export var revive_time: float = 3.0
 
+@export_group("Deformação ao apanhar")
+## Quanto estica na direção do empurrão (0 desliga).
+@export var hit_stretch: float = 0.4
+@export var hit_stretch_time: float = 0.18
+
 @export_group("Partículas da morte")
 @export var death_amount: int = 16
 @export var death_speed: float = 90.0
@@ -65,6 +70,7 @@ func take_hit(damage: int, push: Vector2) -> void:
 	_flash_left = 0.1
 	_stun_left = stun_time
 	velocity = push
+	Effects.squash(_body, push, hit_stretch, hit_stretch_time)
 	_on_interrupted()
 	if is_airborne():
 		# Mantém o inimigo no alto para continuar o combo.

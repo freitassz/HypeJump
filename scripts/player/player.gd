@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal fell
 signal respawned
 signal dash_started
+## Começou um pulo (do chão, extra ou de parede).
+signal jumped
 ## Tocou o chão depois de um pulo de verdade (não conta o fim de um dash no chão).
 signal landed
 signal damaged(health: int)
@@ -375,6 +377,7 @@ func _start_jump() -> void:
 	_air_left = jump_duration
 	_buffer_left = 0.0
 	_coyote_left = 0.0
+	jumped.emit()
 
 
 ## Pulo extra: pode mudar a direção do embalo sem perder velocidade.

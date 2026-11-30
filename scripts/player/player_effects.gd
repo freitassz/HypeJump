@@ -1,5 +1,5 @@
 extends Node
-## Partículas do player: acerto, dash, pouso e projétil destruído.
+## Partículas e deformação do player: acerto, dash, pulo, pouso e projétil destruído.
 ## Só escuta sinais do `Player` e do `Combat`; não mexe em nenhum dos dois.
 
 @export_group("Acerto")
@@ -34,13 +34,25 @@ extends Node
 @export var shot_speed: float = 70.0
 @export var shot_color: Color = Color(1.0, 0.6, 0.15)
 
+@export_group("Deformação do player")
+@export var squash_enabled: bool = true
+## Estica para cima ao pular.
+@export var jump_stretch: float = 0.2
+## Achata ao pousar.
+@export var land_squash: float = 0.25
+## Estica na direção do dash.
+@export var dash_stretch: float = 0.3
+@export var squash_time: float = 0.15
+
 @onready var _player: Player = get_parent() as Player
 @onready var _combat: Combat = _player.get_node_or_null("Combat") as Combat
+@onready var _body: Node2D = _player.get_node("Visual/Body")
 
 
 func _ready() -> void:
 	_player.dash_started.connect(_on_dash_started)
 	_player.landed.connect(_on_landed)
+	_player.jumped.connect(_on_jumped)
 	if _combat:
 		_combat.hit_landed.connect(_on_hit_landed)
 		_combat.projectile_destroyed.connect(_on_projectile_destroyed)
@@ -65,12 +77,24 @@ func _on_dash_started() -> void:
 	# Nuvem para trás, no ponto de partida.
 	Effects.burst(_world(), _player.global_position, dash_color, dash_amount, dash_speed,
 			-_player.get_dash_direction(), dash_spread, dash_lifetime)
+	_squash(_player.get_dash_direction(), dash_stretch)
+
+
+func _on_jumped() -> void:
+	_squash(Vector2.UP, jump_stretch)
 
 
 func _on_landed() -> void:
 	# Anel de poeira nos pés (a sombra fica 5 px abaixo do centro).
 	Effects.burst(_world(), _player.global_position + Vector2(0, 5), land_color, land_amount,
 			land_speed, Vector2.ZERO, 180.0, land_lifetime)
+	# Achatar na vertical = esticar negativo para cima.
+	_squash(Vector2.UP, -land_squash)
+
+
+func _squash(direction: Vector2, amount: float) -> void:
+	if squash_enabled:
+		Effects.squash(_body, direction, amount, squash_time)
 
 
 func _on_projectile_destroyed(at: Vector2) -> void:
