@@ -33,13 +33,13 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 ## Movimento (núcleo)
 - Aceleração/desaceleração suaves, velocidade alta.
 - **Dash** curto com cooldown mínimo; pode ser encadeado ao ataque.
-- **Pulo (botão separado do dash)**: hop com altura falsa e sombra (opção A). Cruza buracos e obstáculos baixos, com coyote time e jump buffer. **Experimental**: se deixar o parkour confuso, removemos e o dash passa a cobrir buracos (opção B).
+- **Pulo (botão separado do dash)** — **decidido**: hop com altura falsa e sombra. Cruza buracos e obstáculos baixos, com coyote time e jump buffer.
 - Buracos: cair = respawn imediato no último ponto seguro (dano leve ou nenhum).
 - Momentum: manter velocidade enche o **Hype** (ver abaixo).
 
 ## Combate
 - **Nunca para o personagem**: ataque é executado em movimento.
-- **Mira: direção do mouse**, ataque em qualquer direção (360°). No controle, analógico direito. Mira assistida: não confirmada, avaliar depois.
+- **Mira: direção do mouse**, ataque em qualquer direção (360°). No controle, analógico direito. **Mira assistida: decidida**, entra no combate (etapa 4 do roadmap); intensidade a ajustar em teste.
 - **Pulo e ataque**: não se pode iniciar o pulo durante o ataque, mas existem **ataques aéreos** (atacar já pulando).
 - Dash-attack: dar dash atravessando inimigo causa dano.
 - Armas desbloqueáveis (ex.: espada curta, rajada, boomerang) trocam o estilo.
