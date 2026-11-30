@@ -64,6 +64,7 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 ## Ideias futuras (não implementar ainda)
 - **Hookshot**: kunai presa a uma corda. Ao lançar, se acertar algo, o personagem se puxa até a ponta, no estilo da Hornet em Silksong.
 - Poderes extras com recarga, ligados ao Hype.
+- **Opções de câmera para o jogador**: menu para ajustar zoom (mais perto ou mais longe) e as demais configurações da câmera, como intensidade do tremor e quanto ela olha à frente do movimento e da mira. Os valores já existem como `@export` em `scripts/player/game_camera.gd`; falta expor num menu.
 
 ## Hype (recurso)
 **Decidido.** Barra que sobe ao se mover rápido, atacar encadeado e desviar. Aumenta velocidade/dano e alimenta poderes. Cai se ficar parado.

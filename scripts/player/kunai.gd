@@ -2,6 +2,8 @@ class_name Kunai
 extends Node2D
 ## Projétil do player. Para em paredes e no primeiro inimigo; passa sobre buracos.
 
+signal hit_enemy(enemy: Enemy)
+
 var direction: Vector2 = Vector2.RIGHT
 var speed: float = 360.0
 var damage: int = 1
@@ -37,6 +39,7 @@ func _physics_process(delta: float) -> void:
 		var closest := Geometry2D.get_closest_point_to_segment(enemy.global_position, from, to)
 		if closest.distance_to(enemy.global_position) <= enemy.radius + hit_radius:
 			enemy.take_hit(damage, direction * knockback)
+			hit_enemy.emit(enemy)
 			queue_free()
 			return
 	global_position = to

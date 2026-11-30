@@ -21,6 +21,12 @@ const HOLE_MASK: int = 1 << 5
 ## Volta depois de morrer, para facilitar os testes (0 = não volta).
 @export var revive_time: float = 3.0
 
+@export_group("Partículas da morte")
+@export var death_amount: int = 16
+@export var death_speed: float = 90.0
+@export var death_lifetime: float = 0.4
+@export var death_size: float = 2.0
+
 var health: int = 0
 
 var _stun_left: float = 0.0
@@ -113,7 +119,7 @@ func _physics_process(delta: float) -> void:
 	# No chão sobre um buraco, cai. Lançar inimigos neles funciona.
 	if not is_airborne() and is_over_hole(global_position):
 		health = 0
-		_die()
+		_die(true)
 	_visual.position.y = move_toward(_visual.position.y, -height, 220.0 * delta)
 	_body.color = Color.WHITE if _flash_left > 0.0 else _current_color()
 
@@ -153,7 +159,12 @@ func is_over_hole(point: Vector2) -> bool:
 	return not get_world_2d().direct_space_state.intersect_point(query, 1).is_empty()
 
 
-func _die() -> void:
+## `fell`: caiu num buraco; aí só encolhe, sem explosão.
+func _die(fell: bool = false) -> void:
+	if not fell:
+		# Na cor do corpo, saindo da altura em que estava (pode ter morrido no ar).
+		Effects.burst(get_parent(), _visual.global_position, _body_color, death_amount,
+				death_speed, Vector2.ZERO, 180.0, death_lifetime, death_size)
 	_dead = true
 	_dead_left = revive_time
 	_air_left = 0.0

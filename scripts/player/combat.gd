@@ -1,8 +1,14 @@
+class_name Combat
 extends Node
 ## Armas do player: katana (combo de 3 e golpe para cima), kunai e dash-attack.
 ## Nunca altera o movimento: atacar acontece em movimento.
 
-signal hit_landed(enemy: Enemy)
+## Qual arma ou golpe acertou; usado pelo game feel (câmera, partículas, pausa).
+enum HitKind { COMBO, FINISHER, LAUNCH, DASH, KUNAI }
+
+signal hit_landed(enemy: Enemy, kind: HitKind)
+## A katana destruiu um projétil inimigo.
+signal projectile_destroyed(at: Vector2)
 
 @export_group("Katana")
 @export var swing_duration: float = 0.12
@@ -23,8 +29,6 @@ signal hit_landed(enemy: Enemy)
 @export var finisher_damage: int = 2
 @export var knockback: float = 90.0
 @export var finisher_knockback: float = 200.0
-## Pausa curtíssima ao acertar (0 desliga).
-@export var hit_pause: float = 0.035
 
 @export_group("Golpe para cima")
 ## Diferença máxima entre apertar pulo e ataque.
@@ -40,6 +44,7 @@ signal hit_landed(enemy: Enemy)
 @export var kunai_cooldown: float = 0.25
 @export var kunai_speed: float = 360.0
 @export var kunai_damage: int = 1
+@export var kunai_knockback: float = 80.0
 
 @export_group("Mira")
 ## Correção máxima em direção ao inimigo mais próximo (graus).
@@ -49,6 +54,21 @@ signal hit_landed(enemy: Enemy)
 @export_group("Dash-attack")
 @export var dash_damage: int = 1
 @export var dash_hit_radius: float = 7.0
+## Empurrão na direção do dash.
+@export var dash_knockback: float = 140.0
+
+@export_group("Pausa no acerto")
+## Congela o jogo por um instante (segundos; 0 desliga). Pausas juntas não somam: vale a maior.
+@export var pause_combo: float = 0.03
+@export var pause_finisher: float = 0.07
+@export var pause_launch: float = 0.06
+@export var pause_dash: float = 0.04
+@export var pause_kunai: float = 0.0
+## Somado à pausa do golpe que mata.
+@export var pause_kill_bonus: float = 0.03
+@export var pause_player_hurt: float = 0.08
+## Velocidade do jogo durante a pausa.
+@export_range(0.0, 1.0) var pause_time_scale: float = 0.05
 
 ## 0, 1 ou 2: qual golpe do combo é o atual.
 var combo_step: int = 0
@@ -67,6 +87,8 @@ var _kunai_left: float = 0.0
 var _swing_hits: Array[Node] = []
 var _dash_hits: Array[Node] = []
 var _slash_drawn: bool = false
+## Momento (tempo real, ms) em que a pausa atual acaba; 0 = sem pausa.
+var _pause_until_ms: int = 0
 
 @onready var _player: Player = get_parent()
 
@@ -74,6 +96,8 @@ var _slash_drawn: bool = false
 func _ready() -> void:
 	_player.dash_started.connect(_on_dash_started)
 	_player.respawned.connect(_cancel_swing)
+	_player.damaged.connect(func(_health: int) -> void: hit_pause(pause_player_hurt))
+	hit_landed.connect(_on_hit_landed)
 
 
 func _input(event: InputEvent) -> void:
@@ -193,6 +217,12 @@ func _process_swing(delta: float) -> void:
 		launching = false
 
 
+func _current_hit_kind() -> HitKind:
+	if launching:
+		return HitKind.LAUNCH
+	return HitKind.FINISHER if combo_step == 2 else HitKind.COMBO
+
+
 func _current_reach() -> float:
 	if launching:
 		return launch_reach
@@ -211,6 +241,7 @@ func _apply_swing() -> void:
 	# A katana destrói projéteis inimigos.
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
 		if _in_arc(shot.global_position, 4.0):
+			projectile_destroyed.emit(shot.global_position)
 			shot.queue_free()
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
@@ -225,16 +256,31 @@ func _apply_swing() -> void:
 			enemy.take_hit(finisher_damage if finisher else damage, aim * force)
 		# Acertar com a katana devolve o dash aéreo.
 		_player.can_air_dash = true
-		hit_landed.emit(enemy)
-		_pause_on_hit()
+		hit_landed.emit(enemy, _current_hit_kind())
 
 
-func _pause_on_hit() -> void:
-	if hit_pause <= 0.0 or Engine.time_scale < 1.0:
+func _on_hit_landed(enemy: Enemy, kind: HitKind) -> void:
+	var duration: float = [pause_combo, pause_finisher, pause_launch, pause_dash, pause_kunai][kind]
+	if not enemy.is_alive():
+		duration += pause_kill_bonus
+	hit_pause(duration)
+
+
+## Congela o jogo por `duration` segundos de tempo real. Se já houver pausa,
+## só estende até o fim mais tardio: pausas não somam.
+func hit_pause(duration: float) -> void:
+	if duration <= 0.0:
 		return
-	Engine.time_scale = 0.05
-	await get_tree().create_timer(hit_pause, true, false, true).timeout
-	Engine.time_scale = 1.0
+	var end_ms := Time.get_ticks_msec() + roundi(duration * 1000.0)
+	_pause_until_ms = maxi(_pause_until_ms, end_ms)
+	Engine.time_scale = pause_time_scale
+
+
+## Em `_process`, que continua rodando a cada quadro mesmo com o jogo quase parado.
+func _process(_delta: float) -> void:
+	if _pause_until_ms > 0 and Time.get_ticks_msec() >= _pause_until_ms:
+		_pause_until_ms = 0
+		Engine.time_scale = 1.0
 
 
 func _exit_tree() -> void:
@@ -247,6 +293,8 @@ func _throw_kunai() -> void:
 	kunai.direction = get_aim_direction(assist_range)
 	kunai.speed = kunai_speed
 	kunai.damage = kunai_damage
+	kunai.knockback = kunai_knockback
+	kunai.hit_enemy.connect(func(enemy: Enemy) -> void: hit_landed.emit(enemy, HitKind.KUNAI))
 	var world := _player.get_parent()
 	world.add_child(kunai)
 	kunai.global_position = _player.global_position + kunai.direction * 8.0
@@ -260,8 +308,8 @@ func _process_dash_attack() -> void:
 			continue
 		if enemy.global_position.distance_to(_player.global_position) <= enemy.radius + dash_hit_radius:
 			_dash_hits.append(enemy)
-			enemy.take_hit(dash_damage, _player.velocity.normalized() * knockback)
-			hit_landed.emit(enemy)
+			enemy.take_hit(dash_damage, _player.velocity.normalized() * dash_knockback)
+			hit_landed.emit(enemy, HitKind.DASH)
 
 
 func _on_dash_started() -> void:

@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal fell
 signal respawned
 signal dash_started
+## Tocou o chão depois de um pulo de verdade (não conta o fim de um dash no chão).
+signal landed
 signal damaged(health: int)
 
 enum State { GROUND, AIR, DASH, WALL, FALL }
@@ -393,12 +395,15 @@ func _apply_dash_boost() -> void:
 
 
 func _land() -> void:
+	var was_jumping := _jumping
 	_jumping = false
 	_refill_normal = Vector2.ZERO
 	if is_over_hole(global_position):
 		_start_fall()
 		return
 	state = State.GROUND
+	if was_jumping:
+		landed.emit()
 	_released_normal = Vector2.ZERO
 	can_air_dash = true
 	air_jumps_left = max_air_jumps
@@ -543,6 +548,11 @@ func _jump_requested() -> bool:
 
 
 ## Usado pelo golpe para cima: pula agora se ainda houver como.
+## Direção do dash atual (ou do último).
+func get_dash_direction() -> Vector2:
+	return _dash_direction
+
+
 func is_airborne() -> bool:
 	return state == State.AIR or (state == State.DASH and _dash_in_air)
 
