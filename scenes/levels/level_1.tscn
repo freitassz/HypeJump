@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://scripts/systems/level_stats.gd" id="stats"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="e_flyer"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="e_shield"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/break_pillar.tscn" id="pillar"]
 
 [node name="Level1" type="Node2D"]
 
@@ -27,7 +29,15 @@ polygon = PackedVector2Array(1384, -60, 1896, -60, 1896, 300, 1384, 300)
 
 [node name="FloorExit" type="Polygon2D" parent="."]
 color = Color(0.2, 0.26, 0.45, 1)
-polygon = PackedVector2Array(1880, 60, 2100, 60, 2100, 180, 1880, 180)
+polygon = PackedVector2Array(1880, 60, 2060, 60, 2060, 180, 1880, 180)
+
+[node name="FloorBoss" type="Polygon2D" parent="."]
+color = Color(0.2, 0.26, 0.45, 1)
+polygon = PackedVector2Array(2044, 10, 2436, 10, 2436, 230, 2044, 230)
+
+[node name="FloorEnd" type="Polygon2D" parent="."]
+color = Color(0.2, 0.26, 0.45, 1)
+polygon = PackedVector2Array(2420, 60, 2600, 60, 2600, 180, 2420, 180)
 
 [node name="HoleStart" parent="." instance=ExtResource("hole")]
 position = Vector2(320, 120)
@@ -109,18 +119,6 @@ size = Vector2(16, 64)
 position = Vector2(1776, 208)
 size = Vector2(16, 64)
 
-[node name="ExitTop" parent="." instance=ExtResource("wall")]
-position = Vector2(2006, 52)
-size = Vector2(220, 16)
-
-[node name="ExitBottom" parent="." instance=ExtResource("wall")]
-position = Vector2(2006, 188)
-size = Vector2(220, 16)
-
-[node name="ExitEnd" parent="." instance=ExtResource("wall")]
-position = Vector2(2108, 120)
-size = Vector2(16, 120)
-
 [node name="GateEntry" parent="." instance=ExtResource("gate")]
 position = Vector2(1392, 120)
 size = Vector2(16, 120)
@@ -135,9 +133,73 @@ position = Vector2(776, 120)
 [node name="CheckpointArena" parent="." instance=ExtResource("checkpoint")]
 position = Vector2(1340, 120)
 
+[node name="ExitTop" parent="." instance=ExtResource("wall")]
+position = Vector2(1970, 52)
+size = Vector2(148, 16)
+
+[node name="ExitBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(1970, 188)
+size = Vector2(148, 16)
+
+[node name="BossTop" parent="." instance=ExtResource("wall")]
+position = Vector2(2240, 2)
+size = Vector2(392, 16)
+
+[node name="BossBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(2240, 238)
+size = Vector2(392, 16)
+
+[node name="BossLeftTop" parent="." instance=ExtResource("wall")]
+position = Vector2(2052, 35)
+size = Vector2(16, 50)
+
+[node name="BossLeftBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(2052, 205)
+size = Vector2(16, 50)
+
+[node name="BossRightTop" parent="." instance=ExtResource("wall")]
+position = Vector2(2428, 35)
+size = Vector2(16, 50)
+
+[node name="BossRightBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(2428, 205)
+size = Vector2(16, 50)
+
+[node name="EndTop" parent="." instance=ExtResource("wall")]
+position = Vector2(2526, 52)
+size = Vector2(180, 16)
+
+[node name="EndBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(2526, 188)
+size = Vector2(180, 16)
+
+[node name="EndWall" parent="." instance=ExtResource("wall")]
+position = Vector2(2608, 120)
+size = Vector2(16, 120)
+
+[node name="GateBossEntry" parent="." instance=ExtResource("gate")]
+position = Vector2(2052, 120)
+size = Vector2(16, 120)
+
+[node name="GateBossExit" parent="." instance=ExtResource("gate")]
+position = Vector2(2428, 120)
+size = Vector2(16, 120)
+
+[node name="CheckpointBoss" parent="." instance=ExtResource("checkpoint")]
+position = Vector2(1980, 120)
+
 [node name="Goal" parent="." instance=ExtResource("goal")]
-position = Vector2(2060, 120)
+position = Vector2(2560, 120)
 size = Vector2(40, 120)
+
+[node name="PillarABoss" parent="." instance=ExtResource("pillar")]
+position = Vector2(2160, 70)
+
+[node name="PillarBBoss" parent="." instance=ExtResource("pillar")]
+position = Vector2(2320, 70)
+
+[node name="PillarCBoss" parent="." instance=ExtResource("pillar")]
+position = Vector2(2240, 182)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(60, 120)
@@ -215,7 +277,24 @@ position = Vector2(1680, 120)
 detection_range = 600.0
 revive_time = 0.0
 
+[node name="BossArena" parent="." node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
+position = Vector2(2250, 120)
+size = Vector2(320, 220)
+entry_gates = [NodePath("../GateBossEntry")]
+exit_gates = [NodePath("../GateBossExit")]
+spawn_stun = 1.2
+instant_retry = true
+retry_offset = Vector2(-145, 0)
+
+[node name="Wave1" type="Node2D" parent="BossArena"]
+position = Vector2(-2250, -120)
+
+[node name="Ram" parent="BossArena/Wave1" instance=ExtResource("ram")]
+position = Vector2(2320, 120)
+arena_rect = Rect2(2060, 10, 360, 220)
+
 [node name="Stats" type="Node" parent="."]
 script = ExtResource("stats")
+target_time = 240.0
 
 [node name="HUD" parent="." instance=ExtResource("hud")]

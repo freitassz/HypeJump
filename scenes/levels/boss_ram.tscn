@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/gate.tscn" id="gate"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal.tscn" id="goal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/break_pillar.tscn" id="pillar"]
 [ext_resource type="PackedScene" uid="uid://cg82ottx1qi7c" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
 [ext_resource type="Script" uid="uid://dsouy1sm4kxp7" path="res://scripts/systems/level_stats.gd" id="stats"]
@@ -60,14 +61,6 @@ size = Vector2(16, 50)
 position = Vector2(528, 215)
 size = Vector2(16, 50)
 
-[node name="PillarA" parent="." unique_id=1147121333 instance=ExtResource("wall")]
-position = Vector2(280, 80)
-size = Vector2(24, 24)
-
-[node name="PillarB" parent="." unique_id=994681116 instance=ExtResource("wall")]
-position = Vector2(400, 180)
-size = Vector2(24, 24)
-
 [node name="ExitTop" parent="." unique_id=1079172098 instance=ExtResource("wall")]
 position = Vector2(626, 62)
 size = Vector2(180, 16)
@@ -95,6 +88,15 @@ position = Vector2(90, 130)
 position = Vector2(660, 130)
 size = Vector2(40, 120)
 
+[node name="PillarA" parent="." unique_id=538444352 instance=ExtResource("pillar")]
+position = Vector2(260, 80)
+
+[node name="PillarB" parent="." unique_id=1770297682 instance=ExtResource("pillar")]
+position = Vector2(420, 80)
+
+[node name="PillarC" parent="." unique_id=1176868715 instance=ExtResource("pillar")]
+position = Vector2(340, 192)
+
 [node name="Player" parent="." unique_id=1981721241 instance=ExtResource("player")]
 position = Vector2(40, 130)
 
@@ -104,6 +106,8 @@ size = Vector2(320, 220)
 entry_gates = [NodePath("../GateEntry")]
 exit_gates = [NodePath("../GateExit")]
 spawn_stun = 1.2
+instant_retry = true
+retry_offset = Vector2(-145, 0)
 
 [node name="Wave1" type="Node2D" parent="Arena" unique_id=56229278]
 position = Vector2(-350, -130)

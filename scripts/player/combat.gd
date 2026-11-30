@@ -9,6 +9,8 @@ enum HitKind { COMBO, FINISHER, LAUNCH, DASH, KUNAI, WAVE, SUPER }
 signal hit_landed(enemy: Enemy, kind: HitKind)
 ## A katana destruiu um projétil inimigo.
 signal projectile_destroyed(at: Vector2)
+## A katana devolveu um projétil (pedra do boss).
+signal projectile_deflected(at: Vector2)
 
 @export_group("Katana")
 @export var swing_duration: float = 0.12
@@ -86,6 +88,7 @@ signal projectile_destroyed(at: Vector2)
 @export var pause_launch: float = 0.06
 @export var pause_dash: float = 0.04
 @export var pause_kunai: float = 0.0
+@export var pause_deflect: float = 0.05
 @export var pause_wave: float = 0.03
 ## Pausa do impacto do Hyper Jump (mesmo sem acertar ninguém).
 @export var pause_super: float = 0.1
@@ -291,6 +294,7 @@ func _fire_wave() -> void:
 	wave.knockback = wave_knockback
 	wave.hit_enemy.connect(func(enemy: Enemy) -> void: hit_landed.emit(enemy, HitKind.WAVE))
 	wave.projectile_destroyed.connect(func(at: Vector2) -> void: projectile_destroyed.emit(at))
+	wave.projectile_deflected.connect(func(at: Vector2) -> void: projectile_deflected.emit(at))
 	_player.get_parent().add_child(wave)
 	wave.global_position = _player.global_position + wave.direction * 6.0
 	wave.reset_physics_interpolation()
@@ -340,8 +344,7 @@ func _on_super_landed(at: Vector2) -> void:
 	hit_pause(pause_super)
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
 		if shot.global_position.distance_to(at) <= super_radius:
-			projectile_destroyed.emit(shot.global_position)
-			shot.queue_free()
+			_break_shot(shot)
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if not enemy.is_alive():
@@ -372,6 +375,17 @@ func _make_reticle() -> Node2D:
 	return ring
 
 
+## Destrói um projétil inimigo, ou o devolve se ele souber voltar.
+func _break_shot(shot: Node2D) -> void:
+	if shot.has_method("deflect"):
+		shot.deflect()
+		projectile_deflected.emit(shot.global_position)
+		hit_pause(pause_deflect)
+	else:
+		projectile_destroyed.emit(shot.global_position)
+		shot.queue_free()
+
+
 func _current_hit_kind() -> HitKind:
 	if launching:
 		return HitKind.LAUNCH
@@ -395,9 +409,8 @@ func _in_arc(point: Vector2, extra: float) -> bool:
 func _apply_swing() -> void:
 	# A katana destrói projéteis inimigos.
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
-		if _in_arc(shot.global_position, 4.0):
-			projectile_destroyed.emit(shot.global_position)
-			shot.queue_free()
+		if _in_arc(shot.global_position, 6.0):
+			_break_shot(shot)
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if _swing_hits.has(enemy) or not enemy.is_alive() or not _in_arc(enemy.global_position, enemy.radius):

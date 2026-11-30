@@ -66,6 +66,7 @@ func _ready() -> void:
 	if _combat:
 		_combat.hit_landed.connect(_on_hit_landed)
 		_combat.projectile_destroyed.connect(_on_projectile_destroyed)
+		_combat.projectile_deflected.connect(_on_projectile_destroyed)
 
 
 func _world() -> Node:

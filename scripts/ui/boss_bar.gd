@@ -31,6 +31,9 @@ func _draw() -> void:
 	var fill := float(_boss.health) / float(maxi(_boss.max_health, 1))
 	draw_rect(Rect2(origin, Vector2(bar_width * fill, bar_height)),
 			enraged_color if _boss.is_enraged() else fill_color)
+	for mark in _boss.phase_marks:
+		var x := origin.x + bar_width * mark
+		draw_line(Vector2(x, origin.y), Vector2(x, origin.y + bar_height), outline_color, 1.0)
 	draw_rect(rect, outline_color, false, 1.0)
 	draw_string(get_theme_default_font(), origin + Vector2(0, -2), _boss.boss_name,
 			HORIZONTAL_ALIGNMENT_CENTER, bar_width, 8)

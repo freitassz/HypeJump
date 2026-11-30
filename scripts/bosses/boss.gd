@@ -4,6 +4,8 @@ extends Enemy
 ## Fica no grupo "bosses", que a barra de vida consulta.
 
 @export var boss_name: String = "Boss"
+## Marcas na barra de vida (frações), onde o boss muda de fase.
+@export var phase_marks: Array[float] = []
 @export var guard_color: Color = Color(0.85, 0.95, 1.0)
 
 
@@ -39,12 +41,22 @@ func take_hit(damage: int, push: Vector2) -> bool:
 		Effects.burst(get_parent(), global_position + side * radius, guard_color,
 				5, 70.0, side, 50.0, 0.18)
 		return false
+	_apply_damage(damage, push)
+	return true
+
+
+## Dano que ignora a defesa (ataques do próprio boss devolvidos).
+func damage_direct(amount: int, push: Vector2) -> void:
+	if is_alive():
+		_apply_damage(amount, push)
+
+
+func _apply_damage(damage: int, push: Vector2) -> void:
 	health = maxi(health - damage, 0)
 	_flash_left = 0.1
 	Effects.squash(_body, push, hit_stretch * 0.4, hit_stretch_time)
 	if health <= 0:
 		_die()
-	return true
 
 
 ## O golpe para cima acerta, mas não levanta.

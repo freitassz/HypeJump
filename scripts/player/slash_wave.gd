@@ -5,6 +5,7 @@ extends Node2D
 
 signal hit_enemy(enemy: Enemy)
 signal projectile_destroyed(at: Vector2)
+signal projectile_deflected(at: Vector2)
 
 var direction: Vector2 = Vector2.RIGHT
 var speed: float = 260.0
@@ -38,8 +39,12 @@ func _physics_process(delta: float) -> void:
 		to = wall.position
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
 		if _near_segment(shot.global_position, from, to, hit_radius + 3.0):
-			projectile_destroyed.emit(shot.global_position)
-			shot.queue_free()
+			if shot.has_method("deflect"):
+				shot.deflect()
+				projectile_deflected.emit(shot.global_position)
+			else:
+				projectile_destroyed.emit(shot.global_position)
+				shot.queue_free()
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if _hits.has(enemy) or not enemy.is_alive():

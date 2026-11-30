@@ -95,6 +95,9 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 ## Pontos
 Valores iniciais, a ajustar: abater inimigo (corredor 100, atirador 150), +50 se estiver no ar. No fim da fase, bônus por tempo (10 por segundo abaixo do tempo alvo) e por não morrer (500). Servirão de moeda na loja. Morrer não tira pontos.
 
+## Notas por fase (decidido)
+Cada fase termina com uma nota (S, A, B, C) para dar motivo de repetir jogando com estilo. Valem tempo, não morrer, não apanhar, variar golpes, matar no ar e derrotar todos; S exige não morrer (números a ajustar, ver `ESTADO.md`).
+
 ## Dificuldade adaptativa (sem punição)
 - Respawn instantâneo, checkpoints frequentes.
 - Após N mortes na mesma sala: mais checkpoints, inimigos mais lentos/menos vida, buracos menos punitivos, opção de pular a sala. (detalhes a definir)
@@ -104,7 +107,7 @@ Obstáculos: buracos, espinhos, plataformas móveis, rajadas de vento.
 Inimigos (feitos): corredor, atirador, escudo, voador. 1 boss por fase com padrões legíveis: Carneiro, Gavião e Jardineira (ver `ESTADO.md`).
 
 ## Arte e áudio
-Placeholders (quadrados coloridos) agora; arte própria 16x16 depois. Paleta clara, céu/sonho. Música depois.
+Placeholders (quadrados coloridos) agora; arte própria 16x16 depois. Paleta clara, céu/sonho. Música depois, **em camadas**: ganha instrumentos conforme a fase avança.
 
 ## Fora do escopo da demo
 Multiplayer, história longa, múltiplos mundos, localização.

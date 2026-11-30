@@ -95,7 +95,11 @@ func _make_card(index: int) -> Control:
 	card.add_child(button)
 	card.add_child(MenuWidgets.label(stage.description, 7))
 	var best := GameState.best_score(stage.scene)
-	card.add_child(MenuWidgets.label("Recorde %d" % best if best >= 0 else "Não concluída",
+	var grade := GameState.best_grade(stage.scene)
+	var result := "Não concluída"
+	if best >= 0:
+		result = "Recorde %d" % best if grade.is_empty() else "Nota %s  %d" % [grade, best]
+	card.add_child(MenuWidgets.label(result,
 			7, record_color if best >= 0 else Color(0.65, 0.68, 0.8)))
 	return card
 

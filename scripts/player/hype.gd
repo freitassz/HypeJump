@@ -24,6 +24,8 @@ signal changed(value: float)
 @export var gain_dash: float = 5.0
 @export var gain_kunai: float = 2.0
 @export var gain_kill: float = 6.0
+## Devolver um projétil com a katana.
+@export var gain_deflect: float = 8.0
 ## Somado ao matar um inimigo que estava no ar.
 @export var gain_air_kill: float = 10.0
 
@@ -56,6 +58,7 @@ func _ready() -> void:
 	_player.damaged.connect(func(_health: int) -> void: add(-damage_loss))
 	if _combat:
 		_combat.hit_landed.connect(_on_hit_landed)
+		_combat.projectile_deflected.connect(func(_at: Vector2) -> void: add(gain_deflect))
 
 
 func level_size() -> float:

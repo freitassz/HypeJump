@@ -11,7 +11,7 @@ const STAGES: Array[Dictionary] = [
 	{
 		"name": "Planície",
 		"scene": "res://scenes/levels/level_1.tscn",
-		"description": "Aprender a correr",
+		"description": "Chefe: Carneiro",
 		"color": Color(0.2, 0.26, 0.45),
 	},
 	{
@@ -30,6 +30,9 @@ const STAGES: Array[Dictionary] = [
 
 ## O menu abre direto na seleção de fases (voltando de uma fase).
 static var open_stage_select: bool = false
+## Letras da pior para a melhor.
+const GRADES: Array[String] = ["C", "B", "A", "S"]
+
 ## Última fase escolhida, para o foco voltar nela.
 static var last_stage: int = 0
 
@@ -48,6 +51,24 @@ static func record_score(scene_path: String, score: int) -> bool:
 	var error := file.save(SAVE_PATH)
 	if error != OK:
 		push_warning("Não foi possível salvar o recorde (erro %d)." % error)
+	return true
+
+
+## Melhor nota da fase; vazio se nunca foi concluída.
+static func best_grade(scene_path: String) -> String:
+	return _load().get_value("grade", scene_path, "")
+
+
+## Guarda a nota; devolve true se for a melhor até agora.
+static func record_grade(scene_path: String, grade: String) -> bool:
+	# `find` dá -1 para vazio, então qualquer nota supera "nunca concluída".
+	if scene_path.is_empty() or GRADES.find(grade) <= GRADES.find(best_grade(scene_path)):
+		return false
+	var file := _load()
+	file.set_value("grade", scene_path, grade)
+	var error := file.save(SAVE_PATH)
+	if error != OK:
+		push_warning("Não foi possível salvar a nota (erro %d)." % error)
 	return true
 
 

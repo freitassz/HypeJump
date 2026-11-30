@@ -25,12 +25,20 @@ enum State { IDLE, FIGHTING, CLEARED }
 @export var spawn_stun: float = 0.7
 @export var spawn_color: Color = Color(1.0, 0.55, 0.35)
 
+@export_group("Volta rápida")
+## Morrer na luta volta direto para dentro da arena e recomeça (para bosses).
+@export var instant_retry: bool = false
+## Onde o player reaparece, relativo à arena (dentro da área de disparo).
+@export var retry_offset: Vector2 = Vector2.ZERO
+@export var retry_stun: float = 0.7
+
 var state: State = State.IDLE
 
 var _waves: Array[Array] = []
 var _wave: int = -1
 var _wave_wait: float = 0.0
 var _player: Player
+var _retrying: bool = false
 
 
 func _ready() -> void:
@@ -88,7 +96,7 @@ func _process_fight(delta: float) -> void:
 	_wave += 1
 	_wave_wait = 0.0
 	for enemy: Enemy in _waves[_wave]:
-		enemy.wake(spawn_stun)
+		enemy.wake(retry_stun if _retrying else spawn_stun)
 		Effects.burst(get_parent(), enemy.global_position, spawn_color, 10, 60.0)
 
 
@@ -112,6 +120,10 @@ func _reset() -> void:
 func _on_player_died() -> void:
 	if state == State.FIGHTING:
 		_remove_projectiles()
+		if instant_retry:
+			# Ainda antes de o player voltar: ele já reaparece aqui.
+			_retrying = true
+			_player.set_checkpoint(to_global(retry_offset))
 		# Adiado: a morte costuma acontecer no meio do passo de física de um inimigo.
 		_reset.call_deferred()
 

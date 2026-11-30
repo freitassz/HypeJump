@@ -2,6 +2,21 @@
 
 Leia este arquivo primeiro ao começar uma conversa nova.
 
+## Foco atual: polir a fase 1 até ficar excelente
+Decidido pelo autor: antes de fazer mais bosses, a fase 1 vira o **pedaço modelo** do jogo. Muita coisa pedida de uma vez; **fazer por partes**, nesta ordem proposta:
+
+1. **Carneiro**: refeito com três fases, ataques novos, pilares, pedras e volta rápida, **aguardando teste do autor** (antes estava entediante depois da primeira morte).
+2. Ligar o Carneiro ao fim da fase 1: **feito**, aguardando teste.
+3. **Notas por fase** (S, A, B, C): **feitas**, aguardando teste.
+4. Polir o trajeto e os combates da fase 1.
+5. **Visual** (aprovado para implementar; sprites só quando o autor pedir).
+6. **Música em camadas**: ganha instrumentos conforme a fase avança (áudio só quando o autor pedir).
+7. Testes com pessoas de fora e material de divulgação (a jogabilidade precisa chamar atenção sozinha).
+
+Referências para estudar: Celeste e um jogo de ação frenética (a escolher).
+
+O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carneiro. Ficaram de fora, caso queira depois: rebater a investida na hora exata, quebrar os chifres e chifres bumerangue.
+
 ## Onde estamos
 - **Etapa 1 (movimento): concluída.** Ajustes finos podem vir depois.
 - **Etapa 3 (game feel): concluída**, aprovada pelo autor.
@@ -12,7 +27,7 @@ Leia este arquivo primeiro ao começar uma conversa nova.
 - **Menu principal e seleção das 3 fases: feitos**, aguardando teste. Fases 2 e 3 montadas, ainda sem boss.
 - **Plano aprovado pelo autor (nesta ordem):** (1) menu e seleção de 3 fases; (2) um boss para cada fase e inimigos com IA mais inteligente e movimentos mais complexos; (3) ligar tudo, cada fase terminando no seu boss de um jeito específico (a definir); (4) visual do jogo e primeiros sprites (só quando chegar a vez e o autor pedir).
 - **Etapa 8: inimigos novos feitos**, aguardando teste. Bosses aprovados em linhas gerais, ainda não programados.
-- **Carneiro (primeiro boss): feito**, aguardando teste em `scenes/levels/boss_ram.tscn` (F6). Ainda não está ligado à fase 1.
+- **Carneiro (primeiro boss): feito**, aguardando teste em `scenes/levels/boss_ram.tscn` (F6). Já está no fim da fase 1.
 - **Próximo passo:** o autor testa o Carneiro; depois os outros bosses, **um de cada vez**: Carneiro (Planície), Gavião (Abismo), Jardineira (Espinheiro). Falta saber o "jeito específico" de cada fase terminar no boss (etapa 9).
 
 ## Inimigos: como estão feitos
@@ -32,7 +47,20 @@ Leia este arquivo primeiro ao começar uma conversa nova.
 
 ## Bosses: como estão feitos
 - `Boss` (`scripts/bosses/boss.gd`, herda de `Enemy`): grupo `bosses`, sem empurrão, lançamento ou queda em buraco; `is_vulnerable()` define a janela de dano; `is_enraged()` abaixo de metade da vida. Barra em `scripts/ui/boss_bar.gd` (no `hud.tscn`). Luta numa `ArenaZone`, que reinicia o boss se o player morrer.
-- **Carneiro** (`ram.gd`, `scenes/bosses/ram.tscn`, 30 de vida, 1000 pts): investida com linha de aviso (cheia quando a mira trava), atordoa ao bater de frente na parede ou pilar. **Só leva dano atordoado.** Pisão com anel de 12 tiros a cada 3 investidas ou com o player colado. Em fúria: duas investidas seguidas, mais rápidas, e 8 tiros na batida.
+- **Carneiro** (`ram.gd`, `scenes/bosses/ram.tscn`, 36 de vida, 1000 pts), três fases a cada terço da vida (marcas na barra):
+  - Dano só atordoado, por **pedra devolvida** com a katana (2, a qualquer momento) ou **pilar** derrubado (3, e atordoamento 1,1 s maior).
+  - Fase 1: investida (linha laranja), pisão com anel de tiros, salto esmagador (alvo segue e depois trava; onda no chão, pule ou passe de dash). Toda batida solta 3 pedras.
+  - Fase 2: investida em curva (linha roxa) e debandada (fileiras de carneirinhos com brecha, todas do mesmo lado); espinhos em dois cantos.
+  - Fase 3: investidas duplas, mais rápido; espinhos nos outros cantos e os pilares voltam.
+  - Troca de fase: rugido sem levar dano, com marca onde os espinhos vão nascer.
+  - Ataques sorteados pela distância, sem repetir o anterior; no máximo 2 seguidos sem investida.
+- Peças: `break_pillar.gd`/`.tscn`, `boss_rock.gd` (projétil com `deflect()`; katana, onda e Hyper Jump devolvem em vez de destruir; `Combat.projectile_deflected`, +8 de Hype), `shockwave.gd`, `stampede_lamb.gd`. O que o boss cria fica no grupo `boss_hazards` e some ao reiniciar. `Ram.arena_rect` precisa bater com a arena.
+- Volta rápida: `ArenaZone.instant_retry` + `retry_offset`; morrer reaparece dentro da arena e a luta recomeça.
+
+## Notas: como estão feitas
+- `LevelStats` soma 100 pontos: Tempo 25 (cheio até 65% do tempo alvo, zero em 130%), Mortes 25 (−10 cada), Dano 20 (−3 por golpe), Estilo 20 (70% por 5 tipos de golpe diferentes, devolver projétil conta; 30% por 3 abates no ar), Abates 10. S ≥ 85 e sem morrer; A ≥ 70; B ≥ 50; senão C. Tudo em `@export` no nó `Stats` de cada fase.
+- A tela de resultado mostra a letra, a divisão e uma dica do critério com mais a ganhar. A melhor nota é salva e aparece no cartão da fase.
+- As 3 fases têm notas; só a fase 1 teve o tempo alvo ajustado (240 s).
 
 ## Menu e fases: como está feito
 - `main.tscn` abre `scenes/ui/main_menu.tscn`; a interface é montada em código (`scripts/ui/main_menu.gd`, peças em `menu_widgets.gd`).
@@ -86,7 +114,7 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 - Estão na arena e na sala de teste.
 
 ## Fase 1 e pontos: como está feito
-- Trajeto: buraco estreito, slalom de paredes, faixa de espinhos, checkpoint, buraco largo, 2 inimigos, ponte entre buracos, checkpoint, arena com 2 ondas (3 e 5 inimigos), corredor de saída e chegada.
+- Trajeto: buraco estreito, slalom de paredes, faixa de espinhos, checkpoint, buraco largo, 2 inimigos, ponte entre buracos, checkpoint, arena com 2 ondas, corredor com checkpoint, arena do Carneiro (nó `BossArena`, volta rápida), saída e chegada. Tempo alvo 240 s.
 - `LevelStats` (`scripts/systems/level_stats.gd`, nó `Stats`): pontos, tempo, mortes, abates. Corredor 100, atirador 150 (`Enemy.score_value`), +50 se morrer no ar. Cada inimigo pontua uma vez. Bônus no fim: 10 por segundo abaixo de 180 s e 500 sem morrer. Pontos não são salvos entre partidas (loja ainda não existe).
 - `ArenaZone` (`scenes/objects/arena_zone.tscn`): filhos diretos são ondas com os inimigos; `entry_gates` e `exit_gates` apontam para `Gate`. Inimigos ficam dormentes (`make_dormant`/`wake`) até a vez deles e não voltam depois de mortos. Morrer na arena a reinicia.
 - `Goal` encerra a fase; `scripts/ui/results_screen.gd` pausa o jogo e Pulo ou Katana recarrega a cena.
