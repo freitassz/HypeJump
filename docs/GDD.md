@@ -24,21 +24,23 @@ Anti-referência: combate pesado/travado estilo Dark Souls.
 | Ação | Teclado | Controle |
 |---|---|---|
 | Mover | WASD / setas | Analógico esquerdo |
-| Dash | Shift / Espaço | A / B (a definir) |
-| Atacar | J / clique | X |
-| Mirar (opcional) | Mouse | Analógico direito |
+| Pulo | Espaço | A |
+| Dash | Shift | B / RB |
+| Atacar | Clique esquerdo | X |
+| Mirar | Mouse | Analógico direito |
 | Poder especial | K | Y |
 
 ## Movimento (núcleo)
 - Aceleração/desaceleração suaves, velocidade alta.
 - **Dash** curto com cooldown mínimo; pode ser encadeado ao ataque.
-- **Pulo/salto: EM ABERTO** (como funciona em top-down). Candidatos: (A) hop com altura falsa e sombra, (B) dash que cobre buracos, (C) eixo Z real com plataformas elevadas. Coyote time e jump buffer valem para qualquer um.
+- **Pulo (botão separado do dash)**: hop com altura falsa e sombra (opção A). Cruza buracos e obstáculos baixos, com coyote time e jump buffer. **Experimental**: se deixar o parkour confuso, removemos e o dash passa a cobrir buracos (opção B).
 - Buracos: cair = respawn imediato no último ponto seguro (dano leve ou nenhum).
 - Momentum: manter velocidade enche o **Hype** (ver abaixo).
 
 ## Combate
 - **Nunca para o personagem**: ataque é executado em movimento.
-- **Mira: EM ABERTO** (mira assistida não confirmada). Opções a testar no protótipo: direção do movimento, mouse/analógico direito, assistência leve opcional.
+- **Mira: direção do mouse**, ataque em qualquer direção (360°). No controle, analógico direito. Mira assistida: não confirmada, avaliar depois.
+- **Pulo e ataque**: não se pode iniciar o pulo durante o ataque, mas existem **ataques aéreos** (atacar já pulando).
 - Dash-attack: dar dash atravessando inimigo causa dano.
 - Armas desbloqueáveis (ex.: espada curta, rajada, boomerang) trocam o estilo.
 - Poderes extras com recarga, ligados ao Hype.
