@@ -1,18 +1,20 @@
 class_name PixelFilter
 extends CanvasLayer
 ## Filtro de pixel sobre o mundo (a interface fica por cima, nítida).
-## F1 diminui, F2 aumenta; também há um botão na pausa. A escolha é salva.
+## Desligado por padrão (em movimento ficou tremido). F1 diminui, F2 aumenta; também
+## há um botão na pausa. A escolha é salva.
 
 const SHADER := preload("res://resources/pixelate.gdshader")
-const SETTING := "pixel_size"
+# Chave nova: ignora valores salvos de quando o filtro vinha ligado.
+const SETTING := "pixel_block"
 ## Tamanhos do bloco em pixels do jogo; 0 desliga. 1 equivale a desenhar em 320x180.
 const SIZES: Array[float] = [0.0, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0]
 
-@export var default_size: float = 1.0
+@export var default_size: float = 0.0
 ## Tempo em que o aviso do valor fica na tela.
 @export var notice_time: float = 1.2
 
-var pixel_size: float = 1.0
+var pixel_size: float = 0.0
 
 var _rect: ColorRect
 var _material: ShaderMaterial

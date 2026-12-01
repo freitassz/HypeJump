@@ -9,7 +9,7 @@ Decidido pelo autor: antes de fazer mais bosses, a fase 1 vira o **pedaço model
 2. Ligar o Carneiro ao fim da fase 1: **feito**, aguardando teste.
 3. **Notas por fase** (S, A, B, C): **feitas**, aguardando teste.
 4. Polir o trajeto e os combates da fase 1.
-5. **Visual** (em andamento; sprites só quando o autor pedir). Paleta escolhida: **A, Amanhecer**, aplicada na fase 1 e na arena do Carneiro, aguardando teste. Cenário de ilhas no céu com nuvens em camadas **feito**, aguardando teste. Depois: (b) movimento com estilo (lenço, rastro, mundo reagindo ao Hype), (c) interface e menu com a mesma identidade, (d) sprites. **Decisão do autor:** em vez de pixel art desenhada, **arte com formas geométricas que pareçam os personagens + filtro de pixel ajustável** (em teste).
+5. **Visual** (em andamento; sprites só quando o autor pedir). Paleta escolhida: **A, Amanhecer**, aplicada na fase 1 e na arena do Carneiro, aguardando teste. Cenário de ilhas no céu com nuvens em camadas **feito**, aguardando teste. Depois: (b) movimento com estilo (lenço, rastro, mundo reagindo ao Hype), (c) interface e menu com a mesma identidade, (d) sprites. **Decisão do autor:** em vez de pixel art desenhada, **arte com formas geométricas que pareçam os personagens + filtro de pixel ajustável** (testado: ficou tremido). **Nova decisão: o autor vai desenhar a pixel art**; referências e lista de sprites em `docs/REFERENCIAS_ARTE.md`.
 6. **Música em camadas**: ganha instrumentos conforme a fase avança (áudio só quando o autor pedir).
 7. Testes com pessoas de fora e material de divulgação (a jogabilidade precisa chamar atenção sozinha).
 
@@ -63,7 +63,7 @@ O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carn
 - `SkyScenery` (`sky_scenery.gd`), criado pelo tema em três camadas: fundo (nuvens com paralaxe e laterais das ilhas, a partir dos retângulos de chão e parede), marcas no chão e profundezas (nuvens recortadas dentro dos buracos, face do abismo). Lê os filhos diretos da fase: nós `Floor*`, `wall.gd` e `hole.gd`. Paredes ganharam `face_color`. Custo medido: ~3 ms por quadro no pior ponto.
 
 ## Pixel e personagens: como estão feitos
-- `PixelFilter` (`pixel_filter.gd`, filho do player; shader `resources/pixelate.gdshader`): pixela o mundo, não a interface (HUD na camada 5). F1/F2 ou botão na pausa; salvo em `user://save.cfg`. Valor = lado do bloco em pixels do jogo: 0 desliga, padrão 1 (equivale a 320x180).
+- `PixelFilter` (**desligado por padrão** a pedido do autor; `pixel_filter.gd`, filho do player; shader `resources/pixelate.gdshader`): pixela o mundo, não a interface (HUD na camada 5). F1/F2 ou botão na pausa; salvo em `user://save.cfg`. Valor = lado do bloco em pixels do jogo: 0 desliga (padrão), 1 equivale a 320x180.
 - `CharacterArt` (`character_art.gd`, nó `Art` filho de `Visual/Body`): desenha herói (capuz e lenço), javali, mago, cavaleiro, pássaro e carneiro em `_draw`. O polígono `Body` é a silhueta e continua mandando na cor (estado, piscar, tema). Pés, asas e lenço ficam atrás.
 
 ## Notas: como estão feitas
