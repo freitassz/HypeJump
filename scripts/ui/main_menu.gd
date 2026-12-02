@@ -1,8 +1,8 @@
 extends Control
 ## Menu principal e seleção de fases. Teclado, controle e mouse.
 
-@export var title_color: Color = Color(1.0, 0.45, 0.6)
-@export var record_color: Color = Color(1.0, 0.9, 0.35)
+@export var title_color: Color = Color("ff5a1f")
+@export var record_color: Color = Color("ffd23a")
 
 var _title_page: Control
 var _select_page: Control
@@ -51,14 +51,20 @@ func _make_title_page() -> Control:
 	var page := _page()
 	var box := MenuWidgets.column(page)
 	box.add_child(MenuWidgets.label("HYPEJUMP", 28, title_color))
-	box.add_child(MenuWidgets.label("corra, pule, não pare", 8))
-	box.add_child(_gap(10))
-	_play_button = MenuWidgets.button("Jogar", show_stage_select)
-	_play_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(_play_button)
-	var quit := MenuWidgets.button("Sair", func() -> void: get_tree().quit())
-	quit.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(quit)
+	box.add_child(MenuWidgets.label("um bombeiro contra o inferno", 8))
+	box.add_child(_gap(8))
+	var buttons: Array[Button] = []
+	if GameState.can_continue():
+		buttons.append(MenuWidgets.button("Continuar história",
+				func() -> void: GameState.continue_story(get_tree())))
+	buttons.append(MenuWidgets.button("Novo jogo",
+			func() -> void: GameState.new_game(get_tree())))
+	buttons.append(MenuWidgets.button("Escolher fase", show_stage_select))
+	buttons.append(MenuWidgets.button("Sair", func() -> void: get_tree().quit()))
+	for button in buttons:
+		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(button)
+	_play_button = buttons[0]
 	return page
 
 
@@ -89,11 +95,17 @@ func _make_card(index: int) -> Control:
 	number.set_anchors_preset(Control.PRESET_FULL_RECT)
 	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	swatch.add_child(number)
-	var button := MenuWidgets.button(stage.name,
+	var unlocked := GameState.is_stage_unlocked(index)
+	var button := MenuWidgets.button(stage.name if unlocked else "Bloqueada",
 			func() -> void: GameState.play_stage(get_tree(), index), Vector2(90, 18))
+	button.disabled = not unlocked
+	if not unlocked:
+		swatch.color = Color(0.2, 0.15, 0.15)
+		# Botão desativado não recebe foco; o cartão continua navegável pelos outros.
+		button.focus_mode = Control.FOCUS_ALL
 	_stage_buttons.append(button)
 	card.add_child(button)
-	card.add_child(MenuWidgets.label(stage.description, 7))
+	card.add_child(MenuWidgets.label(stage.description if unlocked else "Avance na história", 7))
 	var best := GameState.best_score(stage.scene)
 	var grade := GameState.best_grade(stage.scene)
 	var result := "Não concluída"

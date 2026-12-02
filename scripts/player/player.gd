@@ -26,7 +26,9 @@ const HOLE_MASK: int = 1 << 5
 ## Perda de velocidade ao soltar a direção (px/s²). Menor = desliza mais.
 @export var coast_friction: float = 600.0
 ## Perda do embalo acima de `max_speed` enquanto segura a direção (px/s²).
-@export var momentum_decay: float = 60.0
+## Era 60 (levava ~1,7 s para voltar de um dash à corrida normal); 380 leva ~0,15 s no chão.
+## No ar vale `air_drag` disso, então o embalo do pulo depois do dash continua.
+@export var momentum_decay: float = 380.0
 ## Rapidez com que o embalo vira para a nova direção (radianos/s).
 @export var turn_rate: float = 10.0
 ## Desaceleração ao apontar para o lado oposto com embalo (px/s²).
@@ -40,8 +42,8 @@ const HOLE_MASK: int = 1 << 5
 @export var dash_duration: float = 0.15
 ## Recarga contada depois que o dash termina.
 @export var dash_cooldown: float = 0.25
-## Velocidade mínima mantida ao sair do dash.
-@export var dash_exit_speed: float = 240.0
+## Velocidade mínima mantida ao sair do dash (era 240).
+@export var dash_exit_speed: float = 200.0
 ## Velocidade mínima ao pular durante ou logo depois de um dash.
 @export var dash_jump_speed: float = 300.0
 ## Tempo após o dash em que o pulo ainda recebe esse embalo.
@@ -684,6 +686,31 @@ func _die() -> void:
 	health = max_health
 	safe_position = _spawn_position
 	_respawn()
+
+
+## O dash só tem animação própria quando é feito no ar.
+func is_air_dashing() -> bool:
+	return state == State.DASH and _dash_in_air
+
+
+## Altura do pulo (o desenho sobe por ela); usada pelo sprite para saber se sobe ou desce.
+func visual_height() -> float:
+	return _height
+
+
+## Morte na hora, sem invencibilidade que salve (lava subindo).
+func kill() -> void:
+	_die()
+
+
+## Para o player e tudo que ele faz (cutscene, entrada e saída de fase).
+func freeze() -> void:
+	velocity = Vector2.ZERO
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func unfreeze() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
 
 
 ## Novo ponto de retorno quando a vida zera.

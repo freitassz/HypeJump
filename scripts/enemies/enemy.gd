@@ -15,6 +15,8 @@ const WALL_MASK: int = 1
 @export var score_value: int = 100
 ## Raio usado nos acertos.
 @export var radius: float = 6.0
+## Tamanho do desenho (mini bosses e chefes maiores). Não muda a colisão.
+@export var visual_scale: float = 1.0
 @export var detection_range: float = 170.0
 ## Atordoamento ao levar um golpe.
 @export var stun_time: float = 0.2
@@ -63,6 +65,7 @@ func _ready() -> void:
 	add_to_group("enemies")
 	_spawn_position = global_position
 	health = max_health
+	_visual.scale = Vector2.ONE * visual_scale
 	_turn_bias = 1.0 if randf() < 0.5 else -1.0
 
 
@@ -310,7 +313,7 @@ func _revive() -> void:
 	global_position = _spawn_position
 	reset_physics_interpolation()
 	_visual.position = Vector2.ZERO
-	_visual.scale = Vector2.ONE
+	_visual.scale = Vector2.ONE * visual_scale
 	_shadow.visible = true
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", false)
 	_on_interrupted()

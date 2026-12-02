@@ -1,49 +1,55 @@
 class_name LevelTheme
 extends Node
-## Paleta de uma fase (padrão: "Amanhecer"). Pinta cenário, personagens, efeitos e HUD,
+## Paleta de uma fase (padrão: "Inferno"). Pinta cenário, personagens, efeitos e HUD,
 ## inclusive o que nasce durante o jogo. Precisa ser o PRIMEIRO filho da fase, para
 ## pintar antes de os outros nós guardarem as próprias cores.
 ## Regra: a cor de perigo só aparece no que machuca (ou avisa que vai machucar).
+## A cor do jogador (água, azul) é a única fria da tela.
 
 @export_group("Cenário")
-@export var sky: Color = Color("f6c9c4")
-@export var floor_color: Color = Color("fff4ea")
-@export var wall: Color = Color("b58fb6")
-## O que se vê dentro dos buracos: o céu lá embaixo.
-@export var depth: Color = Color("75558f")
-@export var pillar: Color = Color("d9a07c")
+@export var sky: Color = Color("140709")
+@export var floor_color: Color = Color("4a2a2a")
+@export var wall: Color = Color("2a1418")
+## O que se vê dentro dos buracos: lava lá embaixo.
+@export var depth: Color = Color("6a1408")
+@export var pillar: Color = Color("7a5a4a")
 
-@export_group("Ilhas e céu")
-@export var cloud: Color = Color("fde8dd")
-@export var far_cloud: Color = Color("f9d6d0")
-## Laterais das ilhas e a parte de baixo delas.
-@export var cliff: Color = Color("c58ba4")
-@export var underside: Color = Color("a8698f")
-@export var depth_cloud: Color = Color("a585bd")
-@export var depth_far_cloud: Color = Color("8a69a3")
-## Face da frente das paredes e as marcas no chão.
-@export var wall_face: Color = Color("8f6a9c")
-@export var floor_mark: Color = Color("e6cdbd")
+@export_group("Fumaça e rocha")
+@export var cloud: Color = Color("2e1418")
+@export var far_cloud: Color = Color("221012")
+## Laterais das plataformas e a parte de baixo delas.
+@export var cliff: Color = Color("3a1c1e")
+@export var underside: Color = Color("2a1214")
+@export var depth_cloud: Color = Color("ff6a1f")
+@export var depth_far_cloud: Color = Color("c2321a")
+## Face da frente das paredes e as rachaduras no chão.
+@export var wall_face: Color = Color("1e0c0f")
+@export var floor_mark: Color = Color("5e3634")
+@export var ember: Color = Color("ff8a3a", 0.7)
 
 @export_group("Sinais")
-@export var danger: Color = Color("e0245e")
-## Cor do que é do jogador: rastro, cortes, o que ele devolve.
-@export var accent: Color = Color("1fbfae")
-@export var reward: Color = Color("f2a02b")
-@export var gate: Color = Color("8a5fa8")
-@export var ink: Color = Color("2a2048")
+@export var danger: Color = Color("ffe14a")
+## Cor do que é do jogador: água, cortes, o que ele devolve.
+@export var accent: Color = Color("4fd6ff")
+@export var reward: Color = Color("9cff6a")
+@export var gate: Color = Color("8a2a3a")
+@export var ink: Color = Color("0c0506")
 
 @export_group("Personagem")
-@export var player_body: Color = Color("3b2f6b")
-@export var player_wall: Color = Color("f2a02b")
-@export var player_spent: Color = Color("8d86a8")
+@export var player_body: Color = Color("d23a2a")
+@export var player_wall: Color = Color("ffd23a")
+@export var player_spent: Color = Color("8a6a6a")
 
 @export_group("Inimigos")
-@export var runner: Color = Color("b85c3c")
-@export var shooter: Color = Color("6a4fb8")
-@export var shield: Color = Color("2f7d62")
-@export var flyer: Color = Color("d9882a")
-@export var ram_phases: Array[Color] = [Color("8b6a55"), Color("a8552f"), Color("7a2f45")]
+## Cão do inferno.
+@export var runner: Color = Color("e0703a")
+## Capetinha que atira.
+@export var shooter: Color = Color("b05ad0")
+## Carcereiro de escudo.
+@export var shield: Color = Color("7a8a6a")
+## Morcego.
+@export var flyer: Color = Color("d84a7a")
+@export var ram_phases: Array[Color] = [Color("a07a5a"), Color("c8552f"), Color("e02a2a")]
 
 var _level: Node
 
@@ -79,6 +85,7 @@ func _build_scenery() -> void:
 		return
 	var backdrop := _layer(SkyScenery.Layer.BACKDROP, floors + walls, cloud)
 	backdrop.far_color = far_cloud
+	backdrop.ember_color = ember
 	var detail := _layer(SkyScenery.Layer.FLOOR_DETAIL, floors, floor_mark)
 	var depths := _layer(SkyScenery.Layer.DEPTHS, holes, depth_cloud)
 	depths.far_color = depth_far_cloud
@@ -148,6 +155,10 @@ func _paint(node: Node) -> void:
 		node.queue_redraw()
 	elif node is Goal:
 		node.color = reward
+	elif node is RisingLava:
+		node.color = depth_cloud
+		node.deep_color = depth_far_cloud
+		node.hot_color = danger
 	elif node is BreakPillar:
 		node.color = pillar
 		node.crack_color = ink
@@ -213,7 +224,7 @@ func _paint_player(player: Player) -> void:
 		combat.slash_color = Color(accent, 0.8)
 		combat.finisher_color = Color(reward, 0.9)
 		combat.launch_color = Color("3b82e0", 0.85)
-		combat.kunai_color = ink
+		combat.kunai_color = accent.lightened(0.3)
 		combat.wave_color = Color(accent, 0.95)
 		combat.super_reticle_color = Color(reward, 0.95)
 	var effects := player.get_node_or_null("Effects")
@@ -222,7 +233,7 @@ func _paint_player(player: Player) -> void:
 		effects.color_finisher = reward
 		effects.color_launch = Color("3b82e0")
 		effects.color_dash = player_body
-		effects.color_kunai = ink
+		effects.color_kunai = accent
 		effects.color_wave = accent
 		effects.color_super = reward
 		effects.dash_color = Color(accent, 0.9)

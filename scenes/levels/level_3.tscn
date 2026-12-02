@@ -1,285 +1,464 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spikes.tscn" id="spikes"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/objects/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/objects/arena_zone.tscn" id="arena_zone"]
-[ext_resource type="PackedScene" path="res://scenes/objects/goal.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/arena_zone.tscn" id="arena"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/runner.tscn" id="runner"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="shooter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="flyer"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/break_pillar.tscn" id="pillar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="Script" path="res://scripts/systems/level_stats.gd" id="stats"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="e_flyer"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="e_shield"]
+[ext_resource type="Script" path="res://scripts/systems/level_theme.gd" id="theme"]
+[ext_resource type="Script" path="res://scripts/systems/exit_hole.gd" id="exit"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_trigger.gd" id="dialogue"]
+[ext_resource type="Script" path="res://scripts/systems/drop_in.gd" id="dropin"]
+[ext_resource type="Script" path="res://scripts/systems/rising_lava.gd" id="lava"]
 
 [node name="Level3" type="Node2D"]
 
-[node name="FloorRun" type="Polygon2D" parent="."]
-color = Color(0.36, 0.22, 0.42, 1)
-polygon = PackedVector2Array(0, 0, 1600, 0, 1600, 240, 0, 240)
+[node name="Theme" type="Node" parent="."]
+script = ExtResource("theme")
+ram_phases = Array[Color]([Color(0.6, 0.1, 0.12, 1), Color(0.8, 0.12, 0.1, 1), Color(0.95, 0.2, 0.1, 1)])
 
-[node name="FloorArena" type="Polygon2D" parent="."]
-color = Color(0.36, 0.22, 0.42, 1)
-polygon = PackedVector2Array(1584, -60, 2096, -60, 2096, 300, 1584, 300)
+[node name="Floor1" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -140, 120, -140, 120, 0, -120, 0)
 
-[node name="FloorExit" type="Polygon2D" parent="."]
-color = Color(0.36, 0.22, 0.42, 1)
-polygon = PackedVector2Array(2080, 60, 2300, 60, 2300, 180, 2080, 180)
+[node name="Floor2" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -456, 120, -456, 120, -156, -120, -156)
+
+[node name="Floor3" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -732, 120, -732, 120, -472, -120, -472)
+
+[node name="Floor4" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-160, -1048, 160, -1048, 160, -748, -160, -748)
+
+[node name="Floor5" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -1384, 120, -1384, 120, -1064, -120, -1064)
+
+[node name="Floor6" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -1720, 120, -1720, 120, -1400, -120, -1400)
+
+[node name="Floor7" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-100, -1846, 100, -1846, 100, -1736, -100, -1736)
+
+[node name="Floor8" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-160, -2162, 160, -2162, 160, -1862, -160, -1862)
+
+[node name="Floor9" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-110, -2328, 110, -2328, 110, -2178, -110, -2178)
+
+[node name="Floor10" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -156, 32, -156, 32, -140, -32, -140)
+
+[node name="Floor11" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -472, 32, -472, 32, -456, -32, -456)
+
+[node name="Floor12" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-118, -748, -62, -748, -62, -732, -118, -732)
+
+[node name="Floor13" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(62, -1064, 118, -1064, 118, -1048, 62, -1048)
+
+[node name="Floor14" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -1400, 32, -1400, 32, -1384, -32, -1384)
+
+[node name="Floor15" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -1736, 32, -1736, 32, -1720, -32, -1720)
+
+[node name="Floor16" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -1862, 32, -1862, 32, -1846, -32, -1846)
+
+[node name="Floor17" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -2178, 32, -2178, 32, -2162, -32, -2162)
+
+[node name="Edge1" parent="." instance=ExtResource("wall")]
+position = Vector2(0, 8)
+size = Vector2(272, 16)
+
+[node name="Side1" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -70)
+size = Vector2(16, 140)
+
+[node name="Side2" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -70)
+size = Vector2(16, 140)
+
+[node name="Side3" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -306)
+size = Vector2(16, 300)
+
+[node name="Side4" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -306)
+size = Vector2(16, 300)
 
 [node name="Hole1" parent="." instance=ExtResource("hole")]
-position = Vector2(776, 120)
-size = Vector2(32, 240)
-
-[node name="Hole2" parent="." instance=ExtResource("hole")]
-position = Vector2(1392, 120)
-size = Vector2(64, 240)
-
-[node name="Spikes1" parent="." instance=ExtResource("spikes")]
-position = Vector2(264, 120)
-size = Vector2(48, 240)
-
-[node name="Spikes2" parent="." instance=ExtResource("spikes")]
-position = Vector2(424, 160)
-size = Vector2(48, 160)
-
-[node name="Spikes3" parent="." instance=ExtResource("spikes")]
-position = Vector2(544, 80)
-size = Vector2(48, 160)
-
-[node name="Spikes4" parent="." instance=ExtResource("spikes")]
-position = Vector2(1000, 28)
-size = Vector2(200, 56)
-
-[node name="Spikes5" parent="." instance=ExtResource("spikes")]
-position = Vector2(1000, 212)
-size = Vector2(200, 56)
-
-[node name="Spikes6" parent="." instance=ExtResource("spikes")]
-position = Vector2(1232, 120)
-size = Vector2(64, 240)
-
-[node name="SpikesArena1" parent="." instance=ExtResource("spikes")]
-position = Vector2(1840, 40)
-size = Vector2(64, 48)
-
-[node name="SpikesArena2" parent="." instance=ExtResource("spikes")]
-position = Vector2(1840, 200)
-size = Vector2(64, 48)
-
-[node name="WallTopRun" parent="." instance=ExtResource("wall")]
-position = Vector2(784, -8)
-size = Vector2(1600, 16)
-
-[node name="WallBottomRun" parent="." instance=ExtResource("wall")]
-position = Vector2(784, 248)
-size = Vector2(1600, 16)
-
-[node name="WallStart" parent="." instance=ExtResource("wall")]
-position = Vector2(-8, 120)
-size = Vector2(16, 240)
+position = Vector2(0, -216)
+size = Vector2(240, 40)
 
 [node name="Wall1" parent="." instance=ExtResource("wall")]
-position = Vector2(392, 56)
-size = Vector2(16, 112)
+position = Vector2(-50, -286)
+size = Vector2(140, 16)
 
 [node name="Wall2" parent="." instance=ExtResource("wall")]
-position = Vector2(512, 184)
-size = Vector2(16, 112)
+position = Vector2(50, -346)
+size = Vector2(140, 16)
 
-[node name="Wall3" parent="." instance=ExtResource("wall")]
-position = Vector2(996, 120)
-size = Vector2(32, 64)
-
-[node name="ArenaTop" parent="." instance=ExtResource("wall")]
-position = Vector2(1840, -68)
-size = Vector2(512, 16)
-
-[node name="ArenaBottom" parent="." instance=ExtResource("wall")]
-position = Vector2(1840, 308)
-size = Vector2(512, 16)
-
-[node name="ArenaLeftTop" parent="." instance=ExtResource("wall")]
-position = Vector2(1592, 0)
-size = Vector2(16, 120)
-
-[node name="ArenaLeftBottom" parent="." instance=ExtResource("wall")]
-position = Vector2(1592, 240)
-size = Vector2(16, 120)
-
-[node name="ArenaRightTop" parent="." instance=ExtResource("wall")]
-position = Vector2(2088, 0)
-size = Vector2(16, 120)
-
-[node name="ArenaRightBottom" parent="." instance=ExtResource("wall")]
-position = Vector2(2088, 240)
-size = Vector2(16, 120)
-
-[node name="Pillar1" parent="." instance=ExtResource("wall")]
-position = Vector2(1752, 72)
-size = Vector2(16, 64)
-
-[node name="Pillar2" parent="." instance=ExtResource("wall")]
-position = Vector2(1928, 168)
-size = Vector2(16, 64)
-
-[node name="ExitTop" parent="." instance=ExtResource("wall")]
-position = Vector2(2206, 52)
-size = Vector2(220, 16)
-
-[node name="ExitBottom" parent="." instance=ExtResource("wall")]
-position = Vector2(2206, 188)
-size = Vector2(220, 16)
-
-[node name="ExitEnd" parent="." instance=ExtResource("wall")]
-position = Vector2(2308, 120)
-size = Vector2(16, 120)
-
-[node name="GateEntry" parent="." instance=ExtResource("gate")]
-position = Vector2(1592, 120)
-size = Vector2(16, 120)
-
-[node name="GateExit" parent="." instance=ExtResource("gate")]
-position = Vector2(2088, 120)
-size = Vector2(16, 120)
+[node name="Spikes1" parent="." instance=ExtResource("spikes")]
+position = Vector2(0, -406)
+size = Vector2(120, 30)
 
 [node name="Checkpoint1" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(660, 120)
+position = Vector2(0, -441)
 
-[node name="Checkpoint2" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(1150, 120)
+[node name="Side5" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -602)
+size = Vector2(16, 260)
 
-[node name="Checkpoint3" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(1540, 120)
+[node name="Side6" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -602)
+size = Vector2(16, 260)
 
-[node name="Goal" parent="." instance=ExtResource("goal")]
-position = Vector2(2260, 120)
-size = Vector2(40, 120)
+[node name="Hole2" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -532)
+size = Vector2(240, 56)
 
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(60, 120)
+[node name="Hole3" parent="." instance=ExtResource("hole")]
+position = Vector2(-70, -637)
+size = Vector2(100, 90)
 
-[node name="Runner1" parent="." instance=ExtResource("runner")]
-position = Vector2(680, 60)
+[node name="Hole4" parent="." instance=ExtResource("hole")]
+position = Vector2(70, -637)
+size = Vector2(100, 90)
+
+[node name="Flyer1" parent="." instance=ExtResource("flyer")]
+position = Vector2(60, -642)
 revive_time = 0.0
 
-[node name="Runner2" parent="." instance=ExtResource("runner")]
-position = Vector2(700, 190)
-revive_time = 0.0
+[node name="Side7" parent="." instance=ExtResource("wall")]
+position = Vector2(-168, -898)
+size = Vector2(16, 300)
 
-[node name="Shooter1" parent="." instance=ExtResource("shooter")]
-position = Vector2(860, 120)
-revive_time = 0.0
+[node name="Side8" parent="." instance=ExtResource("wall")]
+position = Vector2(168, -898)
+size = Vector2(16, 300)
 
-[node name="Runner3" parent="." instance=ExtResource("runner")]
-position = Vector2(1060, 120)
-revive_time = 0.0
+[node name="Hole5" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -898)
+size = Vector2(44, 300)
 
-[node name="Shooter2" parent="." instance=ExtResource("shooter")]
-position = Vector2(1320, 60)
-revive_time = 0.0
+[node name="Hole6" parent="." instance=ExtResource("hole")]
+position = Vector2(-91, -898)
+size = Vector2(138, 44)
 
-[node name="Arena" parent="." node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena_zone")]
-position = Vector2(1844, 120)
-size = Vector2(440, 360)
-entry_gates = [NodePath("../GateEntry")]
-exit_gates = [NodePath("../GateExit")]
+[node name="Hole7" parent="." instance=ExtResource("hole")]
+position = Vector2(91, -898)
+size = Vector2(138, 44)
+
+[node name="Gate1" parent="." instance=ExtResource("gate")]
+position = Vector2(-90, -740)
+size = Vector2(56, 16)
+
+[node name="Gate2" parent="." instance=ExtResource("gate")]
+position = Vector2(90, -1056)
+size = Vector2(56, 16)
+
+[node name="Arena" parent="." node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
+position = Vector2(0, -898)
+size = Vector2(272, 252)
+entry_gates = [NodePath("../Gate1")]
+exit_gates = [NodePath("../Gate2")]
 
 [node name="Wave1" type="Node2D" parent="Arena"]
-position = Vector2(-1844, -120)
+position = Vector2(-0, 898)
 
-[node name="Runner1" parent="Arena/Wave1" instance=ExtResource("runner")]
-position = Vector2(1850, 0)
-detection_range = 600.0
+[node name="Shooter1" parent="Arena/Wave1" instance=ExtResource("shooter")]
+position = Vector2(90, -978)
 revive_time = 0.0
+detection_range = 600.0
 
-[node name="Runner2" parent="Arena/Wave1" instance=ExtResource("runner")]
-position = Vector2(1850, 240)
-detection_range = 600.0
+[node name="Flyer2" parent="Arena/Wave1" instance=ExtResource("flyer")]
+position = Vector2(-80, -978)
 revive_time = 0.0
+detection_range = 600.0
 
-[node name="Runner3" parent="Arena/Wave1" instance=ExtResource("runner")]
-position = Vector2(2030, 120)
-detection_range = 600.0
+[node name="Flyer3" parent="Arena/Wave1" instance=ExtResource("flyer")]
+position = Vector2(80, -828)
 revive_time = 0.0
+detection_range = 600.0
 
 [node name="Wave2" type="Node2D" parent="Arena"]
-position = Vector2(-1844, -120)
+position = Vector2(-0, 898)
 
-[node name="Runner1" parent="Arena/Wave2" instance=ExtResource("runner")]
-position = Vector2(1660, -20)
+[node name="Shooter1" parent="Arena/Wave2" instance=ExtResource("shooter")]
+position = Vector2(-90, -978)
+revive_time = 0.0
 detection_range = 600.0
-revive_time = 0.0
 
-[node name="Runner2" parent="Arena/Wave2" instance=ExtResource("runner")]
-position = Vector2(1660, 260)
+[node name="Shooter2" parent="Arena/Wave2" instance=ExtResource("shooter")]
+position = Vector2(90, -818)
+revive_time = 0.0
 detection_range = 600.0
-revive_time = 0.0
 
-[node name="Shooter3" parent="Arena/Wave2" instance=ExtResource("shooter")]
-position = Vector2(2040, -20)
+[node name="Runner3" parent="Arena/Wave2" instance=ExtResource("runner")]
+position = Vector2(-100, -838)
+revive_time = 0.0
 detection_range = 600.0
-revive_time = 0.0
 
-[node name="Shooter4" parent="Arena/Wave2" instance=ExtResource("shooter")]
-position = Vector2(2040, 260)
+[node name="Flyer4" parent="Arena/Wave2" instance=ExtResource("flyer")]
+position = Vector2(0, -898)
+revive_time = 0.0
 detection_range = 600.0
+
+[node name="Side9" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -1224)
+size = Vector2(16, 320)
+
+[node name="Side10" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -1224)
+size = Vector2(16, 320)
+
+[node name="Wall3" parent="." instance=ExtResource("wall")]
+position = Vector2(40, -1144)
+size = Vector2(120, 16)
+
+[node name="Hole8" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -1214)
+size = Vector2(240, 56)
+
+[node name="Spikes2" parent="." instance=ExtResource("spikes")]
+position = Vector2(-60, -1294)
+size = Vector2(100, 28)
+
+[node name="Spikes3" parent="." instance=ExtResource("spikes")]
+position = Vector2(70, -1344)
+size = Vector2(80, 28)
+
+[node name="Side11" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -1560)
+size = Vector2(16, 320)
+
+[node name="Side12" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -1560)
+size = Vector2(16, 320)
+
+[node name="Hole9" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -1470)
+size = Vector2(240, 72)
+
+[node name="Wall4" parent="." instance=ExtResource("wall")]
+position = Vector2(-50, -1550)
+size = Vector2(140, 16)
+
+[node name="Hole10" parent="." instance=ExtResource("hole")]
+position = Vector2(-68, -1635)
+size = Vector2(104, 90)
+
+[node name="Hole11" parent="." instance=ExtResource("hole")]
+position = Vector2(68, -1635)
+size = Vector2(104, 90)
+
+[node name="Shooter1" parent="." instance=ExtResource("shooter")]
+position = Vector2(0, -1700)
 revive_time = 0.0
 
-[node name="Wave3" type="Node2D" parent="Arena"]
-position = Vector2(-1844, -120)
+[node name="Side13" parent="." instance=ExtResource("wall")]
+position = Vector2(-108, -1791)
+size = Vector2(16, 110)
 
-[node name="Runner1" parent="Arena/Wave3" instance=ExtResource("runner")]
-position = Vector2(1840, -20)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Side14" parent="." instance=ExtResource("wall")]
+position = Vector2(108, -1791)
+size = Vector2(16, 110)
 
-[node name="Runner2" parent="Arena/Wave3" instance=ExtResource("runner")]
-position = Vector2(1840, 260)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Checkpoint2" parent="." instance=ExtResource("checkpoint")]
+position = Vector2(0, -1786)
 
-[node name="Runner3" parent="Arena/Wave3" instance=ExtResource("runner")]
-position = Vector2(2040, 60)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Dialogue1" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -1816)
+dialogue_id = "fase3_boss"
+size = Vector2(200, 28)
+story_only = true
 
-[node name="Runner4" parent="Arena/Wave3" instance=ExtResource("runner")]
-position = Vector2(2040, 180)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Side15" parent="." instance=ExtResource("wall")]
+position = Vector2(-168, -2012)
+size = Vector2(16, 300)
 
-[node name="Shooter5" parent="Arena/Wave3" instance=ExtResource("shooter")]
-position = Vector2(1840, 120)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Side16" parent="." instance=ExtResource("wall")]
+position = Vector2(168, -2012)
+size = Vector2(16, 300)
 
-[node name="ShieldExtra1" parent="." instance=ExtResource("e_shield")]
-position = Vector2(840, 60)
-revive_time = 0.0
+[node name="Gate3" parent="." instance=ExtResource("gate")]
+position = Vector2(0, -1854)
+size = Vector2(64, 16)
 
-[node name="FlyerExtra1" parent="." instance=ExtResource("e_flyer")]
-position = Vector2(1392, 120)
-revive_time = 0.0
+[node name="Gate4" parent="." instance=ExtResource("gate")]
+position = Vector2(0, -2170)
+size = Vector2(64, 16)
 
-[node name="ShieldExtra2" parent="Arena/Wave2" instance=ExtResource("e_shield")]
-position = Vector2(1840, 120)
-detection_range = 600.0
-revive_time = 0.0
+[node name="BossArena" parent="." node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
+position = Vector2(0, -2012)
+size = Vector2(272, 252)
+entry_gates = [NodePath("../Gate3")]
+exit_gates = [NodePath("../Gate4")]
+spawn_stun = 1.2
+instant_retry = true
+retry_offset = Vector2(0, 110)
 
-[node name="FlyerExtra2" parent="Arena/Wave3" instance=ExtResource("e_flyer")]
-position = Vector2(1720, 20)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Wave1" type="Node2D" parent="BossArena"]
+position = Vector2(-0, 2012)
 
-[node name="ShieldExtra3" parent="Arena/Wave3" instance=ExtResource("e_shield")]
-position = Vector2(1960, 120)
-detection_range = 600.0
-revive_time = 0.0
+[node name="Boss" parent="BossArena/Wave1" instance=ExtResource("ram")]
+position = Vector2(0, -2072)
+boss_name = "SATÃ"
+max_health = 48
+arena_rect = Rect2(-160, -2162, 320, 300)
+phase_speed = Array[float]([1.2, 1.3, 1.45])
+charge_speed = 290.0
+stampede_waves = 4
+visual_scale = 1.3
+
+[node name="Pillar1" parent="." instance=ExtResource("pillar")]
+position = Vector2(-89.6, -2048)
+
+[node name="Pillar2" parent="." instance=ExtResource("pillar")]
+position = Vector2(89.6, -2048)
+
+[node name="Pillar3" parent="." instance=ExtResource("pillar")]
+position = Vector2(0, -1952)
+
+[node name="Side17" parent="." instance=ExtResource("wall")]
+position = Vector2(-118, -2253)
+size = Vector2(16, 150)
+
+[node name="Side18" parent="." instance=ExtResource("wall")]
+position = Vector2(118, -2253)
+size = Vector2(16, 150)
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("exit")
+position = Vector2(0, -2253)
+look = 2
+size = Vector2(44, 40)
+
+[node name="Lava1" type="Node2D" parent="."]
+script = ExtResource("lava")
+begin_y = 40
+start_y = -70
+stop_y = -726
+speed = 40.0
+left_x = -220.0
+right_x = 220.0
+
+[node name="Lava2" type="Node2D" parent="."]
+script = ExtResource("lava")
+begin_y = -914
+start_y = -1094
+stop_y = -1714
+speed = 46.0
+hidden_until_start = true
+left_x = -220.0
+right_x = 220.0
+
+[node name="Edge2" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -148)
+size = Vector2(104, 16)
+
+[node name="Edge3" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -148)
+size = Vector2(104, 16)
+
+[node name="Edge4" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -464)
+size = Vector2(104, 16)
+
+[node name="Edge5" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -464)
+size = Vector2(104, 16)
+
+[node name="Edge6" parent="." instance=ExtResource("wall")]
+position = Vector2(-147, -740)
+size = Vector2(58, 16)
+
+[node name="Edge7" parent="." instance=ExtResource("wall")]
+position = Vector2(57, -740)
+size = Vector2(238, 16)
+
+[node name="Edge8" parent="." instance=ExtResource("wall")]
+position = Vector2(-57, -1056)
+size = Vector2(238, 16)
+
+[node name="Edge9" parent="." instance=ExtResource("wall")]
+position = Vector2(147, -1056)
+size = Vector2(58, 16)
+
+[node name="Edge10" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -1392)
+size = Vector2(104, 16)
+
+[node name="Edge11" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -1392)
+size = Vector2(104, 16)
+
+[node name="Edge12" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -1728)
+size = Vector2(104, 16)
+
+[node name="Edge13" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -1728)
+size = Vector2(104, 16)
+
+[node name="Edge14" parent="." instance=ExtResource("wall")]
+position = Vector2(-104, -1854)
+size = Vector2(144, 16)
+
+[node name="Edge15" parent="." instance=ExtResource("wall")]
+position = Vector2(104, -1854)
+size = Vector2(144, 16)
+
+[node name="Edge16" parent="." instance=ExtResource("wall")]
+position = Vector2(-104, -2170)
+size = Vector2(144, 16)
+
+[node name="Edge17" parent="." instance=ExtResource("wall")]
+position = Vector2(104, -2170)
+size = Vector2(144, 16)
+
+[node name="Edge18" parent="." instance=ExtResource("wall")]
+position = Vector2(0, -2336)
+size = Vector2(252, 16)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(0, -50)
 
 [node name="Stats" type="Node" parent="."]
 script = ExtResource("stats")
+target_time = 280
+
+[node name="DropIn" type="Node" parent="."]
+script = ExtResource("dropin")
+dialogue_id = "fase3_inicio"
 
 [node name="HUD" parent="." instance=ExtResource("hud")]

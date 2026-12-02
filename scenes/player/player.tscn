@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://c1vjrl5s6kjca" path="res://scripts/player/game_camera.gd" id="3_camera"]
 [ext_resource type="Script" path="res://scripts/player/player_effects.gd" id="4_effects"]
 [ext_resource type="Script" path="res://scripts/player/hype.gd" id="5_hype"]
-[ext_resource type="Script" path="res://scripts/systems/character_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/player/player_sprite.gd" id="sprite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="sheet"]
 [ext_resource type="Script" path="res://scripts/systems/pixel_filter.gd" id="pixel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
@@ -24,11 +25,13 @@ polygon = PackedVector2Array(-7, 0, -5, -2, 0, -3, 5, -2, 7, 0, 5, 2, 0, 3, -5, 
 [node name="Visual" type="Node2D" parent="." unique_id=391775045]
 
 [node name="Body" type="Polygon2D" parent="Visual" unique_id=1258180146]
+self_modulate = Color(1, 1, 1, 0)
 color = Color(1, 0.45, 0.6, 1)
 polygon = PackedVector2Array(-6, 6, -7, 0, -6, -5, -2, -8, 2, -9, 5, -6, 7, 0, 6, 6)
 
-[node name="Art" type="Node2D" parent="Visual/Body"]
-script = ExtResource("art")
+[node name="Sprite" type="Sprite2D" parent="Visual/Body"]
+texture = ExtResource("sheet")
+script = ExtResource("sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763129997]
 shape = SubResource("RectangleShape2D_player")

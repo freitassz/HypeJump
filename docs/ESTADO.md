@@ -2,33 +2,24 @@
 
 Leia este arquivo primeiro ao começar uma conversa nova.
 
-## Foco atual: polir a fase 1 até ficar excelente
-Decidido pelo autor: antes de fazer mais bosses, a fase 1 vira o **pedaço modelo** do jogo. Muita coisa pedida de uma vez; **fazer por partes**, nesta ordem proposta:
+## Foco atual: virada para "bombeiro no inferno" (fechar o jogo em poucos passos)
+Decidido pelo autor em 01/12/2026: o tema mudou. Um bombeiro morre num incêndio, cai no inferno e desce os círculos para derrotar o Satã e viver livre (no fim, vira o rei do inferno). **As fases andam de baixo para cima.** Visual com **formas geométricas** por enquanto; o autor vai desenhar a pixel art depois.
 
-1. **Carneiro**: refeito com três fases, ataques novos, pilares, pedras e volta rápida, **aguardando teste do autor** (antes estava entediante depois da primeira morte).
-2. Ligar o Carneiro ao fim da fase 1: **feito**, aguardando teste.
-3. **Notas por fase** (S, A, B, C): **feitas**, aguardando teste.
-4. Polir o trajeto e os combates da fase 1.
-5. **Visual** (em andamento; sprites só quando o autor pedir). Paleta escolhida: **A, Amanhecer**, aplicada na fase 1 e na arena do Carneiro, aguardando teste. Cenário de ilhas no céu com nuvens em camadas **feito**, aguardando teste. Depois: (b) movimento com estilo (lenço, rastro, mundo reagindo ao Hype), (c) interface e menu com a mesma identidade, (d) sprites. **Decisão do autor:** em vez de pixel art desenhada, **arte com formas geométricas que pareçam os personagens + filtro de pixel ajustável** (testado: ficou tremido). **Nova decisão: o autor vai desenhar a pixel art**; referências e lista de sprites em `docs/REFERENCIAS_ARTE.md`.
-6. **Música em camadas**: ganha instrumentos conforme a fase avança (áudio só quando o autor pedir).
-7. Testes com pessoas de fora e material de divulgação (a jogabilidade precisa chamar atenção sozinha).
+Estrutura (do quadro do autor), **feita, aguardando teste**:
+1. Menu: Continuar história, Novo jogo, Escolher fase (só as já alcançadas), Sair.
+2. Introdução (diálogo) e cutscene da queda (`StoryScene`, id "intro").
+3. Tutorial com diálogos do Brasa (`tutorial.tscn`), termina no Portão.
+4. Fase 1 Vestíbulo: parkour fácil, sala de inimigos, parkour com inimigos, chefe **Bode**, buraco.
+5. Fase 2 Fornalha: cai numa sala de inimigos, parkour longo, sala com 2 mini bosses, parkour longo, chefe **Minotauro**, buraco.
+6. Fase 3 Lago de Magma: lava subindo (corrida), sala de plataformas no magma, lava de novo, chefe **Satã**, trono.
+7. Final (diálogo "final") e volta ao menu.
 
-Referências para estudar: Celeste e um jogo de ação frenética (a escolher).
+Decisões:
+- Chefes **provisórios**: Bode, Minotauro e Satã usam o Carneiro (`ram.tscn`) com nome, vida, velocidade e tamanho diferentes. Mini bosses são um Escudo e um Corredor de elite (mais vida, `visual_scale` 1,5). Refazer cada chefe depois, **um por vez**.
+- Bombeiro **só renomeia e redesenha**: katana = machado, kunai = jato d'água (gota azul), lenço = mangueira. Mecânicas iguais.
+- Textos são **rascunho** do Claude, todos em `scripts/story/story_text.gd`.
 
-O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carneiro. Ficaram de fora, caso queira depois: rebater a investida na hora exata, quebrar os chifres e chifres bumerangue.
-
-## Onde estamos
-- **Etapa 1 (movimento): concluída.** Ajustes finos podem vir depois.
-- **Etapa 3 (game feel): concluída**, aprovada pelo autor.
-- **Etapa 4 (combate): primeira versão jogável.** Ainda em ajuste.
-- **Etapa 5 (Hype + pontos): feita.** Hype aprovado; pontos por fase aguardando teste.
-- **Etapa 6 (fase 1): corrida e arena montadas**, aguardando teste. Falta o boss.
-- **Etapa 2 (sala de teste): concluída**, espinhos e checkpoint aguardando teste do autor.
-- **Menu principal e seleção das 3 fases: feitos**, aguardando teste. Fases 2 e 3 montadas, ainda sem boss.
-- **Plano aprovado pelo autor (nesta ordem):** (1) menu e seleção de 3 fases; (2) um boss para cada fase e inimigos com IA mais inteligente e movimentos mais complexos; (3) ligar tudo, cada fase terminando no seu boss de um jeito específico (a definir); (4) visual do jogo e primeiros sprites (só quando chegar a vez e o autor pedir).
-- **Etapa 8: inimigos novos feitos**, aguardando teste. Bosses aprovados em linhas gerais, ainda não programados.
-- **Carneiro (primeiro boss): feito**, aguardando teste em `scenes/levels/boss_ram.tscn` (F6). Já está no fim da fase 1.
-- **Próximo passo:** o autor testa o Carneiro; depois os outros bosses, **um de cada vez**: Carneiro (Planície), Gavião (Abismo), Jardineira (Espinheiro). Falta saber o "jeito específico" de cada fase terminar no boss (etapa 9).
+Próximos passos possíveis: o autor joga a história inteira e manda a lista de ajustes; chefes de verdade (um por vez); sprites (só quando o autor pedir); música (só quando pedir).
 
 ## Inimigos: como estão feitos
 - Base (`enemy.gd`): `predict_player`, `has_line_of_sight`, `has_clear_path`, `steer` (contorna parede e buraco insistindo no mesmo lado), `separation`, `is_flying`, `_rest_height`. `take_hit` e `launch` devolvem false quando o golpe não vale; o player só ganha acerto (Hype, pausa, dash aéreo) quando vale.
@@ -37,13 +28,6 @@ O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carn
 - **Escudo** (`shield.tscn`, 3 de vida, 200 pts): defende golpes de frente (katana, kunai, dash, onda); passa pelas costas, golpe para cima, Hyper Jump ou durante o descanso após o encontrão (escudo apagado).
 - **Voador** (`flyer.tscn`, 2 de vida, 150 pts): voa sobre buracos, marca o chão e mergulha; pousado, pode ser jogado no buraco.
 - Valores em `@export` em cada script. Inimigos continuam sem sofrer com espinhos.
-
-## Bosses: proposta aprovada (ainda não programada)
-| Fase | Boss | Como luta | O que testa |
-|---|---|---|---|
-| Planície | Carneiro | Investe em linha reta; ao bater na parede fica atordoado | Desviar com dash e atacar na hora certa |
-| Abismo | Gavião | Voa sobre buracos, dá rasantes, deixa penas no ar | Pulo, golpe para cima e kunai |
-| Espinheiro | Jardineira | Quase parada; faz brotar espinhos e atira em padrões | Ler o chão e não parar |
 
 ## Bosses: como estão feitos
 - `Boss` (`scripts/bosses/boss.gd`, herda de `Enemy`): grupo `bosses`, sem empurrão, lançamento ou queda em buraco; `is_vulnerable()` define a janela de dano; `is_enraged()` abaixo de metade da vida. Barra em `scripts/ui/boss_bar.gd` (no `hud.tscn`). Luta numa `ArenaZone`, que reinicia o boss se o player morrer.
@@ -57,14 +41,33 @@ O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carn
 - Peças: `break_pillar.gd`/`.tscn`, `boss_rock.gd` (projétil com `deflect()`; katana, onda e Hyper Jump devolvem em vez de destruir; `Combat.projectile_deflected`, +8 de Hype), `shockwave.gd`, `stampede_lamb.gd`. O que o boss cria fica no grupo `boss_hazards` e some ao reiniciar. `Ram.arena_rect` precisa bater com a arena.
 - Volta rápida: `ArenaZone.instant_retry` + `retry_offset`; morrer reaparece dentro da arena e a luta recomeça.
 
+## História, diálogos e fases verticais: como está feito
+- `GameState.STORY`: lista de passos (cutscene por id ou fase). `in_story` diz se o fim de fase segue a história (`GameState.advance`) ou volta ao menu. Progresso salvo em `user://save.cfg` (`story/step` para continuar, `story/best` para liberar fases; "Novo jogo" não bloqueia o que já foi liberado).
+- `DialogueBox.play(nó, id)` (`scripts/story/dialogue_box.gd`): caixa embaixo, pausa o jogo, pulo/ataque/Enter avança, Esc pula. `await caixa.finished` para esperar.
+- `DialogueTrigger` (`dialogue_trigger.gd`): retângulo que mostra um diálogo uma vez; `story_only` só na história (falas antes dos chefes).
+- `StoryScene` (`scenes/story/story_scene.tscn`): cutscenes "intro", "descida_N" e "final", desenhadas em código. Abrir com F6 usa `preview_id`.
+- `ExitHole` (`scripts/systems/exit_hole.gd`): fim de fase com aparência de buraco, portão ou trono; puxa o player e fecha a fase (com `Stats`, mostra o resultado; sem, segue a história).
+- `DropIn` (`drop_in.gd`): player cai do alto no começo da fase, com diálogo opcional.
+- `RisingLava` (`rising_lava.gd`): sobe de `begin_y` quando o player passa de `start_y`, para em `stop_y`; encostar mata (`Player.kill()`); ao reaparecer, recua para `reset_gap` abaixo do player. `hidden_until_start` para a segunda lava.
+- `Player.freeze()` / `unfreeze()` param o player nas entradas e saídas.
+- `Enemy.visual_scale` aumenta o desenho (mini bosses, Satã) sem mudar a colisão.
+- As fases foram **geradas por script** (salas empilhadas com 16 px de parede entre elas) e agora são cenas normais: editar à vontade no Godot.
+
 ## Visual: como está feito
-- `LevelTheme` (`scripts/systems/level_theme.gd`): nó `Theme`, **primeiro filho** da fase. Pinta cenário, personagem, inimigos, efeitos, HUD e o que nasce durante o jogo (`node_added`). Cores em `@export`; os padrões são o Amanhecer. Fases sem o nó mantêm as cores antigas (2 e 3).
+- `LevelTheme` (`scripts/systems/level_theme.gd`): nó `Theme`, **primeiro filho** da fase. Pinta cenário, personagem, inimigos, efeitos, HUD e o que nasce durante o jogo (`node_added`). Cores em `@export`; os padrões são a paleta **Inferno** (rocha escura, lava laranja, perigo amarelo, jogador vermelho com água azul). A fase 3 troca as cores do chefe.
 - Ao criar algo novo com cor própria, expor a cor e tratá-la no tema.
-- `SkyScenery` (`sky_scenery.gd`), criado pelo tema em três camadas: fundo (nuvens com paralaxe e laterais das ilhas, a partir dos retângulos de chão e parede), marcas no chão e profundezas (nuvens recortadas dentro dos buracos, face do abismo). Lê os filhos diretos da fase: nós `Floor*`, `wall.gd` e `hole.gd`. Paredes ganharam `face_color`. Custo medido: ~3 ms por quadro no pior ponto.
+- `SkyScenery` (`sky_scenery.gd`), criado pelo tema em três camadas: fundo (fumaça subindo, brasas e laterais das plataformas), rachaduras no chão e profundezas (lava dentro dos buracos). Lê os filhos diretos da fase: nós `Floor*`, `wall.gd` e `hole.gd`.
 
 ## Pixel e personagens: como estão feitos
 - `PixelFilter` (**desligado por padrão** a pedido do autor; `pixel_filter.gd`, filho do player; shader `resources/pixelate.gdshader`): pixela o mundo, não a interface (HUD na camada 5). F1/F2 ou botão na pausa; salvo em `user://save.cfg`. Valor = lado do bloco em pixels do jogo: 0 desliga (padrão), 1 equivale a 320x180.
-- `CharacterArt` (`character_art.gd`, nó `Art` filho de `Visual/Body`): desenha herói (capuz e lenço), javali, mago, cavaleiro, pássaro e carneiro em `_draw`. O polígono `Body` é a silhueta e continua mandando na cor (estado, piscar, tema). Pés, asas e lenço ficam atrás.
+- `CharacterArt` (`character_art.gd`, nó `Art` filho de `Visual/Body`): desenha bombeiro (capacete, faixas, cilindro de ar e mangueira), cão do inferno, capetinha de tridente, carcereiro, morcego e bode em `_draw`. O polígono `Body` é a silhueta e continua mandando na cor (estado, piscar, tema). Pés, asas e lenço ficam atrás.
+
+## Sprite do player: como está feito
+- Folha do autor em `assets/sprites/player.png`, células de 12x12: linha 0 queda, linha 1 pulo, linha 2 dash, linha 3 andar (5 quadros), linha 4 parado (2 quadros). O desenho olha para a direita e é espelhado para a esquerda.
+- `PlayerSprite` (`scripts/player/player_sprite.gd`, filho de `Visual/Body`): escolhe o quadro pelo estado do `Player`. **Dash só aparece no ar**; no chão o dash usa a animação de andar. Andar acelera com a velocidade (`walk_fps_at_max` = 11 quadros/s na corrida máxima, entre 4 e 24). Pulo = subindo, queda = descendo ou sem chão.
+- O polígono `Body` ficou invisível (`self_modulate` transparente) mas continua mandando na silhueta do rastro e na deformação; o antigo `CharacterArt` do herói não é mais usado pelo player.
+- Tons: agarrado na parede amarelado, sem dash aéreo azulado (`wall_tint`, `spent_tint`).
+- Desaceleração pós-dash: `momentum_decay` 60 -> 380 e `dash_exit_speed` 240 -> 200. Antes levava ~1,7 s para voltar de 240 a 140 px/s segurando a direção; agora ~0,15 s no chão (no ar vale `air_drag` disso). Ajustar nesses dois números.
 
 ## Notas: como estão feitas
 - `LevelStats` soma 100 pontos: Tempo 25 (cheio até 65% do tempo alvo, zero em 130%), Mortes 25 (−10 cada), Dano 20 (−3 por golpe), Estilo 20 (70% por 5 tipos de golpe diferentes, devolver projétil conta; 30% por 3 abates no ar), Abates 10. S ≥ 85 e sem morrer; A ≥ 70; B ≥ 50; senão C. Tudo em `@export` no nó `Stats` de cada fase.
@@ -73,9 +76,9 @@ O pilar que quebra (ideia que o autor pediu para ser lembrado) já está no Carn
 
 ## Menu e fases: como está feito
 - `main.tscn` abre `scenes/ui/main_menu.tscn`; a interface é montada em código (`scripts/ui/main_menu.gd`, peças em `menu_widgets.gd`).
-- `GameState` (`scripts/systems/game_state.gd`, estático, sem autoload): lista `STAGES`, recordes em `user://save.cfg`, jogar, reiniciar e voltar à seleção. Fase nova entra em `STAGES`. Nomes das fases são provisórios.
-- Pausa: Esc ou Start (`scripts/ui/pause_menu.gd`, no `hud.tscn`). A tela de resultado tem "Jogar de novo" e "Seleção de fases".
-- Fases: 1 Planície (introdução), 2 Abismo (buracos), 3 Espinheiro (espinhos, 3 ondas na arena).
+- `GameState` (`scripts/systems/game_state.gd`, estático, sem autoload): `STAGES`, `STORY`, recordes e progresso em `user://save.cfg`.
+- Pausa: Esc ou Start. Na história, a pausa mostra "Menu principal" e o resultado mostra "Continuar".
+- Fases: tutorial, 1 Vestíbulo, 2 Fornalha, 3 Lago de Magma.
 
 ## Game feel: como está feito
 Concluído em 5 passos. Valores como `@export`.
@@ -123,7 +126,7 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 - Estão na arena e na sala de teste.
 
 ## Fase 1 e pontos: como está feito
-- Trajeto: buraco estreito, slalom de paredes, faixa de espinhos, checkpoint, buraco largo, 2 inimigos, ponte entre buracos, checkpoint, arena com 2 ondas, corredor com checkpoint, arena do Carneiro (nó `BossArena`, volta rápida), saída e chegada. Tempo alvo 240 s.
+- Trajeto (vertical): zigue-zague de paredes, buraco curto, espinhos, checkpoint, arena com 2 ondas, ponte entre buracos com inimigos, checkpoint, arena do Bode (nó `BossArena`, volta rápida), buraco de saída. Tempos alvo 200 s, 260 s e 280 s, ainda não ajustados.
 - `LevelStats` (`scripts/systems/level_stats.gd`, nó `Stats`): pontos, tempo, mortes, abates. Corredor 100, atirador 150 (`Enemy.score_value`), +50 se morrer no ar. Cada inimigo pontua uma vez. Bônus no fim: 10 por segundo abaixo de 180 s e 500 sem morrer. Pontos não são salvos entre partidas (loja ainda não existe).
 - `ArenaZone` (`scenes/objects/arena_zone.tscn`): filhos diretos são ondas com os inimigos; `entry_gates` e `exit_gates` apontam para `Gate`. Inimigos ficam dormentes (`make_dormant`/`wake`) até a vez deles e não voltam depois de mortos. Morrer na arena a reinicia.
 - `Goal` encerra a fase; `scripts/ui/results_screen.gd` pausa o jogo e Pulo ou Katana recarrega a cena.
@@ -131,7 +134,7 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 - Novo sinal `Player.died`.
 
 ## O que está no jogo
-- Fases em `scenes/levels/level_1.tscn` a `level_3.tscn`, abertas pelo menu (ou F6 em cada uma).
+- Tutorial e fases em `scenes/levels/tutorial.tscn` e `level_1.tscn` a `level_3.tscn` (F6 em cada uma). `boss_ram.tscn` continua para testar o chefe sozinho.
 - `scenes/levels/combat_arena.tscn`: arena de teste com inimigos que voltam (jogar com F6).
 - `scenes/levels/test_room.tscn`: sala de movimento (jogar com F6).
 - Movimento: `scripts/player/player.gd`. Combate: `scripts/player/combat.gd` e `kunai.gd`. Inimigos: `scripts/enemies/`.

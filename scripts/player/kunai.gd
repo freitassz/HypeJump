@@ -16,7 +16,8 @@ var color: Color = Color(0.85, 0.95, 1.0)
 func _ready() -> void:
 	rotation = direction.angle()
 	var blade := Polygon2D.new()
-	blade.polygon = PackedVector2Array([Vector2(6, 0), Vector2(-2, -3), Vector2(-5, 0), Vector2(-2, 3)])
+	# Gota d'água do jato.
+	blade.polygon = PackedVector2Array([Vector2(6, 0), Vector2(2, -2.5), Vector2(-3, -2), Vector2(-5, 0), Vector2(-3, 2), Vector2(2, 2.5)])
 	blade.color = color
 	add_child(blade)
 

@@ -3,20 +3,22 @@
 ## Pitch
 Top-down 2D onde você corre por áreas em alta velocidade até chegar a uma arena, onde o combate acontece **sem nunca parar de se mover**. Movimento e combate são a mesma coisa.
 
+**Tema (desde 01/12/2026):** um bombeiro morre num incêndio e cai no inferno. Ele desce os círculos para derrotar o Satã e viver livre; no fim, vira o rei do inferno. As fases andam **de baixo para cima**. Machado (antes katana), jato d'água (antes kunai), Hyper Jump.
+
 ## Pilares
 1. **Fluidez**: nada trava o jogador. Atacar, dar dash e pular acontecem juntos.
 2. **Velocidade com leitura clara**: rápido, mas justo; o perigo é sempre visível.
 3. **Sem punição severa**: morrer é barato (respawn instantâneo) e o jogo ajuda quem falha muito.
-4. **Clima de sonho/céu**: visual claro, suave, pixel art 16x16.
+4. **Inferno legível**: rocha escura e lava, perigo sempre em amarelo, o bombeiro (vermelho com água azul) sempre destacado. Formas geométricas agora; pixel art desenhada pelo autor depois.
 
 ## Referências
 Celeste, Mina the Hollower, Moonshire, Sonic Generations, Mega Man X.
 Anti-referência: combate pesado/travado estilo Dark Souls.
 
 ## Estrutura da demo
-- Hub de seleção de fases (estilo Mega Man X).
-- **3 fases**, cada uma com: trecho de **corrida** (obstáculos, buracos) -> **arena** (inimigos) -> **boss**.
-- Derrotar os 3 bosses conclui a demo.
+- História em sequência: introdução, queda, tutorial e 3 fases, com cutscenes entre elas. O menu também deixa escolher uma fase já alcançada.
+- **3 fases**, cada uma com estrutura própria (ver `docs/ESTADO.md`): parkour, salas de inimigos, mini bosses, lava subindo e um chefe no fim (Bode, Minotauro, Satã).
+- Derrotar o Satã conclui o jogo.
 - Duração: ~10 min para jogador muito bom; varia.
 - Pontos ganhos nas fases compram **armas, poderes e itens** (loja/hub).
 

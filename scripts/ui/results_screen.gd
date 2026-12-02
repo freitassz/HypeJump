@@ -29,7 +29,7 @@ func _ready() -> void:
 
 ## Números à esquerda, nota à direita, dica e botões embaixo.
 func _layout() -> void:
-	var title := MenuWidgets.label("FASE CONCLUÍDA", 12)
+	var title := MenuWidgets.label("CÍRCULO CONCLUÍDO", 12)
 	_place(title, 0.0, 4.0, 320.0, 20.0)
 	_text.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_text.position = Vector2(10, 24)
@@ -57,11 +57,19 @@ func _make_buttons() -> void:
 	_buttons.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_buttons.offset_top = -23.0
 	_buttons.offset_bottom = -5.0
-	_again = MenuWidgets.button("Jogar de novo",
-			func() -> void: GameState.restart(get_tree()))
-	_buttons.add_child(_again)
-	_buttons.add_child(MenuWidgets.button("Seleção de fases",
-			func() -> void: GameState.back_to_stage_select(get_tree())))
+	if GameState.in_story:
+		# Na história, o botão principal segue para o próximo círculo.
+		_again = MenuWidgets.button("Continuar",
+				func() -> void: GameState.advance(get_tree()), Vector2(90, 18))
+		_buttons.add_child(_again)
+		_buttons.add_child(MenuWidgets.button("Jogar de novo",
+				func() -> void: GameState.restart(get_tree()), Vector2(90, 18)))
+	else:
+		_again = MenuWidgets.button("Jogar de novo",
+				func() -> void: GameState.restart(get_tree()))
+		_buttons.add_child(_again)
+		_buttons.add_child(MenuWidgets.button("Seleção de fases",
+				func() -> void: GameState.back_to_stage_select(get_tree())))
 	add_child(_buttons)
 
 

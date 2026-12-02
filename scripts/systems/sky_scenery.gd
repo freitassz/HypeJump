@@ -1,9 +1,9 @@
 class_name SkyScenery
 extends Node2D
-## Cenário de ilhas no céu, só com formas. São três camadas, criadas pelo `LevelTheme`:
-## BACKDROP (atrás de tudo): nuvens e as laterais das ilhas.
-## FLOOR_DETAIL (sobre o chão): marcas que dão noção de velocidade.
-## DEPTHS (sobre os buracos): nuvens lá embaixo e a beirada do abismo.
+## Cenário do inferno, só com formas. São três camadas, criadas pelo `LevelTheme`:
+## BACKDROP (atrás de tudo): fumaça subindo, brasas e as laterais das plataformas de rocha.
+## FLOOR_DETAIL (sobre o chão): rachaduras que dão noção de velocidade.
+## DEPTHS (sobre os buracos): lava lá embaixo e a beirada do abismo.
 
 enum Layer { BACKDROP, FLOOR_DETAIL, DEPTHS }
 
@@ -20,8 +20,10 @@ var cliff_color: Color = Color.GRAY
 var under_color: Color = Color.DIM_GRAY
 
 var cliff_height: float = 12.0
-## Quanto as nuvens andam sozinhas (px por segundo).
-var drift: float = 4.0
+## Quanto a fumaça sobe sozinha (px por segundo).
+var drift: float = 8.0
+## Brasas subindo no fundo (cor transparente desliga).
+var ember_color: Color = Color(0, 0, 0, 0)
 
 var _time: float = 0.0
 
@@ -64,7 +66,8 @@ func _draw_backdrop() -> void:
 	_each_cloud(view, 0.55, Vector2(230, 140), 23, func(puffs: Array) -> void:
 		for puff: PackedVector2Array in puffs:
 			draw_colored_polygon(puff, color))
-	# Ilhas: o mesmo contorno, deslocado para baixo; chão e paredes cobrem o resto.
+	_draw_embers(view)
+	# Plataformas: o mesmo contorno, deslocado para baixo; chão e paredes cobrem o resto.
 	for rect in rects:
 		var under := Rect2(rect.position + Vector2(10, cliff_height + 8), rect.size - Vector2(20, 0))
 		if under.size.x > 0.0 and under.intersects(view):
@@ -89,10 +92,9 @@ func _draw_floor_detail() -> void:
 				if not rect.grow(-5.0).has_point(point):
 					continue
 				if seed_value % 5 == 0:
-					# Tufo de três fios.
-					draw_line(point, point + Vector2(-2, -3), color, 1.0)
-					draw_line(point, point + Vector2(0, -4), color, 1.0)
-					draw_line(point, point + Vector2(2, -3), color, 1.0)
+					# Rachadura em zigue-zague.
+					draw_polyline(PackedVector2Array([point, point + Vector2(3, -2), point + Vector2(5, 1),
+							point + Vector2(8, -1)]), color, 1.0)
 				else:
 					draw_rect(Rect2(point, Vector2(3, 1)), color)
 
@@ -117,6 +119,23 @@ func _draw_depths() -> void:
 		draw_line(Vector2(rect.end.x, rect.position.y), rect.end, cliff_color, 2.0)
 
 
+## Brasas que sobem devagar, com paralaxe; sempre as mesmas por célula.
+func _draw_embers(view: Rect2) -> void:
+	if ember_color.a <= 0.0:
+		return
+	var cell := 40.0
+	var rise := fmod(_time * 18.0, cell)
+	for x in range(floori(view.position.x / cell), ceili(view.end.x / cell)):
+		for y in range(floori(view.position.y / cell) - 1, ceili(view.end.y / cell) + 1):
+			var seed_value := hash(Vector2i(x, y))
+			if seed_value % 3 != 0:
+				continue
+			var sway := sin(_time * 2.0 + seed_value % 7) * 3.0
+			var point := Vector2(x * cell + seed_value % 37 + sway, y * cell + (seed_value >> 5) % 37 - rise)
+			var flicker := 0.5 + 0.5 * sin(_time * 6.0 + seed_value % 11)
+			draw_rect(Rect2(point, Vector2(1.5, 1.5)), Color(ember_color, ember_color.a * flicker))
+
+
 func _draw_clipped(puffs: Array, window: PackedVector2Array, tint: Color) -> void:
 	for puff: PackedVector2Array in puffs:
 		for piece in Geometry2D.intersect_polygons(puff, window):
@@ -130,7 +149,7 @@ func _draw_clipped(puffs: Array, window: PackedVector2Array, tint: Color) -> voi
 func _each_cloud(area: Rect2, depth: float, cell: Vector2, salt: int, paint: Callable) -> void:
 	var camera := get_viewport().get_camera_2d()
 	var center := to_local(camera.get_screen_center_position()) if camera else Vector2.ZERO
-	var shift := center * (1.0 - depth) + Vector2(_time * drift * depth, 0.0)
+	var shift := center * (1.0 - depth) + Vector2(0.0, -_time * drift * depth)
 	var local := Rect2(area.position - shift, area.size).grow(50.0)
 	for x in range(floori(local.position.x / cell.x), ceili(local.end.x / cell.x)):
 		for y in range(floori(local.position.y / cell.y), ceili(local.end.y / cell.y)):

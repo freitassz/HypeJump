@@ -1,0 +1,262 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/spikes.tscn" id="spikes"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/arena_zone.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/runner.tscn" id="runner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="shooter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://scripts/systems/level_theme.gd" id="theme"]
+[ext_resource type="Script" path="res://scripts/systems/exit_hole.gd" id="exit"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_trigger.gd" id="dialogue"]
+
+[node name="Tutorial" type="Node2D"]
+
+[node name="Theme" type="Node" parent="."]
+script = ExtResource("theme")
+
+[node name="Floor1" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -170, 120, -170, 120, 0, -120, 0)
+
+[node name="Floor2" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -346, 120, -346, 120, -186, -120, -186)
+
+[node name="Floor3" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -572, 120, -572, 120, -362, -120, -362)
+
+[node name="Floor4" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -758, 120, -758, 120, -588, -120, -588)
+
+[node name="Floor5" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-140, -1034, 140, -1034, 140, -774, -140, -774)
+
+[node name="Floor6" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-120, -1230, 120, -1230, 120, -1050, -120, -1050)
+
+[node name="Floor7" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -186, 32, -186, 32, -170, -32, -170)
+
+[node name="Floor8" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -362, 32, -362, 32, -346, -32, -346)
+
+[node name="Floor9" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -588, 32, -588, 32, -572, -32, -572)
+
+[node name="Floor10" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -774, 32, -774, 32, -758, -32, -758)
+
+[node name="Floor11" type="Polygon2D" parent="."]
+color = Color(0.29, 0.16, 0.16, 1)
+polygon = PackedVector2Array(-32, -1050, 32, -1050, 32, -1034, -32, -1034)
+
+[node name="Edge1" parent="." instance=ExtResource("wall")]
+position = Vector2(0, 8)
+size = Vector2(272, 16)
+
+[node name="Side1" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -85)
+size = Vector2(16, 170)
+
+[node name="Side2" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -85)
+size = Vector2(16, 170)
+
+[node name="Dialogue1" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -40)
+dialogue_id = "tut_mover"
+size = Vector2(240, 60)
+
+[node name="Side3" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -266)
+size = Vector2(16, 160)
+
+[node name="Side4" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -266)
+size = Vector2(16, 160)
+
+[node name="Dialogue2" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -210)
+dialogue_id = "tut_pulo"
+size = Vector2(240, 28)
+
+[node name="Hole1" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -266)
+size = Vector2(240, 32)
+
+[node name="Side5" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -467)
+size = Vector2(16, 210)
+
+[node name="Side6" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -467)
+size = Vector2(16, 210)
+
+[node name="Dialogue3" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -386)
+dialogue_id = "tut_dash"
+size = Vector2(240, 28)
+
+[node name="Hole2" parent="." instance=ExtResource("hole")]
+position = Vector2(0, -472)
+size = Vector2(240, 72)
+
+[node name="Side7" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -673)
+size = Vector2(16, 170)
+
+[node name="Side8" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -673)
+size = Vector2(16, 170)
+
+[node name="Dialogue4" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -612)
+dialogue_id = "tut_espinhos"
+size = Vector2(240, 28)
+
+[node name="Spikes1" parent="." instance=ExtResource("spikes")]
+position = Vector2(0, -673)
+size = Vector2(240, 40)
+
+[node name="Side9" parent="." instance=ExtResource("wall")]
+position = Vector2(-148, -904)
+size = Vector2(16, 260)
+
+[node name="Side10" parent="." instance=ExtResource("wall")]
+position = Vector2(148, -904)
+size = Vector2(16, 260)
+
+[node name="Dialogue5" type="Node2D" parent="."]
+script = ExtResource("dialogue")
+position = Vector2(0, -794)
+dialogue_id = "tut_ataque"
+size = Vector2(240, 24)
+
+[node name="Gate1" parent="." instance=ExtResource("gate")]
+position = Vector2(0, -766)
+size = Vector2(64, 16)
+
+[node name="Gate2" parent="." instance=ExtResource("gate")]
+position = Vector2(0, -1042)
+size = Vector2(64, 16)
+
+[node name="Arena" parent="." node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
+position = Vector2(0, -904)
+size = Vector2(220, 200)
+entry_gates = [NodePath("../Gate1")]
+exit_gates = [NodePath("../Gate2")]
+
+[node name="Wave1" type="Node2D" parent="Arena"]
+position = Vector2(-0, 904)
+
+[node name="Runner1" parent="Arena/Wave1" instance=ExtResource("runner")]
+position = Vector2(-60, -944)
+revive_time = 0.0
+detection_range = 600.0
+
+[node name="Runner2" parent="Arena/Wave1" instance=ExtResource("runner")]
+position = Vector2(60, -944)
+revive_time = 0.0
+detection_range = 600.0
+
+[node name="Wave2" type="Node2D" parent="Arena"]
+position = Vector2(-0, 904)
+
+[node name="Shooter1" parent="Arena/Wave2" instance=ExtResource("shooter")]
+position = Vector2(0, -974)
+revive_time = 0.0
+detection_range = 600.0
+
+[node name="Runner2" parent="Arena/Wave2" instance=ExtResource("runner")]
+position = Vector2(-80, -914)
+revive_time = 0.0
+detection_range = 600.0
+
+[node name="Runner3" parent="Arena/Wave2" instance=ExtResource("runner")]
+position = Vector2(80, -914)
+revive_time = 0.0
+detection_range = 600.0
+
+[node name="Side11" parent="." instance=ExtResource("wall")]
+position = Vector2(-128, -1140)
+size = Vector2(16, 180)
+
+[node name="Side12" parent="." instance=ExtResource("wall")]
+position = Vector2(128, -1140)
+size = Vector2(16, 180)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("checkpoint")]
+position = Vector2(0, -1080)
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("exit")
+position = Vector2(0, -1200)
+look = 1
+size = Vector2(72, 44)
+dialogue_id = "tut_portao"
+
+[node name="Edge2" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -178)
+size = Vector2(104, 16)
+
+[node name="Edge3" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -178)
+size = Vector2(104, 16)
+
+[node name="Edge4" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -354)
+size = Vector2(104, 16)
+
+[node name="Edge5" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -354)
+size = Vector2(104, 16)
+
+[node name="Edge6" parent="." instance=ExtResource("wall")]
+position = Vector2(-84, -580)
+size = Vector2(104, 16)
+
+[node name="Edge7" parent="." instance=ExtResource("wall")]
+position = Vector2(84, -580)
+size = Vector2(104, 16)
+
+[node name="Edge8" parent="." instance=ExtResource("wall")]
+position = Vector2(-94, -766)
+size = Vector2(124, 16)
+
+[node name="Edge9" parent="." instance=ExtResource("wall")]
+position = Vector2(94, -766)
+size = Vector2(124, 16)
+
+[node name="Edge10" parent="." instance=ExtResource("wall")]
+position = Vector2(-94, -1042)
+size = Vector2(124, 16)
+
+[node name="Edge11" parent="." instance=ExtResource("wall")]
+position = Vector2(94, -1042)
+size = Vector2(124, 16)
+
+[node name="Edge12" parent="." instance=ExtResource("wall")]
+position = Vector2(0, -1238)
+size = Vector2(272, 16)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(0, -40)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

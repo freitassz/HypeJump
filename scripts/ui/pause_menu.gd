@@ -18,7 +18,7 @@ func _ready() -> void:
 	box.add_child(_resume)
 	box.add_child(MenuWidgets.button("Reiniciar fase",
 			func() -> void: GameState.restart(get_tree())))
-	box.add_child(MenuWidgets.button("Seleção de fases",
+	box.add_child(MenuWidgets.button("Menu principal" if GameState.in_story else "Seleção de fases",
 			func() -> void: GameState.back_to_stage_select(get_tree())))
 	_pixel = MenuWidgets.button("", _next_pixel_size)
 	box.add_child(_pixel)

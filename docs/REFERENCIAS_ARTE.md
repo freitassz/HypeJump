@@ -46,24 +46,67 @@ Como estudar: assista aos vídeos da loja quadro a quadro e anote o tamanho do p
 - [Pixelorama](https://pixelorama.org/): gratuito e de código aberto, com animação por quadros e exportação em folha de sprites.
 - [Aseprite](https://www.aseprite.org/): pago (tem versão de teste); o mais usado para pixel art animada.
 
-## O que desenhar
+## O que desenhar (tema inferno, atualizado em 01/12/2026)
 Tamanhos sugeridos para a base de 320x180, a partir do tamanho atual no jogo. São sugestões: confirme com um teste antes de desenhar tudo.
+**Direções:** baixo, cima e lado (o outro lado é espelhado). "Piscar ao levar dano" e "morrer" são feitos pelo código, não precisam de quadros.
 
+### Inimigos
 | Peça | Quadro | Animações |
 |---|---|---|
-| Personagem | 24x24 (corpo ~16) | parado, correr, dash, pular/cair, escorregar na parede, golpe 1/2/3, golpe para cima, levar dano, cair no buraco |
-| Corredor (javali) | 24x24 | andar, avisar, investir, descansar |
-| Atirador (mago) | 24x24 | andar, carregar tiro, saltar |
-| Escudo (cavaleiro) | 24x24 | andar, avisar, encontrão, escudo baixo |
-| Voador (pássaro) | 32x24 | voar, avisar, mergulhar, pousado |
-| Carneiro | 48x48 | andar, avisar, investir, atordoado, pisão, salto, rugido (3 fases de cor) |
-| Chão, parede, borda da ilha | 16x16 | blocos que se repetem |
-| Espinhos, checkpoint, portão, pilar | 16x16 a 24x24 | estados ligado/desligado ou inteiro/quebrado |
-| Projéteis e efeitos | 8x8 a 32x32 | tiro, pedra, kunai, corte, onda |
+| Cão do inferno (corredor) | 24x24 | andar, avisar (antes da investida), investir, descansar |
+| Capetinha (atirador) | 24x24 | andar, carregar tiro, saltar para longe |
+| Carcereiro (escudo) | 24x24 | andar, avisar, encontrão, escudo baixo (descanso) |
+| Morcego (voador) | 32x24 | voar, avisar (marca no chão), mergulhar, pousado |
+| Corredor e Escudo de elite (mini bosses) | os mesmos, maiores (36x36) | podem ser os mesmos sprites com outra paleta e detalhe (cicatriz, armadura) |
+| Bode (chefe 1) | 48x48 | andar, avisar, investir, atordoado, pisão, salto, rugido, 3 fases de cor |
+| Minotauro (chefe 2) | 48x48 | a definir quando os ataques dele existirem |
+| Satã (chefe 3) | 64x64 | a definir quando os ataques dele existirem |
 
-**Direções:** comece com baixo, cima e lado (o outro lado é espelhado). O golpe pode ser um efeito separado que gira, como hoje.
+### Efeitos e projéteis
+| Peça | Quadro | Observação |
+|---|---|---|
+| Corte do machado (3 golpes + para cima) | 32x32 | meia-lua que gira; um efeito separado, 3 a 4 quadros |
+| Jato d'água (projétil) | 8x8 | gota ou esguicho, 2 quadros |
+| Onda de corte (Hype) | 32x16 | cresce e some |
+| Mira e impacto do Hyper Jump | 32x32 | anel no chão e explosão |
+| Rastro do dash | 24x24 | silhueta que esmaece; pode ser o próprio sprite com transparência |
+| Tiro do capetinha | 8x8 | bola de fogo, 2 quadros |
+| Pedra do chefe (e devolvida) | 12x12 | duas versões: perigosa e devolvida (azul) |
+| Onda de choque do chefe | 48x48 | anel que se expande, 3 a 4 quadros |
+| Carneirinhos da debandada | 16x16 | trocar por bodinhos ou diabinhos que correm |
+| Estrelinhas de atordoado | 8x8 | giram sobre a cabeça do chefe |
+| Faíscas de acerto, poeira de pouso, explosão de morte | 4x4 a 8x8 | partículas: 2 a 3 pontinhos de cor bastam |
+| Faíscas de bloqueio do escudo | 8x8 | clarão curto |
+| Aparição do inimigo na arena | 24x24 | clarão ou fumaça de 3 quadros |
 
-**Ordem sugerida:** personagem parado e correndo → um teste no jogo → chão e paredes → golpe → corredor → o resto da fase 1 → Carneiro.
+### Cenário e objetos
+| Peça | Quadro | Observação |
+|---|---|---|
+| Chão de rocha | 16x16 | 3 variações + rachaduras |
+| Parede (topo e face) | 16x16 | blocos que se repetem; cantos |
+| Borda da plataforma | 16x16 | lateral e parte de baixo |
+| Lava (buraco) | 16x16 | 4 quadros animados + borda do abismo |
+| Lava subindo (fase 3) | 16x16 | topo ondulando, bolhas |
+| Espinhos | 16x16 | espinhos de osso ou ferro |
+| Checkpoint | 24x24 | apagado e aceso (uma chama azul?) |
+| Portão da arena | 16x16 | fechado e aberto |
+| Pilar quebrável | 24x24 | inteiro, rachado, quebrado |
+| Buraco de saída | 48x48 | 4 quadros girando |
+| Portão do inferno (tutorial) | 72x44 | com brilho |
+| Trono do Satã | 44x40 | vazio |
+| Fumaça e brasas do fundo | 16x16 | 2 a 3 formas |
+
+### Personagem e interface
+| Peça | Quadro | Animações |
+|---|---|---|
+| Bombeiro | 24x24 (corpo ~16) | parado, correr, dash, pular/cair, escorregar na parede, golpe 1/2/3, golpe para cima, levar dano, cair no buraco |
+| Mangueira | segmentos 4x4 | hoje é um rastro desenhado em código; fica com 1 segmento que se repete |
+| Retratos de diálogo | 32x32 | Bombeiro, Brasa e Satã (opcional, 2 a 3 expressões cada) |
+| Brasa (faísca que fala) | 16x16 | flutuando; aparece no tutorial e nas falas |
+| Ícones de vida e Hype | 8x8 | opcionais: hoje são desenhados em código |
+| Cutscene da queda | tela cheia | opcional: hoje é feita com formas |
+
+**Ordem sugerida:** bombeiro parado e correndo → um teste no jogo → chão, parede e lava → golpe e jato d'água → cão do inferno → o resto do tutorial e da fase 1 → Bode → capetinha, carcereiro, morcego → o resto dos efeitos → Minotauro e Satã.
 
 ## Antes de pôr os sprites no jogo
 O tremor do filtro vinha de pixelar formas que se movem entre um pixel e outro. Para a pixel art ficar firme, a [documentação do Godot](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) recomenda: tamanho base igual ao da arte (320x180 aqui), modo de esticar `viewport` e escala `integer`. Hoje o projeto usa `canvas_items`; a troca será feita e testada quando o primeiro sprite entrar, junto com o ajuste da interface.
