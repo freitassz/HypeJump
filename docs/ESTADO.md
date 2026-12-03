@@ -22,12 +22,21 @@ Decisões:
 Próximos passos possíveis: o autor joga a história inteira e manda a lista de ajustes; chefes de verdade (um por vez); sprites (só quando o autor pedir); música (só quando pedir).
 
 ## Inimigos: como estão feitos
-- Base (`enemy.gd`): `predict_player`, `has_line_of_sight`, `has_clear_path`, `steer` (contorna parede e buraco insistindo no mesmo lado), `separation`, `is_flying`, `_rest_height`. `take_hit` e `launch` devolvem false quando o golpe não vale; o player só ganha acerto (Hype, pausa, dash aéreo) quando vale.
-- **Corredor:** cerca pelos lados (`flank_distance`), antecipa a investida (`charge_lead`), a mira trava no fim do aviso (`aim_lock_time`).
-- **Atirador:** rodeia, só carrega com visão, antecipa o tiro (`aim_lead`), leque a cada 3 tiros (pisca laranja), salta para longe quando o player encosta.
-- **Escudo** (`shield.tscn`, 3 de vida, 200 pts): defende golpes de frente (katana, kunai, dash, onda); passa pelas costas, golpe para cima, Hyper Jump ou durante o descanso após o encontrão (escudo apagado).
-- **Voador** (`flyer.tscn`, 2 de vida, 150 pts): voa sobre buracos, marca o chão e mergulha; pousado, pode ser jogado no buraco.
+- Base (`enemy.gd`): `predict_player`, `has_line_of_sight`, `has_clear_path`, `steer` (contorna parede e buraco insistindo no mesmo lado), `separation`, `is_flying`, `_rest_height`. `take_hit` e `launch` devolvem false quando o golpe não vale; o player só ganha acerto (Hype, pausa, dash aéreo) quando vale. Novos para o sprite: `pose()`, `visual_height()`, `is_stunned()` e `feedback_color` (cor de piscar/aviso; alpha 0 = nenhuma).
+- **Bison** (`runner.gd`, `runner.tscn`, 3 de vida, 100 pts; era o Corredor): cerca pelos lados (`flank_distance`), antecipa a investida (`charge_lead`), a mira trava no fim do aviso (`aim_lock_time`). Aviso = pose `pre_dash`; a investida é ele **correndo** (a animação de andar acelera com a velocidade).
+- **Mago** (`shooter.gd`, `shooter.tscn`, 2 de vida, 150 pts; era o Atirador): rodeia, só carrega com visão, antecipa o tiro (`aim_lead`), leque a cada 3 tiros (pisca laranja), salta para longe quando o player encosta (animações pulo e queda no salto). Atira `EnemyShot` com o sprite da bola de fogo.
+- **Golem** (`shield_bearer.gd`, `shield.tscn`, 3 de vida, 200 pts; era o Escudo): persegue e dá encontrão (aviso piscando, direção travada no começo do aviso). **A cada `defend_interval` (2 s) fica parado e invulnerável por `defend_time` (1,5 s)**, na pose de defesa; o relógio corre sempre e a defesa começa entre um golpe e outro. Todo golpe é bloqueado na defesa (faíscas), fora dela vale normal. Não há mais escudo direcional.
+- **Voador** (`flyer.tscn`, 2 de vida, 150 pts): agora é o **olho voador** (`fly_eye.png`, um quadro só, `eye_sprite.gd`). A animação é feita no código: levita (sobe e desce), inclina com o movimento, olha para o player e deixa rastro laranja enquanto voa (`trail_*` no `EyeSprite`). Voa sobre buracos, marca o chão e mergulha; pousado, não levita e pode ser jogado no buraco.
 - Valores em `@export` em cada script. Inimigos continuam sem sofrer com espinhos.
+
+## Sprites dos inimigos: como está feito
+- Arquivos do Aseprite do autor em `Documents/Aseprite/Drawings`. `python tools/export_sprites.py` lê os `.aseprite` (sem precisar do programa) e escreve `assets/sprites/enemies/` : `bison.png`, `shooter.png`, `golem.png` (células 16x16, **uma linha por animação, uma coluna por quadro**), `fireball.png` (6x6), `wand.png` (3x8) e `fly_eye.png` (16x16). Cada animação é uma camada do Aseprite; **a ordem das linhas é a de `SHEETS` no script e a de `ROWS` em `enemy_sprite.gd`** (idem para mudar nomes de camadas).
+  - Bison: idle (2), walk (4), pre_dash (1). Mago: idle (2), walk (3), jump (1), fall (1). Golem: idle (2), walk (2), defend (1).
+- `EnemySprite` (`scripts/enemies/enemy_sprite.gd`, filho de `Visual/Body`): mesmo sistema do player. Parado = idle; andando, os quadros trocam mais rápido quanto mais rápido o inimigo vai (`ref_speed` e `walk_fps_at_ref` por inimigo, entre `walk_fps_min` e `walk_fps_max`). Vira para onde anda, ou para o player quando parado. Pose fixa vem de `Enemy.pose()`; pulo/queda vem da altura (salto do mago).
+- Rastro do player (`Player._spawn_ghost`): cópias do **quadro atual do sprite** pintadas na cor do rastro (`trail_tint`), que encolhem (`trail_shrink`) e somem.
+- `tilt_degrees`: inclinação alternada a cada quadro de andar, em volta dos pés (golem usa 8°). Se ficar bom, é só pôr o número nos outros inimigos.
+- `overlay`: desenho separado que acompanha o corpo (varinha do mago); acompanha o balanço de cada quadro e vira junto com o sprite.
+- Piscar ao apanhar e aviso do ataque usam `resources/sprite_flash.gdshader` (pinta o sprite de uma cor; branco no golpe, cor de perigo no aviso). O polígono `Body` fica invisível mas continua mandando na deformação e na morte.
 
 ## Bosses: como estão feitos
 - `Boss` (`scripts/bosses/boss.gd`, herda de `Enemy`): grupo `bosses`, sem empurrão, lançamento ou queda em buraco; `is_vulnerable()` define a janela de dano; `is_enraged()` abaixo de metade da vida. Barra em `scripts/ui/boss_bar.gd` (no `hud.tscn`). Luta numa `ArenaZone`, que reinicia o boss se o player morrer.
@@ -60,7 +69,7 @@ Próximos passos possíveis: o autor joga a história inteira e manda a lista de
 
 ## Pixel e personagens: como estão feitos
 - `PixelFilter` (**desligado por padrão** a pedido do autor; `pixel_filter.gd`, filho do player; shader `resources/pixelate.gdshader`): pixela o mundo, não a interface (HUD na camada 5). F1/F2 ou botão na pausa; salvo em `user://save.cfg`. Valor = lado do bloco em pixels do jogo: 0 desliga (padrão), 1 equivale a 320x180.
-- `CharacterArt` (`character_art.gd`, nó `Art` filho de `Visual/Body`): desenha bombeiro (capacete, faixas, cilindro de ar e mangueira), cão do inferno, capetinha de tridente, carcereiro, morcego e bode em `_draw`. O polígono `Body` é a silhueta e continua mandando na cor (estado, piscar, tema). Pés, asas e lenço ficam atrás.
+- `CharacterArt` (`character_art.gd`, nó `Art` filho de `Visual/Body`): ainda desenha o morcego (voador) e o Carneiro/chefes em `_draw`; o player e os 3 inimigos principais já usam sprites. O polígono `Body` é a silhueta e continua mandando na cor (estado, piscar, tema). Pés, asas e lenço ficam atrás.
 
 ## Sprite do player: como está feito
 - Folha do autor em `assets/sprites/player.png`, células de 12x12: linha 0 queda, linha 1 pulo, linha 2 dash, linha 3 andar (5 quadros), linha 4 parado (2 quadros). O desenho olha para a direita e é espelhado para a esquerda.
@@ -97,6 +106,7 @@ Decisões tomadas:
 - Tremor só no terceiro golpe, golpe para cima, ao matar inimigo (fraco) e ao levar dano (o mais forte). Sem tremor no dash-attack.
 
 Como está feito:
+- **Zoom da câmera** (`view_zoom`, padrão **1,5**; 1 = tela cheia de 320x180, 2 = 160x90 do mundo): sprites pequenos demais foram resolvidos dando zoom no mundo inteiro, não escalando sprites (pixels consistentes, hitboxes e distâncias intactas). A interface fica no tamanho de antes. Se quiser mais perto, subir o número no nó `Camera2D` do player; fases verticais mostram menos mapa à frente quanto maior o zoom.
 - `scripts/player/game_camera.gd` (`GameCamera`, no `Camera2D` do player) mexe só no `offset`; a posição segue suavizada e em modo de física. `shake_intensity` = 0 desliga o tremor.
 - `Combat.hit_landed(enemy, kind)` informa o tipo de acerto (`Combat.HitKind`: `COMBO`, `FINISHER`, `LAUNCH`, `DASH`, `KUNAI`). A kunai avisa pelo sinal `Kunai.hit_enemy`.
 - Pausa no acerto: grupo "Pausa no acerto" do nó `Combat`. `Combat.hit_pause(segundos)` congela em tempo real e só estende a pausa atual (não soma). Ela também dispara quando o player leva dano (sinal `damaged`). Substitui o antigo `hit_pause` único.

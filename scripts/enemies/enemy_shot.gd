@@ -7,15 +7,15 @@ var speed: float = 90.0
 var lifetime: float = 3.0
 var radius: float = 3.0
 
+const FIREBALL := preload("res://assets/sprites/enemies/fireball.png")
+
 
 func _ready() -> void:
 	add_to_group("enemy_projectiles")
-	var points := PackedVector2Array()
-	for i in 8:
-		points.append(Vector2.from_angle(TAU * i / 8.0) * radius)
-	var ball := Polygon2D.new()
-	ball.polygon = points
-	ball.color = Color(1.0, 0.6, 0.15)
+	# Bola de fogo desenhada pelo autor (6x6); o círculo de colisão continua o mesmo.
+	var ball := Sprite2D.new()
+	ball.texture = FIREBALL
+	ball.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(ball)
 
 

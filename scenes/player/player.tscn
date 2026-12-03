@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://dbs4f41jrqpr0" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Script" uid="uid://b5y50p7h51gjh" path="res://scripts/player/combat.gd" id="2_combat"]
 [ext_resource type="Script" uid="uid://c1vjrl5s6kjca" path="res://scripts/player/game_camera.gd" id="3_camera"]
-[ext_resource type="Script" path="res://scripts/player/player_effects.gd" id="4_effects"]
-[ext_resource type="Script" path="res://scripts/player/hype.gd" id="5_hype"]
-[ext_resource type="Script" path="res://scripts/player/player_sprite.gd" id="sprite"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="sheet"]
-[ext_resource type="Script" path="res://scripts/systems/pixel_filter.gd" id="pixel"]
+[ext_resource type="Script" uid="uid://dj5bxsdlai2jk" path="res://scripts/player/player_effects.gd" id="4_effects"]
+[ext_resource type="Script" uid="uid://0fhdnsm0dj3l" path="res://scripts/player/hype.gd" id="5_hype"]
+[ext_resource type="Script" uid="uid://xqabmky1t855" path="res://scripts/systems/pixel_filter.gd" id="pixel"]
+[ext_resource type="Texture2D" uid="uid://ctqu6qucl3lc7" path="res://assets/sprites/player.png" id="sheet"]
+[ext_resource type="Script" uid="uid://dgw6i1ermo84b" path="res://scripts/player/player_sprite.gd" id="sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 12)
@@ -29,7 +29,7 @@ self_modulate = Color(1, 1, 1, 0)
 color = Color(1, 0.45, 0.6, 1)
 polygon = PackedVector2Array(-6, 6, -7, 0, -6, -5, -2, -8, 2, -9, 5, -6, 7, 0, 6, 6)
 
-[node name="Sprite" type="Sprite2D" parent="Visual/Body"]
+[node name="Sprite" type="Sprite2D" parent="Visual/Body" unique_id=1811381900]
 texture = ExtResource("sheet")
 script = ExtResource("sprite")
 
@@ -45,11 +45,11 @@ script = ExtResource("3_camera")
 [node name="Combat" type="Node" parent="." unique_id=1173143764]
 script = ExtResource("2_combat")
 
-[node name="Effects" type="Node" parent="."]
+[node name="Effects" type="Node" parent="." unique_id=279526578]
 script = ExtResource("4_effects")
 
-[node name="Hype" type="Node" parent="."]
+[node name="Hype" type="Node" parent="." unique_id=289658573]
 script = ExtResource("5_hype")
 
-[node name="PixelFilter" type="CanvasLayer" parent="."]
+[node name="PixelFilter" type="CanvasLayer" parent="." unique_id=1337855606]
 script = ExtResource("pixel")

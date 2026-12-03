@@ -53,9 +53,9 @@ Tamanhos sugeridos para a base de 320x180, a partir do tamanho atual no jogo. S�
 ### Inimigos
 | Peça | Quadro | Animações |
 |---|---|---|
-| Cão do inferno (corredor) | 24x24 | andar, avisar (antes da investida), investir, descansar |
-| Capetinha (atirador) | 24x24 | andar, carregar tiro, saltar para longe |
-| Carcereiro (escudo) | 24x24 | andar, avisar, encontrão, escudo baixo (descanso) |
+| ~~Demon Bison (corredor)~~ **feito** | 16x16 | idle, walk, pre_dash (a investida é o walk rápido) |
+| ~~Demon Shotter (mago)~~ **feito** | 16x16 | idle, walk, jump, fall + varinha separada |
+| ~~Fire Golem (defesa)~~ **feito** | 16x16 | idle, walk, defend |
 | Morcego (voador) | 32x24 | voar, avisar (marca no chão), mergulhar, pousado |
 | Corredor e Escudo de elite (mini bosses) | os mesmos, maiores (36x36) | podem ser os mesmos sprites com outra paleta e detalhe (cicatriz, armadura) |
 | Bode (chefe 1) | 48x48 | andar, avisar, investir, atordoado, pisão, salto, rugido, 3 fases de cor |
@@ -70,7 +70,7 @@ Tamanhos sugeridos para a base de 320x180, a partir do tamanho atual no jogo. S�
 | Onda de corte (Hype) | 32x16 | cresce e some |
 | Mira e impacto do Hyper Jump | 32x32 | anel no chão e explosão |
 | Rastro do dash | 24x24 | silhueta que esmaece; pode ser o próprio sprite com transparência |
-| Tiro do capetinha | 8x8 | bola de fogo, 2 quadros |
+| ~~Tiro do mago~~ **feito** | 6x6 | bola de fogo (Fire Ball) |
 | Pedra do chefe (e devolvida) | 12x12 | duas versões: perigosa e devolvida (azul) |
 | Onda de choque do chefe | 48x48 | anel que se expande, 3 a 4 quadros |
 | Carneirinhos da debandada | 16x16 | trocar por bodinhos ou diabinhos que correm |

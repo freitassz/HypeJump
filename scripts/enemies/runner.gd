@@ -86,6 +86,11 @@ func is_dangerous() -> bool:
 	return is_alive() and mode == Mode.CHARGE
 
 
+## Agachado antes da investida: é o aviso. A investida em si é ele correndo.
+func pose() -> String:
+	return "pre_dash" if mode == Mode.WINDUP else ""
+
+
 func _set_mode(next: Mode, time: float) -> void:
 	mode = next
 	_mode_left = time

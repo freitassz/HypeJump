@@ -45,8 +45,8 @@ extends Node
 @export var runner: Color = Color("e0703a")
 ## Capetinha que atira.
 @export var shooter: Color = Color("b05ad0")
-## Carcereiro de escudo.
-@export var shield: Color = Color("7a8a6a")
+## Golem de defesa.
+@export var shield: Color = Color("9a2a3a")
 ## Morcego.
 @export var flyer: Color = Color("d84a7a")
 @export var ram_phases: Array[Color] = [Color("a07a5a"), Color("c8552f"), Color("e02a2a")]
@@ -243,7 +243,7 @@ func _paint_player(player: Player) -> void:
 
 func _paint_enemy(enemy: Enemy) -> void:
 	var body := enemy.get_node("Visual/Body") as Polygon2D
-	enemy.flash_color = ink
+	enemy.flash_color = Color("ecf2ff")
 	enemy.warn_color = danger
 	match enemy.scene_file_path.get_file():
 		"runner.tscn":
@@ -253,8 +253,7 @@ func _paint_enemy(enemy: Enemy) -> void:
 			enemy.set("spread_warn_color", reward)
 		"shield.tscn":
 			body.color = shield
-			(enemy.get_node("Visual/Shield") as Polygon2D).color = ink
-			enemy.set("block_color", ink)
+			enemy.set("block_color", Color("ecf2ff"))
 		"flyer.tscn":
 			body.color = flyer
 			enemy.set("mark_color", Color(danger, 0.9))

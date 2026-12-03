@@ -3,6 +3,12 @@ extends Camera2D
 ## Câmera do player: olha à frente do movimento e da mira, e treme nos impactos.
 ## Mexe só no `offset`; a posição continua suavizada e em modo de física.
 
+@export_group("Zoom")
+## Aproximação da câmera (1 = a tela de 320x180 inteira). Escala o mundo todo igual, então
+## os pixels continuam consistentes e nenhuma distância do jogo muda; só se vê menos mapa.
+## 1,5 mostra ~213x120 e 2 mostra 160x90 do mundo.
+@export_range(1.0, 3.0, 0.05) var view_zoom: float = 1.2
+
 @export_group("Olhar à frente")
 ## Deslocamento máximo na direção do movimento (px).
 @export var move_lookahead: float = 20.0
@@ -40,6 +46,7 @@ var _noise := FastNoiseLite.new()
 
 
 func _ready() -> void:
+	zoom = Vector2.ONE * view_zoom
 	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	_noise.seed = randi()
 	# A frequência do tremor vem de `shake_frequency`; o ruído anda 1 unidade por passo.

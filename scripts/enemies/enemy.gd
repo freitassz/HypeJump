@@ -43,6 +43,9 @@ const WALL_MASK: int = 1
 var health: int = 0
 ## Se estava no ar quando morreu (vale Hype extra).
 var died_airborne: bool = false
+## Cor de piscar/aviso neste instante (alpha 0 = nenhuma). O sprite usa para se pintar,
+## já que o polígono `Body` fica invisível.
+var feedback_color: Color = Color(0.0, 0.0, 0.0, 0.0)
 
 var _stun_left: float = 0.0
 var _air_left: float = 0.0
@@ -172,12 +175,30 @@ func _physics_process(delta: float) -> void:
 		health = 0
 		_die(true)
 	_visual.position.y = move_toward(_visual.position.y, -height, 220.0 * delta)
-	_body.color = flash_color if _flash_left > 0.0 else _current_color()
+	var shown := flash_color if _flash_left > 0.0 else _current_color()
+	_body.color = shown
+	var active := _flash_left > 0.0 or not shown.is_equal_approx(_body_color)
+	feedback_color = shown if active else Color(0.0, 0.0, 0.0, 0.0)
 
 
 ## Voando por conta própria: não cai em buracos.
 func is_flying() -> bool:
 	return false
+
+
+## Pose fixa do sprite neste instante ("pre_dash", "defend"...); vazio = anda/para normalmente.
+func pose() -> String:
+	return ""
+
+
+## Altura atual do corpo acima do chão (pulo, lançamento).
+func visual_height() -> float:
+	return -_visual.position.y
+
+
+## Sem controle: tomando um golpe ou no ar.
+func is_stunned() -> bool:
+	return _stun_left > 0.0 or is_airborne()
 
 
 ## Altura do corpo quando não foi lançado.

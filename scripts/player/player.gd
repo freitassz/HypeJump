@@ -19,6 +19,8 @@ enum State { GROUND, AIR, DASH, WALL, FALL, SUPER }
 
 const HOLE_MASK: int = 1 << 5
 
+const TRAIL_SHADER := preload("res://resources/sprite_flash.gdshader")
+
 @export_group("Corrida")
 @export var max_speed: float = 140.0
 ## Tempo para sair do zero até `max_speed`.
@@ -99,6 +101,10 @@ const HOLE_MASK: int = 1 << 5
 ## Tempo até cada cópia sumir.
 @export var trail_lifetime: float = 0.3
 @export_range(0.0, 1.0) var trail_alpha: float = 0.5
+## Quanto a cópia é pintada na cor do rastro (0 = sprite normal, 1 = silhueta).
+@export_range(0.0, 1.0) var trail_tint: float = 0.75
+## Tamanho final da cópia ao sumir (1 = não encolhe).
+@export_range(0.2, 1.0) var trail_shrink: float = 0.7
 ## Abaixo dessa velocidade não há rastro.
 @export var trail_min_speed: float = 100.0
 
@@ -176,6 +182,7 @@ var _super_momentum: Vector2 = Vector2.ZERO
 
 @onready var _visual: Node2D = $Visual
 @onready var _body: Polygon2D = $Visual/Body
+@onready var _sprite: Sprite2D = $Visual/Body/Sprite
 @onready var _shadow: Polygon2D = $Shadow
 @onready var _body_color: Color = _body.color
 @onready var _combat: Node = get_node_or_null("Combat")
@@ -791,16 +798,31 @@ func _update_trail() -> void:
 
 
 func _spawn_ghost(point: Vector2) -> void:
-	var ghost := Polygon2D.new()
-	ghost.polygon = _body.polygon
-	ghost.color = trail_color if trail_color.a > 0.0 else _body.color
+	var ghost := Sprite2D.new()
+	var art := _sprite
+	ghost.texture = art.texture
+	ghost.region_enabled = true
+	ghost.region_rect = art.region_rect
+	ghost.flip_h = art.flip_h
+	ghost.offset = art.offset
+	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ghost.global_scale = art.global_scale
+	ghost.global_rotation = art.global_rotation
+	# Silhueta chapada na cor do rastro (a do corpo, se não houver cor).
+	var shader := ShaderMaterial.new()
+	shader.shader = TRAIL_SHADER
+	shader.set_shader_parameter("flash_color", trail_color if trail_color.a > 0.0 else _body.color)
+	shader.set_shader_parameter("amount", trail_tint)
+	ghost.material = shader
 	ghost.modulate.a = trail_alpha
 	ghost.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	ghost.add_to_group("trail")
 	get_parent().add_child(ghost)
 	# Antes do player na árvore, para ser desenhado atrás dele.
 	get_parent().move_child(ghost, get_index())
-	ghost.global_position = point + Vector2(0.0, -_height)
+	ghost.global_position = art.global_position - global_position + point
 	var tween := ghost.create_tween()
+	tween.set_parallel()
 	tween.tween_property(ghost, "modulate:a", 0.0, trail_lifetime)
-	tween.tween_callback(ghost.queue_free)
+	tween.tween_property(ghost, "scale", ghost.scale * trail_shrink, trail_lifetime)
+	tween.chain().tween_callback(ghost.queue_free)

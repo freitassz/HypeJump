@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/shield_bearer.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/systems/character_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_sprite.gd" id="sprite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/golem.png" id="sheet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shield"]
 size = Vector2(12, 12)
@@ -22,16 +23,18 @@ polygon = PackedVector2Array(-7, 0, -5, -2, 0, -3, 5, -2, 7, 0, 5, 2, 0, 3, -5, 
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="Body" type="Polygon2D" parent="Visual"]
+self_modulate = Color(1, 1, 1, 0)
 color = Color(0.35, 0.75, 0.45, 1)
 polygon = PackedVector2Array(-6, 6, -7, -1, -4, -4, -3, -7, 3, -7, 4, -4, 7, -1, 6, 6)
 
-[node name="Art" type="Node2D" parent="Visual/Body"]
-script = ExtResource("art")
-kind = 3
-
-[node name="Shield" type="Polygon2D" parent="Visual"]
-color = Color(0.75, 0.85, 0.95, 1)
-polygon = PackedVector2Array(7, -9, 11, -6, 12, 0, 11, 6, 7, 9, 9, 0)
+[node name="Sprite" type="Sprite2D" parent="Visual/Body"]
+texture = ExtResource("sheet")
+script = ExtResource("sprite")
+kind = 2
+ref_speed = 42.0
+walk_fps_at_ref = 5.0
+walk_fps_max = 10.0
+tilt_degrees = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_shield")
