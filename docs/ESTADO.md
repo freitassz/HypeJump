@@ -54,7 +54,7 @@ Próximos passos possíveis: o autor joga a história inteira e manda a lista de
 - `GameState.STORY`: lista de passos (cutscene por id ou fase). `in_story` diz se o fim de fase segue a história (`GameState.advance`) ou volta ao menu. Progresso salvo em `user://save.cfg` (`story/step` para continuar, `story/best` para liberar fases; "Novo jogo" não bloqueia o que já foi liberado).
 - `DialogueBox.play(nó, id)` (`scripts/story/dialogue_box.gd`): caixa embaixo, pausa o jogo, pulo/ataque/Enter avança, Esc pula. `await caixa.finished` para esperar.
 - `DialogueTrigger` (`dialogue_trigger.gd`): retângulo que mostra um diálogo uma vez; `story_only` só na história (falas antes dos chefes).
-- `StoryScene` (`scenes/story/story_scene.tscn`): cutscenes "intro", "descida_N" e "final", desenhadas em código. Abrir com F6 usa `preview_id`.
+- `StoryScene` (`scenes/story/story_scene.tscn`): cutscenes "intro", "descida_N" e "final", montadas em código com shaders e o sprite do bombeiro. Abrir com F6 usa `preview_id`.
 - `ExitHole` (`scripts/systems/exit_hole.gd`): fim de fase com aparência de buraco, portão ou trono; puxa o player e fecha a fase (com `Stats`, mostra o resultado; sem, segue a história).
 - `DropIn` (`drop_in.gd`): player cai do alto no começo da fase, com diálogo opcional.
 - `RisingLava` (`rising_lava.gd`): sobe de `begin_y` quando o player passa de `start_y`, para em `stop_y`; encostar mata (`Player.kill()`); ao reaparecer, recua para `reset_gap` abaixo do player. `hidden_until_start` para a segunda lava.
@@ -63,6 +63,7 @@ Próximos passos possíveis: o autor joga a história inteira e manda a lista de
 - As fases foram **geradas por script** (salas empilhadas com 16 px de parede entre elas) e agora são cenas normais: editar à vontade no Godot.
 
 ## Visual: como está feito
+- **Guia de arte atualizado em `REFERENCIAS_ARTE.md`** (02/12/2026): paleta, shaders, introdução, fundo de lava da fase 1 (`LavaBackdrop`) e névoa negra (`FogWall`, `FogShape`).
 - `LevelTheme` (`scripts/systems/level_theme.gd`): nó `Theme`, **primeiro filho** da fase. Pinta cenário, personagem, inimigos, efeitos, HUD e o que nasce durante o jogo (`node_added`). Cores em `@export`; os padrões são a paleta **Inferno** (rocha escura, lava laranja, perigo amarelo, jogador vermelho com água azul). A fase 3 troca as cores do chefe.
 - Ao criar algo novo com cor própria, expor a cor e tratá-la no tema.
 - `SkyScenery` (`sky_scenery.gd`), criado pelo tema em três camadas: fundo (fumaça subindo, brasas e laterais das plataformas), rachaduras no chão e profundezas (lava dentro dos buracos). Lê os filhos diretos da fase: nós `Floor*`, `wall.gd` e `hole.gd`.
@@ -151,7 +152,7 @@ Cuidado: a tela já tremeu por descompasso entre física e quadros. Foi resolvid
 - HUD: vida e Hype no canto; o texto de depuração (`scripts/ui/debug_hud.gd`) liga e desliga com F3.
 
 ## Preferências do autor
-- **Não gerar sprites, arte ou áudio sem pedido.** Usar formas geométricas.
+- **Não gerar sprites, arte ou áudio sem pedido.** Cenário procedural em shader quando ele pedir.
 - Ajustes costumam vir em lista, depois de jogar. Mudar o que foi pedido e deixar valores como `@export`.
 - Hookshot é só ideia (ver GDD); não programar.
 

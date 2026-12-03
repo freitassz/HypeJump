@@ -26,6 +26,11 @@ extends Node
 @export var wall_face: Color = Color("1e0c0f")
 @export var floor_mark: Color = Color("5e3634")
 @export var ember: Color = Color("ff8a3a", 0.7)
+## Luz de lava vinda de baixo nas plataformas (transparente = sem luz).
+@export var cliff_rim: Color = Color(0, 0, 0, 0)
+## Mato quebrável: base e pontas das folhas.
+@export var plant: Color = Color("4a6a3a")
+@export var plant_tip: Color = Color("7a9a4a")
 
 @export_group("Sinais")
 @export var danger: Color = Color("ffe14a")
@@ -107,6 +112,7 @@ func _layer(kind: SkyScenery.Layer, rects: Array[Rect2], tint: Color) -> SkyScen
 	node.color = tint
 	node.cliff_color = cliff
 	node.under_color = underside
+	node.rim_color = cliff_rim
 	return node
 
 
@@ -142,6 +148,9 @@ func _paint(node: Node) -> void:
 		_paint_player(node)
 	elif node is Enemy:
 		_paint_enemy(node)
+	elif node is Plant:
+		node.color = plant
+		node.tip_color = plant_tip
 	elif node is Gate:
 		node.closed_color = gate
 		node.open_color = Color(gate, 0.22)

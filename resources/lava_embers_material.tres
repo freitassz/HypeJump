@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://pjslwwf14xrd"]
+
+[ext_resource type="Shader" uid="uid://bufq1vsd5qgul" path="res://resources/lava_embers.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/view_size = Vector2(2000, 2000)
+shader_parameter/camera = Vector2(0, 0)
+shader_parameter/zoom = 1.0
+shader_parameter/pixel_size = 1.0
+shader_parameter/anim_fps = 14.0
+shader_parameter/density = 0.999999977648
+shader_parameter/size = 1.0
+shader_parameter/glow = 1.0
+shader_parameter/rise = 22.0
+shader_parameter/flicker = 5.0
+shader_parameter/ember_color = Color(1, 0.42, 0.1, 1)
+shader_parameter/ember_hot = Color(1, 0.82, 0.38, 1)

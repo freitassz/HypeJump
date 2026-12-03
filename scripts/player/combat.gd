@@ -350,6 +350,10 @@ func _on_super_landed(at: Vector2) -> void:
 		_reticle.queue_free()
 		_reticle = null
 	hit_pause(pause_super)
+	for node in get_tree().get_nodes_in_group("breakables"):
+		var plant := node as Plant
+		if plant and plant.global_position.distance_to(at) <= super_radius + plant.radius:
+			plant.smash(plant.global_position - at)
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
 		if shot.global_position.distance_to(at) <= super_radius:
 			_break_shot(shot)
@@ -415,6 +419,11 @@ func _in_arc(point: Vector2, extra: float) -> bool:
 
 
 func _apply_swing() -> void:
+	# O corte também quebra o mato.
+	for node in get_tree().get_nodes_in_group("breakables"):
+		var plant := node as Plant
+		if plant and _in_arc(plant.global_position, plant.radius):
+			plant.smash(aim)
 	# A katana destrói projéteis inimigos.
 	for shot in get_tree().get_nodes_in_group("enemy_projectiles"):
 		if _in_arc(shot.global_position, 6.0):
@@ -484,6 +493,10 @@ func _throw_kunai() -> void:
 
 
 func _process_dash_attack() -> void:
+	for node in get_tree().get_nodes_in_group("breakables"):
+		var plant := node as Plant
+		if plant and plant.global_position.distance_to(_player.global_position) <= plant.radius + dash_hit_radius:
+			plant.smash(_player.velocity)
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if _dash_hits.has(enemy) or not enemy.is_alive():

@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 	var wall := get_world_2d().direct_space_state.intersect_ray(query)
 	if not wall.is_empty():
 		to = wall.position
+	_break_plants(from, to)
 	# Testa o trecho percorrido, para não atravessar inimigos em alta velocidade.
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
@@ -47,3 +48,11 @@ func _physics_process(delta: float) -> void:
 	global_position = to
 	if not wall.is_empty():
 		queue_free()
+
+
+## O mato no caminho é cortado; o disparo continua.
+func _break_plants(from: Vector2, to: Vector2) -> void:
+	for node in get_tree().get_nodes_in_group("breakables"):
+		var plant := node as Plant
+		if plant and Geometry2D.get_closest_point_to_segment(plant.global_position, from, to).distance_to(plant.global_position) <= plant.radius + hit_radius:
+			plant.smash(direction)

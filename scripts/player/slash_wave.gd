@@ -45,6 +45,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				projectile_destroyed.emit(shot.global_position)
 				shot.queue_free()
+	_break_plants(from, to)
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if _hits.has(enemy) or not enemy.is_alive():
@@ -75,3 +76,11 @@ func _crescent(radius: float) -> PackedVector2Array:
 		var angle := lerpf(half, -half, i / 8.0)
 		points.append(Vector2.from_angle(angle) * radius * 0.55 + Vector2(-radius * 0.35, 0))
 	return points
+
+
+## O mato no caminho é cortado; o disparo continua.
+func _break_plants(from: Vector2, to: Vector2) -> void:
+	for node in get_tree().get_nodes_in_group("breakables"):
+		var plant := node as Plant
+		if plant and Geometry2D.get_closest_point_to_segment(plant.global_position, from, to).distance_to(plant.global_position) <= plant.radius + hit_radius:
+			plant.smash(direction)

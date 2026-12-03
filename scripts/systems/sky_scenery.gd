@@ -20,6 +20,8 @@ var cliff_color: Color = Color.GRAY
 var under_color: Color = Color.DIM_GRAY
 
 var cliff_height: float = 12.0
+## Luz de lava vinda de baixo nas laterais e na parte de baixo das plataformas (transparente desliga).
+var rim_color: Color = Color(0, 0, 0, 0)
 ## Quanto a fumaça sobe sozinha (px por segundo).
 var drift: float = 8.0
 ## Brasas subindo no fundo (cor transparente desliga).
@@ -76,6 +78,27 @@ func _draw_backdrop() -> void:
 		var side := Rect2(rect.position + Vector2(0, cliff_height), rect.size)
 		if side.intersects(view):
 			draw_rect(side, cliff_color)
+	if rim_color.a > 0.0:
+		_draw_lava_light(view)
+
+
+## A lava ilumina de baixo: a parte de baixo das plataformas e o pé da lateral esquentam,
+## com uma tremida lenta. Bandas em degraus, sem gradiente liso, para combinar com o pixel.
+func _draw_lava_light(view: Rect2) -> void:
+	var flicker := 0.85 + 0.15 * sin(_time * 3.1) + 0.06 * sin(_time * 7.3)
+	for rect in rects:
+		var under := Rect2(rect.position + Vector2(10, cliff_height + 8), rect.size - Vector2(20, 0))
+		var side := Rect2(rect.position + Vector2(0, cliff_height), rect.size)
+		if not side.intersects(view):
+			continue
+		# Pé da lateral: três degraus mais quentes quanto mais baixo.
+		for step in 3:
+			var band := Rect2(side.position.x, rect.end.y + cliff_height - 3.0 * (step + 1), side.size.x, 3.0)
+			draw_rect(band, Color(rim_color, 0.09 * (3 - step) * flicker))
+		# Parte de baixo da plataforma e a linha de brasa na quina.
+		if under.size.x > 0.0:
+			draw_rect(under, Color(rim_color, 0.32 * flicker))
+			draw_rect(Rect2(under.position + Vector2(0, 6), Vector2(under.size.x, 2)), Color(rim_color, 0.75 * flicker))
 
 
 ## Tracinhos espalhados: sem eles, num chão liso não se sente a velocidade.

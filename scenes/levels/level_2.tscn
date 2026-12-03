@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/systems/exit_hole.gd" id="exit"]
 [ext_resource type="Script" path="res://scripts/story/dialogue_trigger.gd" id="dialogue"]
 [ext_resource type="Script" path="res://scripts/systems/drop_in.gd" id="dropin"]
+[ext_resource type="Script" path="res://scripts/systems/plant_scatter.gd" id="plants"]
 
 [node name="Level2" type="Node2D"]
 
@@ -441,6 +442,11 @@ size = Vector2(144, 16)
 [node name="Edge16" parent="." instance=ExtResource("wall")]
 position = Vector2(0, -2190)
 size = Vector2(232, 16)
+
+[node name="Plants" type="Node2D" parent="."]
+script = ExtResource("plants")
+density = 0.3
+seed_value = 31
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(0, -50)

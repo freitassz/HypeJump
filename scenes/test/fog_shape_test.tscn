@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/fog_shape.tscn" id="1_fog"]
+
+[node name="FogShapeTest" type="Node2D"]
+
+[node name="Chao" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+color = Color(0.29, 0.16, 0.18, 1)
+
+[node name="FogShape" parent="." instance=ExtResource("1_fog")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.45, 0.45)
