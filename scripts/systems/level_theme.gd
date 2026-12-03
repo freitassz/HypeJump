@@ -75,6 +75,8 @@ func _build_scenery() -> void:
 	var floors: Array[Rect2] = []
 	var walls: Array[Rect2] = []
 	var holes: Array[Rect2] = []
+	var bridge: Array[Rect2] = []
+	var surface: Array[Rect2] = []
 	var last_floor := 0
 	for child in _level.get_children():
 		var script := child.get_script() as Script
@@ -86,7 +88,13 @@ func _build_scenery() -> void:
 			walls.append(Rect2(child.position - child.size * 0.5, child.size))
 		elif file == "hole.gd":
 			holes.append(Rect2(child.position - child.size * 0.5, child.size))
-	if floors.is_empty():
+		elif child is BridgeFloor:
+			# Ponte de tiles: ganha as correntes (BridgeChains) e o chão procedural.
+			var islands: Array[Rect2] = child.get_floor_rects()
+			bridge.append_array(islands)
+			if child.procedural_look:
+				surface.append_array(islands)
+	if floors.is_empty() and bridge.is_empty():
 		return
 	var backdrop := _layer(SkyScenery.Layer.BACKDROP, floors + walls, cloud)
 	backdrop.far_color = far_cloud
@@ -103,6 +111,18 @@ func _build_scenery() -> void:
 		_level.move_child(depths, player.get_index())
 	_level.add_child(backdrop)
 	_level.move_child(backdrop, 0)
+	if not bridge.is_empty():
+		var chains := BridgeChains.new()
+		chains.rects = bridge
+		_level.add_child(chains)
+		# Logo depois do fundo, embaixo do chão: as pontas entram sob as ilhas.
+		_level.move_child(chains, 1)
+	if not surface.is_empty():
+		var ground := BridgeSurface.new()
+		ground.rects = surface
+		_level.add_child(ground)
+		# Por cima das correntes, embaixo de todo o resto.
+		_level.move_child(ground, 2)
 
 
 func _layer(kind: SkyScenery.Layer, rects: Array[Rect2], tint: Color) -> SkyScenery:

@@ -1,25 +1,51 @@
-[gd_scene format=3 uid="uid://byaol24wd7dil"]
+[gd_scene format=4 uid="uid://byaol24wd7dil"]
 
+[ext_resource type="Texture2D" uid="uid://b3t2hm1uh8us7" path="res://assets/tilesets/TileSet Floor1.png" id="21_mkypq"]
 [ext_resource type="PackedScene" path="res://scenes/objects/arena_zone.tscn" id="arena"]
+[ext_resource type="Script" uid="uid://cyucyyxcnu55g" path="res://scripts/systems/bridge_floor.gd" id="bridge"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="checkpoint"]
 [ext_resource type="Script" uid="uid://brjjmpc4ca3tc" path="res://scripts/story/dialogue_trigger.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dy2x1vy6lfvi2" path="res://scripts/systems/exit_hole.gd" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fire_barrier.tscn" id="fire"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="flyer"]
-[ext_resource type="PackedScene" path="res://scenes/objects/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/objects/hole.tscn" id="hole"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="Script" uid="uid://dn08jd7do70x0" path="res://scripts/systems/lava_backdrop.gd" id="lava"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/break_pillar.tscn" id="pillar"]
-[ext_resource type="Script" uid="uid://lg5i6or7epnn" path="res://scripts/systems/plant_scatter.gd" id="plants"]
 [ext_resource type="PackedScene" uid="uid://cg82ottx1qi7c" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ram.tscn" id="ram"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/runner.tscn" id="runner"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shield.tscn" id="shield"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shooter.tscn" id="shooter"]
-[ext_resource type="PackedScene" path="res://scenes/objects/spikes.tscn" id="spikes"]
 [ext_resource type="Script" uid="uid://dsouy1sm4kxp7" path="res://scripts/systems/level_stats.gd" id="stats"]
 [ext_resource type="Script" uid="uid://bx1w16mlljxf5" path="res://scripts/systems/level_theme.gd" id="theme"]
-[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="wall"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ndtll"]
+texture = ExtResource("21_mkypq")
+2:0/0 = 0
+3:0/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:0/0 = 0
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_i210l"]
+sources/0 = SubResource("TileSetAtlasSource_ndtll")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_np2pn"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v6ha0"]
+blend_mode = 1
 
 [node name="Level1" type="Node2D" unique_id=690080841]
 
@@ -36,374 +62,121 @@ cliff_rim = Color(1, 0.4, 0.1, 1)
 script = ExtResource("lava")
 pixel_size = 1.0
 
-[node name="Floor1" type="Polygon2D" parent="." unique_id=1461089880]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-120, -150, 120, -150, 120, 0, -120, 0)
+[node name="BridgeShadow" type="TileMapLayer" parent="." unique_id=1098932012]
+visible = false
+position = Vector2(-8, -8)
+tile_map_data = PackedByteArray("AAAlAMv/AAAAAAEAAAAmAMv/AAAAAAEAAAAnAMv/AAAAAAEAAAAoAMv/AAAAAAEAAAAlAMz/AAAAAAEAAAAmAMz/AAAAAAEAAAAnAMz/AAAAAAEAAAAoAMz/AAAAAAEAAAAlAM3/AAAAAAEAAAAmAM3/AAAAAAEAAAAnAM3/AAAAAAEAAAAoAM3/AAAAAAEAAAAeANH/AAAAAAEAAAAfANH/AAAAAAEAAAAgANH/AAAAAAEAAAAhANH/AAAAAAEAAAAiANH/AAAAAAEAAAAjANH/AAAAAAEAAAAkANH/AAAAAAEAAAAlANH/AAAAAAEAAAAmANH/AAAAAAEAAAAnANH/AAAAAAEAAAAoANH/AAAAAAEAAAApANH/AAAAAAEAAAAqANH/AAAAAAEAAAArANH/AAAAAAEAAAAsANH/AAAAAAEAAAAtANH/AAAAAAEAAAAuANH/AAAAAAEAAAAeANL/AAAAAAEAAAAfANL/AAAAAAEAAAAgANL/AAAAAAEAAAAhANL/AAAAAAEAAAAiANL/AAAAAAEAAAAjANL/AAAAAAEAAAAkANL/AAAAAAEAAAAlANL/AAAAAAEAAAAmANL/AAAAAAEAAAAnANL/AAAAAAEAAAAoANL/AAAAAAEAAAApANL/AAAAAAEAAAAqANL/AAAAAAEAAAArANL/AAAAAAEAAAAsANL/AAAAAAEAAAAtANL/AAAAAAEAAAAuANL/AAAAAAEAAAAeANP/AAAAAAEAAAAfANP/AAAAAAEAAAAgANP/AAAAAAEAAAAhANP/AAAAAAEAAAAiANP/AAAAAAEAAAAjANP/AAAAAAEAAAAkANP/AAAAAAEAAAAlANP/AAAAAAEAAAAmANP/AAAAAAEAAAAnANP/AAAAAAEAAAAoANP/AAAAAAEAAAApANP/AAAAAAEAAAAqANP/AAAAAAEAAAArANP/AAAAAAEAAAAsANP/AAAAAAEAAAAtANP/AAAAAAEAAAAuANP/AAAAAAEAAAAeANT/AAAAAAEAAAAfANT/AAAAAAEAAAAgANT/AAAAAAEAAAAhANT/AAAAAAEAAAAiANT/AAAAAAEAAAAjANT/AAAAAAEAAAAkANT/AAAAAAEAAAAlANT/AAAAAAEAAAAmANT/AAAAAAEAAAAnANT/AAAAAAEAAAAoANT/AAAAAAEAAAApANT/AAAAAAEAAAAqANT/AAAAAAEAAAArANT/AAAAAAEAAAAsANT/AAAAAAEAAAAtANT/AAAAAAEAAAAuANT/AAAAAAEAAAAeANX/AAAAAAEAAAAfANX/AAAAAAEAAAAgANX/AAAAAAEAAAAhANX/AAAAAAEAAAAiANX/AAAAAAEAAAAjANX/AAAAAAEAAAAkANX/AAAAAAEAAAAlANX/AAAAAAEAAAAmANX/AAAAAAEAAAAnANX/AAAAAAEAAAAoANX/AAAAAAEAAAApANX/AAAAAAEAAAAqANX/AAAAAAEAAAArANX/AAAAAAEAAAAsANX/AAAAAAEAAAAtANX/AAAAAAEAAAAuANX/AAAAAAEAAAAeANb/AAAAAAEAAAAfANb/AAAAAAEAAAAgANb/AAAAAAEAAAAhANb/AAAAAAEAAAAiANb/AAAAAAEAAAAjANb/AAAAAAEAAAAkANb/AAAAAAEAAAAlANb/AAAAAAEAAAAmANb/AAAAAAEAAAAnANb/AAAAAAEAAAAoANb/AAAAAAEAAAApANb/AAAAAAEAAAAqANb/AAAAAAEAAAArANb/AAAAAAEAAAAsANb/AAAAAAEAAAAtANb/AAAAAAEAAAAuANb/AAAAAAEAAAAeANf/AAAAAAEAAAAfANf/AAAAAAEAAAAgANf/AAAAAAEAAAAhANf/AAAAAAEAAAAiANf/AAAAAAEAAAAjANf/AAAAAAEAAAAkANf/AAAAAAEAAAAlANf/AAAAAAEAAAAmANf/AAAAAAEAAAAnANf/AAAAAAEAAAAoANf/AAAAAAEAAAApANf/AAAAAAEAAAAqANf/AAAAAAEAAAArANf/AAAAAAEAAAAsANf/AAAAAAEAAAAtANf/AAAAAAEAAAAuANf/AAAAAAEAAAAeANj/AAAAAAEAAAAfANj/AAAAAAEAAAAgANj/AAAAAAEAAAAhANj/AAAAAAEAAAAiANj/AAAAAAEAAAAjANj/AAAAAAEAAAAkANj/AAAAAAEAAAAlANj/AAAAAAEAAAAmANj/AAAAAAEAAAAnANj/AAAAAAEAAAAoANj/AAAAAAEAAAApANj/AAAAAAEAAAAqANj/AAAAAAEAAAArANj/AAAAAAEAAAAsANj/AAAAAAEAAAAtANj/AAAAAAEAAAAuANj/AAAAAAEAAAAeANn/AAAAAAEAAAAfANn/AAAAAAEAAAAgANn/AAAAAAEAAAAhANn/AAAAAAEAAAAiANn/AAAAAAEAAAAjANn/AAAAAAEAAAAkANn/AAAAAAEAAAAlANn/AAAAAAEAAAAmANn/AAAAAAEAAAAnANn/AAAAAAEAAAAoANn/AAAAAAEAAAApANn/AAAAAAEAAAAqANn/AAAAAAEAAAArANn/AAAAAAEAAAAsANn/AAAAAAEAAAAtANn/AAAAAAEAAAAuANn/AAAAAAEAAAAeANr/AAAAAAEAAAAfANr/AAAAAAEAAAAgANr/AAAAAAEAAAAhANr/AAAAAAEAAAAiANr/AAAAAAEAAAAjANr/AAAAAAEAAAAkANr/AAAAAAEAAAAlANr/AAAAAAEAAAAmANr/AAAAAAEAAAAnANr/AAAAAAEAAAAoANr/AAAAAAEAAAApANr/AAAAAAEAAAAqANr/AAAAAAEAAAArANr/AAAAAAEAAAAsANr/AAAAAAEAAAAtANr/AAAAAAEAAAAuANr/AAAAAAEAAAAeANv/AAAAAAEAAAAfANv/AAAAAAEAAAAgANv/AAAAAAEAAAAhANv/AAAAAAEAAAAiANv/AAAAAAEAAAAjANv/AAAAAAEAAAAkANv/AAAAAAEAAAAlANv/AAAAAAEAAAAmANv/AAAAAAEAAAAnANv/AAAAAAEAAAAoANv/AAAAAAEAAAApANv/AAAAAAEAAAAqANv/AAAAAAEAAAArANv/AAAAAAEAAAAsANv/AAAAAAEAAAAtANv/AAAAAAEAAAAuANv/AAAAAAEAAAAlAN//AAAAAAEAAAAmAN//AAAAAAEAAAAlAOD/AAAAAAEAAAAmAOD/AAAAAAEAAAAlAOH/AAAAAAEAAAAmAOH/AAAAAAEAAAAlAOL/AAAAAAEAAAAmAOL/AAAAAAEAAAD+/+P/AAAAAAEAAAD//+P/AAAAAAEAAAAAAOP/AAAAAAEAAAABAOP/AAAAAAEAAAACAOP/AAAAAAEAAAADAOP/AAAAAAEAAAAEAOP/AAAAAAEAAAAFAOP/AAAAAAEAAAAGAOP/AAAAAAEAAAAHAOP/AAAAAAEAAAAIAOP/AAAAAAEAAAAJAOP/AAAAAAEAAAAKAOP/AAAAAAEAAAALAOP/AAAAAAEAAAAlAOP/AAAAAAEAAAAmAOP/AAAAAAEAAAD+/+T/AAAAAAEAAAD//+T/AAAAAAEAAAAAAOT/AAAAAAEAAAABAOT/AAAAAAEAAAACAOT/AAAAAAEAAAADAOT/AAAAAAEAAAAEAOT/AAAAAAEAAAAFAOT/AAAAAAEAAAAGAOT/AAAAAAEAAAAHAOT/AAAAAAEAAAAIAOT/AAAAAAEAAAAJAOT/AAAAAAEAAAAKAOT/AAAAAAEAAAALAOT/AAAAAAEAAAAhAOT/AAAAAAEAAAD+/+X/AAAAAAEAAAD//+X/AAAAAAEAAAAAAOX/AAAAAAEAAAABAOX/AAAAAAEAAAACAOX/AAAAAAEAAAADAOX/AAAAAAEAAAAEAOX/AAAAAAEAAAAFAOX/AAAAAAEAAAAGAOX/AAAAAAEAAAAHAOX/AAAAAAEAAAAIAOX/AAAAAAEAAAAJAOX/AAAAAAEAAAAKAOX/AAAAAAEAAAALAOX/AAAAAAEAAAAPAOX/AAAAAAEAAAAQAOX/AAAAAAEAAAARAOX/AAAAAAEAAAASAOX/AAAAAAEAAAATAOX/AAAAAAEAAAAUAOX/AAAAAAEAAAAVAOX/AAAAAAEAAAAZAOX/AAAAAAEAAAAhAOX/AAAAAAEAAAD+/+b/AAAAAAEAAAD//+b/AAAAAAEAAAAAAOb/AAAAAAEAAAABAOb/AAAAAAEAAAACAOb/AAAAAAEAAAADAOb/AAAAAAEAAAAEAOb/AAAAAAEAAAAFAOb/AAAAAAEAAAAGAOb/AAAAAAEAAAAHAOb/AAAAAAEAAAAIAOb/AAAAAAEAAAAJAOb/AAAAAAEAAAAKAOb/AAAAAAEAAAALAOb/AAAAAAEAAAAPAOb/AAAAAAEAAAAQAOb/AAAAAAEAAAARAOb/AAAAAAEAAAASAOb/AAAAAAEAAAATAOb/AAAAAAEAAAAUAOb/AAAAAAEAAAAVAOb/AAAAAAEAAAD+/+f/AAAAAAEAAAD//+f/AAAAAAEAAAAAAOf/AAAAAAEAAAABAOf/AAAAAAEAAAACAOf/AAAAAAEAAAADAOf/AAAAAAEAAAAEAOf/AAAAAAEAAAAFAOf/AAAAAAEAAAAGAOf/AAAAAAEAAAAHAOf/AAAAAAEAAAAIAOf/AAAAAAEAAAAJAOf/AAAAAAEAAAAKAOf/AAAAAAEAAAALAOf/AAAAAAEAAAAPAOf/AAAAAAEAAAAQAOf/AAAAAAEAAAARAOf/AAAAAAEAAAASAOf/AAAAAAEAAAATAOf/AAAAAAEAAAAUAOf/AAAAAAEAAAAVAOf/AAAAAAEAAAD+/+j/AAAAAAEAAAD//+j/AAAAAAEAAAAAAOj/AAAAAAEAAAABAOj/AAAAAAEAAAACAOj/AAAAAAEAAAADAOj/AAAAAAEAAAAEAOj/AAAAAAEAAAAFAOj/AAAAAAEAAAAGAOj/AAAAAAEAAAAHAOj/AAAAAAEAAAAIAOj/AAAAAAEAAAAJAOj/AAAAAAEAAAAKAOj/AAAAAAEAAAALAOj/AAAAAAEAAAAPAOj/AAAAAAEAAAAQAOj/AAAAAAEAAAARAOj/AAAAAAEAAAASAOj/AAAAAAEAAAATAOj/AAAAAAEAAAAUAOj/AAAAAAEAAAAVAOj/AAAAAAEAAAAdAOj/AAAAAAEAAAD+/+n/AAAAAAEAAAD//+n/AAAAAAEAAAAAAOn/AAAAAAEAAAABAOn/AAAAAAEAAAACAOn/AAAAAAEAAAADAOn/AAAAAAEAAAAEAOn/AAAAAAEAAAAFAOn/AAAAAAEAAAAGAOn/AAAAAAEAAAAHAOn/AAAAAAEAAAAIAOn/AAAAAAEAAAAJAOn/AAAAAAEAAAAKAOn/AAAAAAEAAAALAOn/AAAAAAEAAAAPAOn/AAAAAAEAAAAQAOn/AAAAAAEAAAARAOn/AAAAAAEAAAASAOn/AAAAAAEAAAATAOn/AAAAAAEAAAAUAOn/AAAAAAEAAAAVAOn/AAAAAAEAAAD+/+r/AAAAAAEAAAD//+r/AAAAAAEAAAAAAOr/AAAAAAEAAAABAOr/AAAAAAEAAAACAOr/AAAAAAEAAAADAOr/AAAAAAEAAAAEAOr/AAAAAAEAAAAFAOr/AAAAAAEAAAAGAOr/AAAAAAEAAAAHAOr/AAAAAAEAAAAIAOr/AAAAAAEAAAAJAOr/AAAAAAEAAAAKAOr/AAAAAAEAAAALAOr/AAAAAAEAAAD+/+v/AAAAAAEAAAD//+v/AAAAAAEAAAAAAOv/AAAAAAEAAAABAOv/AAAAAAEAAAACAOv/AAAAAAEAAAADAOv/AAAAAAEAAAAEAOv/AAAAAAEAAAAFAOv/AAAAAAEAAAAGAOv/AAAAAAEAAAAHAOv/AAAAAAEAAAAIAOv/AAAAAAEAAAAJAOv/AAAAAAEAAAAKAOv/AAAAAAEAAAALAOv/AAAAAAEAAAACAO//AAAAAAEAAAADAO//AAAAAAEAAAAEAO//AAAAAAEAAAAFAO//AAAAAAEAAAAGAO//AAAAAAEAAAACAPD/AAAAAAEAAAADAPD/AAAAAAEAAAAEAPD/AAAAAAEAAAAFAPD/AAAAAAEAAAAGAPD/AAAAAAEAAAACAPH/AAAAAAEAAAADAPH/AAAAAAEAAAAEAPH/AAAAAAEAAAAFAPH/AAAAAAEAAAAGAPH/AAAAAAEAAAACAPL/AAAAAAEAAAADAPL/AAAAAAEAAAAEAPL/AAAAAAEAAAAFAPL/AAAAAAEAAAAGAPL/AAAAAAEAAAAEAPX/AAAAAAEAAAAEAPb/AAAAAAEAAAAEAPf/AAAAAAEAAAABAPr/AAAAAAEAAAACAPr/AAAAAAEAAAADAPr/AAAAAAEAAAAEAPr/AAAAAAEAAAAFAPr/AAAAAAEAAAAGAPr/AAAAAAEAAAAHAPr/AAAAAAEAAAAIAPr/AAAAAAEAAAABAPv/AAAAAAEAAAACAPv/AAAAAAEAAAADAPv/AAAAAAEAAAAEAPv/AAAAAAEAAAAFAPv/AAAAAAEAAAAGAPv/AAAAAAEAAAAHAPv/AAAAAAEAAAAIAPv/AAAAAAEAAAABAPz/AAAAAAEAAAACAPz/AAAAAAEAAAADAPz/AAAAAAEAAAAEAPz/AAAAAAEAAAAFAPz/AAAAAAEAAAAGAPz/AAAAAAEAAAAHAPz/AAAAAAEAAAAIAPz/AAAAAAEAAAABAP3/AAAAAAEAAAACAP3/AAAAAAEAAAADAP3/AAAAAAEAAAAEAP3/AAAAAAEAAAAFAP3/AAAAAAEAAAAGAP3/AAAAAAEAAAAHAP3/AAAAAAEAAAAIAP3/AAAAAAEAAAABAP7/AAAAAAEAAAACAP7/AAAAAAEAAAADAP7/AAAAAAEAAAAEAP7/AAAAAAEAAAAFAP7/AAAAAAEAAAAGAP7/AAAAAAEAAAAHAP7/AAAAAAEAAAAIAP7/AAAAAAEAAAABAP//AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP//AAAAAAEAAAAFAP//AAAAAAEAAAAGAP//AAAAAAEAAAAHAP//AAAAAAEAAAAIAP//AAAAAAEAAAA=")
+tile_set = SubResource("TileSet_i210l")
 
-[node name="Floor2" type="Polygon2D" parent="." unique_id=1798464034]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-120, -406, 120, -406, 120, -166, -120, -166)
+[node name="Bridge" type="TileMapLayer" parent="." unique_id=515681359]
+tile_map_data = PackedByteArray("AAAkAMr/AAACAAAAAAAlAMr/AAADAAAAAAAmAMr/AAACAAIAAAAnAMr/AAADAAIAAAAoAMr/AAAAAAIAAAAkAMv/AAACAAEAAAAlAMv/AAADAAEAAAAmAMv/AAACAAMAAAAnAMv/AAADAAMAAAAoAMv/AAAAAAIAAAAkAMz/AAACAAIAAAAlAMz/AAADAAIAAAAmAMz/AAABAAIAAAAnAMz/AAACAAIAAAAoAMz/AAADAAIAAAAkAM3/AAACAAMAAAAlAM3/AAADAAMAAAAmAM3/AAABAAMAAAAnAM3/AAACAAMAAAAoAM3/AAADAAMAAAAdAND/AAACAAIAAAAeAND/AAADAAIAAAAfAND/AAACAAIAAAAgAND/AAADAAIAAAAhAND/AAABAAIAAAAiAND/AAAAAAIAAAAjAND/AAACAAAAAAAkAND/AAADAAAAAAAlAND/AAAAAAIAAAAmAND/AAAAAAIAAAAnAND/AAACAAIAAAAoAND/AAADAAIAAAApAND/AAACAAIAAAAqAND/AAADAAIAAAArAND/AAACAAIAAAAsAND/AAADAAIAAAAtAND/AAAAAAIAAAAuAND/AAAAAAIAAAAdANH/AAACAAMAAAAeANH/AAADAAMAAAAfANH/AAACAAMAAAAgANH/AAADAAMAAAAhANH/AAABAAMAAAAiANH/AAABAAIAAAAjANH/AAACAAEAAAAkANH/AAADAAEAAAAlANH/AAABAAIAAAAmANH/AAABAAIAAAAnANH/AAACAAMAAAAoANH/AAADAAMAAAApANH/AAACAAMAAAAqANH/AAADAAMAAAArANH/AAACAAMAAAAsANH/AAADAAMAAAAtANH/AAACAAIAAAAuANH/AAADAAIAAAAdANL/AAAAAAIAAAAeANL/AAABAAIAAAAfANL/AAABAAIAAAAgANL/AAACAAIAAAAhANL/AAADAAIAAAAiANL/AAABAAMAAAAjANL/AAABAAIAAAAkANL/AAABAAIAAAAlANL/AAABAAMAAAAmANL/AAABAAMAAAAnANL/AAAAAAIAAAAoANL/AAAAAAIAAAApANL/AAACAAIAAAAqANL/AAADAAIAAAArANL/AAAAAAIAAAAsANL/AAABAAIAAAAtANL/AAACAAMAAAAuANL/AAADAAMAAAAdANP/AAABAAIAAAAeANP/AAABAAMAAAAfANP/AAABAAMAAAAgANP/AAACAAMAAAAhANP/AAADAAMAAAAiANP/AAABAAIAAAAjANP/AAABAAMAAAAkANP/AAABAAMAAAAlANP/AAACAAAAAAAmANP/AAADAAAAAAAnANP/AAAAAAIAAAAoANP/AAABAAIAAAApANP/AAACAAMAAAAqANP/AAADAAMAAAArANP/AAAAAAIAAAAsANP/AAABAAMAAAAtANP/AAAAAAIAAAAuANP/AAABAAIAAAAdANT/AAABAAMAAAAeANT/AAACAAIAAAAfANT/AAADAAIAAAAgANT/AAACAAIAAAAhANT/AAADAAIAAAAiANT/AAABAAMAAAAjANT/AAAAAAIAAAAkANT/AAABAAIAAAAlANT/AAACAAEAAAAmANT/AAADAAEAAAAnANT/AAABAAIAAAAoANT/AAABAAMAAAApANT/AAAAAAIAAAAqANT/AAACAAAAAAArANT/AAADAAAAAAAsANT/AAAAAAIAAAAtANT/AAABAAIAAAAuANT/AAABAAMAAAAdANX/AAABAAIAAAAeANX/AAACAAMAAAAfANX/AAADAAMAAAAgANX/AAACAAMAAAAhANX/AAADAAMAAAAiANX/AAACAAIAAAAjANX/AAADAAIAAAAkANX/AAABAAMAAAAlANX/AAABAAIAAAAmANX/AAABAAIAAAAnANX/AAABAAMAAAAoANX/AAACAAIAAAApANX/AAADAAIAAAAqANX/AAACAAEAAAArANX/AAADAAEAAAAsANX/AAAAAAIAAAAtANX/AAABAAMAAAAuANX/AAABAAIAAAAdANb/AAABAAMAAAAeANb/AAACAAIAAAAfANb/AAADAAIAAAAgANb/AAAAAAIAAAAhANb/AAABAAIAAAAiANb/AAACAAMAAAAjANb/AAADAAMAAAAkANb/AAAAAAIAAAAlANb/AAABAAMAAAAmANb/AAABAAMAAAAnANb/AAABAAIAAAAoANb/AAACAAMAAAApANb/AAADAAMAAAAqANb/AAABAAIAAAArANb/AAABAAIAAAAsANb/AAACAAIAAAAtANb/AAADAAIAAAAuANb/AAABAAMAAAAdANf/AAABAAIAAAAeANf/AAACAAMAAAAfANf/AAADAAMAAAAgANf/AAABAAIAAAAhANf/AAABAAMAAAAiANf/AAABAAIAAAAjANf/AAACAAIAAAAkANf/AAADAAIAAAAlANf/AAABAAIAAAAmANf/AAABAAIAAAAnANf/AAABAAMAAAAoANf/AAACAAIAAAApANf/AAADAAIAAAAqANf/AAABAAMAAAArANf/AAABAAMAAAAsANf/AAACAAMAAAAtANf/AAADAAMAAAAuANf/AAABAAIAAAAdANj/AAABAAMAAAAeANj/AAABAAIAAAAfANj/AAABAAIAAAAgANj/AAABAAMAAAAhANj/AAABAAIAAAAiANj/AAABAAMAAAAjANj/AAACAAMAAAAkANj/AAADAAMAAAAlANj/AAABAAMAAAAmANj/AAABAAMAAAAnANj/AAABAAIAAAAoANj/AAACAAMAAAApANj/AAADAAMAAAAqANj/AAACAAIAAAArANj/AAADAAIAAAAsANj/AAABAAIAAAAtANj/AAABAAIAAAAuANj/AAABAAMAAAAdANn/AAABAAIAAAAeANn/AAABAAMAAAAfANn/AAABAAMAAAAgANn/AAAAAAIAAAAhANn/AAABAAMAAAAiANn/AAACAAIAAAAjANn/AAADAAIAAAAkANn/AAABAAIAAAAlANn/AAABAAIAAAAmANn/AAABAAIAAAAnANn/AAABAAMAAAAoANn/AAACAAIAAAApANn/AAADAAIAAAAqANn/AAACAAMAAAArANn/AAADAAMAAAAsANn/AAABAAMAAAAtANn/AAABAAMAAAAuANn/AAABAAIAAAAdANr/AAABAAMAAAAeANr/AAAAAAIAAAAfANr/AAABAAIAAAAgANr/AAAAAAIAAAAhANr/AAAAAAIAAAAiANr/AAACAAMAAAAjANr/AAADAAMAAAAkANr/AAABAAMAAAAlANr/AAABAAMAAAAmANr/AAABAAMAAAAnANr/AAABAAIAAAAoANr/AAACAAMAAAApANr/AAADAAMAAAAqANr/AAABAAIAAAArANr/AAAAAAIAAAAsANr/AAAAAAIAAAAtANr/AAABAAIAAAAuANr/AAABAAMAAAAdANv/AAAAAAIAAAAeANv/AAAAAAIAAAAfANv/AAABAAMAAAAgANv/AAAAAAIAAAAhANv/AAAAAAIAAAAiANv/AAAAAAIAAAAjANv/AAAAAAIAAAAkANv/AAAAAAIAAAAlANv/AAAAAAIAAAAmANv/AAAAAAIAAAAnANv/AAABAAMAAAAoANv/AAAAAAIAAAApANv/AAAAAAIAAAAqANv/AAABAAMAAAArANv/AAAAAAIAAAAsANv/AAAAAAIAAAAtANv/AAABAAMAAAAuANv/AAAAAAIAAAAkAN7/AAABAAIAAAAlAN7/AAACAAIAAAAmAN7/AAADAAIAAAAkAN//AAABAAMAAAAlAN//AAACAAMAAAAmAN//AAADAAMAAAAkAOD/AAAAAAIAAAAlAOD/AAAAAAIAAAAmAOD/AAAAAAIAAAAkAOH/AAAAAAIAAAAlAOH/AAAAAAIAAAAmAOH/AAABAAIAAAD9/+L/AAACAAIAAAD+/+L/AAADAAIAAAD//+L/AAABAAIAAAAAAOL/AAABAAIAAAABAOL/AAABAAIAAAACAOL/AAAAAAIAAAADAOL/AAACAAIAAAAEAOL/AAADAAIAAAAFAOL/AAABAAIAAAAGAOL/AAABAAIAAAAHAOL/AAACAAAAAAAIAOL/AAADAAAAAAAJAOL/AAAAAAIAAAAKAOL/AAACAAIAAAALAOL/AAADAAIAAAAkAOL/AAACAAIAAAAlAOL/AAADAAIAAAAmAOL/AAABAAMAAAD9/+P/AAACAAMAAAD+/+P/AAADAAMAAAD//+P/AAABAAMAAAAAAOP/AAABAAMAAAABAOP/AAABAAMAAAACAOP/AAABAAIAAAADAOP/AAACAAMAAAAEAOP/AAADAAMAAAAFAOP/AAABAAMAAAAGAOP/AAABAAMAAAAHAOP/AAACAAEAAAAIAOP/AAADAAEAAAAJAOP/AAABAAIAAAAKAOP/AAACAAMAAAALAOP/AAADAAMAAAAgAOP/AAABAAAAAAAhAOP/AAABAAAAAAAkAOP/AAACAAMAAAAlAOP/AAADAAMAAAAmAOP/AAAAAAIAAAD9/+T/AAABAAIAAAD+/+T/AAAAAAIAAAD//+T/AAAAAAIAAAAAAOT/AAACAAIAAAABAOT/AAADAAIAAAACAOT/AAABAAMAAAADAOT/AAABAAIAAAAEAOT/AAACAAIAAAAFAOT/AAADAAIAAAAGAOT/AAACAAIAAAAHAOT/AAADAAIAAAAIAOT/AAABAAIAAAAJAOT/AAABAAMAAAAKAOT/AAABAAIAAAALAOT/AAABAAIAAAAOAOT/AAACAAIAAAAPAOT/AAADAAIAAAAQAOT/AAACAAAAAAARAOT/AAADAAAAAAASAOT/AAAAAAIAAAATAOT/AAACAAIAAAAUAOT/AAADAAIAAAAVAOT/AAABAAIAAAAYAOT/AAACAAAAAAAZAOT/AAADAAAAAAAgAOT/AAABAAEAAAAhAOT/AAABAAEAAAD9/+X/AAABAAMAAAD+/+X/AAACAAIAAAD//+X/AAADAAIAAAAAAOX/AAACAAMAAAABAOX/AAADAAMAAAACAOX/AAAAAAIAAAADAOX/AAABAAMAAAAEAOX/AAACAAMAAAAFAOX/AAADAAMAAAAGAOX/AAACAAMAAAAHAOX/AAADAAMAAAAIAOX/AAABAAMAAAAJAOX/AAABAAIAAAAKAOX/AAABAAMAAAALAOX/AAABAAMAAAAOAOX/AAACAAMAAAAPAOX/AAADAAMAAAAQAOX/AAACAAEAAAARAOX/AAADAAEAAAASAOX/AAABAAIAAAATAOX/AAACAAMAAAAUAOX/AAADAAMAAAAVAOX/AAABAAMAAAAYAOX/AAACAAEAAAAZAOX/AAADAAEAAAAgAOX/AAAAAAAAAAAhAOX/AAAAAAAAAAD9/+b/AAABAAIAAAD+/+b/AAACAAMAAAD//+b/AAADAAMAAAAAAOb/AAABAAIAAAABAOb/AAAAAAIAAAACAOb/AAAAAAIAAAADAOb/AAAAAAIAAAAEAOb/AAACAAIAAAAFAOb/AAADAAIAAAAGAOb/AAACAAAAAAAHAOb/AAADAAAAAAAIAOb/AAAAAAIAAAAJAOb/AAABAAMAAAAKAOb/AAACAAIAAAALAOb/AAADAAIAAAAOAOb/AAACAAIAAAAPAOb/AAADAAIAAAAQAOb/AAAAAAIAAAARAOb/AAABAAIAAAASAOb/AAABAAMAAAATAOb/AAACAAAAAAAUAOb/AAADAAAAAAAVAOb/AAABAAIAAAD9/+f/AAABAAMAAAD+/+f/AAACAAIAAAD//+f/AAADAAIAAAAAAOf/AAABAAMAAAABAOf/AAACAAIAAAACAOf/AAADAAIAAAADAOf/AAABAAIAAAAEAOf/AAACAAMAAAAFAOf/AAADAAMAAAAGAOf/AAACAAEAAAAHAOf/AAADAAEAAAAIAOf/AAACAAIAAAAJAOf/AAADAAIAAAAKAOf/AAACAAMAAAALAOf/AAADAAMAAAAOAOf/AAACAAMAAAAPAOf/AAADAAMAAAAQAOf/AAABAAIAAAARAOf/AAABAAMAAAASAOf/AAABAAIAAAATAOf/AAACAAEAAAAUAOf/AAADAAEAAAAVAOf/AAABAAMAAAAcAOf/AAACAAAAAAAdAOf/AAADAAAAAAD9/+j/AAABAAIAAAD+/+j/AAACAAMAAAD//+j/AAADAAMAAAAAAOj/AAABAAIAAAABAOj/AAACAAMAAAACAOj/AAADAAMAAAADAOj/AAABAAMAAAAEAOj/AAAAAAIAAAAFAOj/AAABAAIAAAAGAOj/AAABAAIAAAAHAOj/AAABAAIAAAAIAOj/AAACAAMAAAAJAOj/AAADAAMAAAAKAOj/AAABAAIAAAALAOj/AAABAAIAAAAOAOj/AAACAAIAAAAPAOj/AAADAAIAAAAQAOj/AAABAAMAAAARAOj/AAAAAAIAAAASAOj/AAABAAMAAAATAOj/AAAAAAIAAAAUAOj/AAABAAIAAAAVAOj/AAABAAIAAAAcAOj/AAACAAEAAAAdAOj/AAADAAEAAAD9/+n/AAABAAMAAAD+/+n/AAAAAAIAAAD//+n/AAABAAIAAAAAAOn/AAABAAMAAAABAOn/AAAAAAIAAAACAOn/AAABAAIAAAADAOn/AAACAAIAAAAEAOn/AAADAAIAAAAFAOn/AAABAAMAAAAGAOn/AAABAAMAAAAHAOn/AAABAAMAAAAIAOn/AAACAAIAAAAJAOn/AAADAAIAAAAKAOn/AAABAAMAAAALAOn/AAABAAMAAAAOAOn/AAACAAMAAAAPAOn/AAADAAMAAAAQAOn/AAAAAAIAAAARAOn/AAAAAAIAAAASAOn/AAAAAAIAAAATAOn/AAAAAAIAAAAUAOn/AAABAAMAAAAVAOn/AAABAAMAAAD9/+r/AAACAAIAAAD+/+r/AAADAAIAAAD//+r/AAABAAMAAAAAAOr/AAACAAIAAAABAOr/AAADAAIAAAACAOr/AAABAAMAAAADAOr/AAACAAMAAAAEAOr/AAADAAMAAAAFAOr/AAACAAIAAAAGAOr/AAADAAIAAAAHAOr/AAABAAIAAAAIAOr/AAACAAMAAAAJAOr/AAADAAMAAAAKAOr/AAACAAIAAAALAOr/AAADAAIAAAD9/+v/AAACAAMAAAD+/+v/AAADAAMAAAD//+v/AAAAAAIAAAAAAOv/AAACAAMAAAABAOv/AAADAAMAAAACAOv/AAAAAAIAAAADAOv/AAAAAAIAAAAEAOv/AAAAAAIAAAAFAOv/AAACAAMAAAAGAOv/AAADAAMAAAAHAOv/AAABAAMAAAAIAOv/AAAAAAIAAAAJAOv/AAAAAAIAAAAKAOv/AAACAAMAAAALAOv/AAADAAMAAAABAO7/AAACAAIAAAACAO7/AAADAAIAAAADAO7/AAABAAIAAAAEAO7/AAACAAIAAAAFAO7/AAADAAIAAAAGAO7/AAABAAIAAAABAO//AAACAAMAAAACAO//AAADAAMAAAADAO//AAABAAMAAAAEAO//AAACAAMAAAAFAO//AAADAAMAAAAGAO//AAABAAMAAAABAPD/AAABAAIAAAACAPD/AAACAAIAAAADAPD/AAADAAIAAAAEAPD/AAABAAIAAAAFAPD/AAAAAAIAAAAGAPD/AAABAAIAAAABAPH/AAABAAMAAAACAPH/AAACAAMAAAADAPH/AAADAAMAAAAEAPH/AAABAAMAAAAFAPH/AAABAAIAAAAGAPH/AAABAAMAAAABAPL/AAAAAAIAAAACAPL/AAAAAAIAAAADAPL/AAAAAAIAAAAEAPL/AAAAAAIAAAAFAPL/AAABAAMAAAAGAPL/AAAAAAIAAAADAPT/AAABAAAAAAAEAPT/AAABAAAAAAADAPX/AAABAAEAAAAEAPX/AAABAAEAAAADAPb/AAABAAAAAAAEAPb/AAABAAAAAAADAPf/AAABAAEAAAAEAPf/AAABAAEAAAAAAPn/AAACAAIAAAABAPn/AAADAAIAAAACAPn/AAABAAIAAAADAPn/AAACAAIAAAAEAPn/AAADAAIAAAAFAPn/AAACAAIAAAAGAPn/AAADAAIAAAAHAPn/AAABAAIAAAAIAPn/AAABAAIAAAAAAPr/AAACAAMAAAABAPr/AAADAAMAAAACAPr/AAABAAMAAAADAPr/AAACAAMAAAAEAPr/AAADAAMAAAAFAPr/AAACAAMAAAAGAPr/AAADAAMAAAAHAPr/AAABAAMAAAAIAPr/AAABAAMAAAAAAPv/AAACAAIAAAABAPv/AAADAAIAAAACAPv/AAACAAIAAAADAPv/AAADAAIAAAAEAPv/AAAAAAIAAAAFAPv/AAACAAIAAAAGAPv/AAADAAIAAAAHAPv/AAABAAIAAAAIAPv/AAAAAAIAAAAAAPz/AAACAAMAAAABAPz/AAADAAMAAAACAPz/AAACAAMAAAADAPz/AAADAAMAAAAEAPz/AAABAAIAAAAFAPz/AAACAAMAAAAGAPz/AAADAAMAAAAHAPz/AAABAAMAAAAIAPz/AAABAAIAAAAAAP3/AAAAAAIAAAABAP3/AAACAAAAAAACAP3/AAADAAAAAAADAP3/AAABAAIAAAAEAP3/AAABAAMAAAAFAP3/AAACAAIAAAAGAP3/AAADAAIAAAAHAP3/AAABAAIAAAAIAP3/AAABAAMAAAAAAP7/AAAAAAIAAAABAP7/AAACAAEAAAACAP7/AAADAAEAAAADAP7/AAABAAMAAAAEAP7/AAABAAIAAAAFAP7/AAACAAMAAAAGAP7/AAADAAMAAAAHAP7/AAABAAMAAAAIAP7/AAABAAIAAAAAAP//AAAAAAIAAAABAP//AAAAAAIAAAACAP//AAAAAAIAAAADAP//AAAAAAIAAAAEAP//AAABAAMAAAAFAP//AAAAAAIAAAAGAP//AAAAAAIAAAAHAP//AAAAAAIAAAAIAP//AAABAAMAAAA=")
+tile_set = SubResource("TileSet_i210l")
+script = ExtResource("bridge")
 
-[node name="Floor3" type="Polygon2D" parent="." unique_id=1005222406]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-120, -612, 120, -612, 120, -422, -120, -422)
+[node name="Checkpoint1" parent="." unique_id=261601271 instance=ExtResource("checkpoint")]
+position = Vector2(64, -248)
 
-[node name="Floor4" type="Polygon2D" parent="." unique_id=2118351070]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-160, -878, 160, -878, 160, -628, -160, -628)
+[node name="ArenaBarrier" parent="." unique_id=2097953949 instance=ExtResource("fire")]
+material = SubResource("CanvasItemMaterial_np2pn")
+position = Vector2(72, -400)
 
-[node name="Floor5" type="Polygon2D" parent="." unique_id=147665411]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-140, -1204, 140, -1204, 140, -894, -140, -894)
+[node name="Arena" parent="." unique_id=888673803 node_paths=PackedStringArray("barriers") instance=ExtResource("arena")]
+position = Vector2(72, -400)
+size = Vector2(192, 112)
+barriers = [NodePath("../ArenaBarrier")]
 
-[node name="Floor6" type="Polygon2D" parent="." unique_id=643523243]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-100, -1330, 100, -1330, 100, -1220, -100, -1220)
+[node name="Wave1" type="Node2D" parent="Arena" unique_id=1438933158]
 
-[node name="Floor7" type="Polygon2D" parent="." unique_id=28452597]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-160, -1606, 160, -1606, 160, -1346, -160, -1346)
-
-[node name="Floor8" type="Polygon2D" parent="." unique_id=1947349103]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-100, -1752, 100, -1752, 100, -1622, -100, -1622)
-
-[node name="Floor9" type="Polygon2D" parent="." unique_id=1104323703]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -166, 32, -166, 32, -150, -32, -150)
-
-[node name="Floor10" type="Polygon2D" parent="." unique_id=883569549]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -422, 32, -422, 32, -406, -32, -406)
-
-[node name="Floor11" type="Polygon2D" parent="." unique_id=861040192]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -628, 32, -628, 32, -612, -32, -612)
-
-[node name="Floor12" type="Polygon2D" parent="." unique_id=349595425]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -894, 32, -894, 32, -878, -32, -878)
-
-[node name="Floor13" type="Polygon2D" parent="." unique_id=1207136518]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -1220, 32, -1220, 32, -1204, -32, -1204)
-
-[node name="Floor14" type="Polygon2D" parent="." unique_id=1215338606]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -1346, 32, -1346, 32, -1330, -32, -1330)
-
-[node name="Floor15" type="Polygon2D" parent="." unique_id=1799043636]
-color = Color(0.29, 0.16, 0.16, 1)
-polygon = PackedVector2Array(-32, -1622, 32, -1622, 32, -1606, -32, -1606)
-
-[node name="Edge1" parent="." unique_id=1432388517 instance=ExtResource("wall")]
-position = Vector2(0, 8)
-size = Vector2(272, 16)
-
-[node name="Side1" parent="." unique_id=1456751992 instance=ExtResource("wall")]
-position = Vector2(-128, -75)
-size = Vector2(16, 150)
-
-[node name="Side2" parent="." unique_id=1907595431 instance=ExtResource("wall")]
-position = Vector2(128, -75)
-size = Vector2(16, 150)
-
-[node name="Side3" parent="." unique_id=467450357 instance=ExtResource("wall")]
-position = Vector2(-128, -286)
-size = Vector2(16, 240)
-
-[node name="Side4" parent="." unique_id=991496030 instance=ExtResource("wall")]
-position = Vector2(128, -286)
-size = Vector2(16, 240)
-
-[node name="Wall1" parent="." unique_id=78327592 instance=ExtResource("wall")]
-position = Vector2(-50, -226)
-size = Vector2(140, 16)
-
-[node name="Wall2" parent="." unique_id=802646425 instance=ExtResource("wall")]
-position = Vector2(50, -296)
-size = Vector2(140, 16)
-
-[node name="Hole1" parent="." unique_id=1057330214 instance=ExtResource("hole")]
-position = Vector2(0, -356)
-size = Vector2(240, 32)
-
-[node name="Side5" parent="." unique_id=1459204074 instance=ExtResource("wall")]
-position = Vector2(-128, -517)
-size = Vector2(16, 190)
-
-[node name="Side6" parent="." unique_id=1477475440 instance=ExtResource("wall")]
-position = Vector2(128, -517)
-size = Vector2(16, 190)
-
-[node name="Hole2" parent="." unique_id=1045928226 instance=ExtResource("hole")]
-position = Vector2(0, -472)
-size = Vector2(240, 40)
-
-[node name="Spikes1" parent="." unique_id=1672274432 instance=ExtResource("spikes")]
-position = Vector2(0, -547)
-size = Vector2(150, 36)
-
-[node name="Runner1" parent="." unique_id=599438063 instance=ExtResource("runner")]
-position = Vector2(-70, -582)
-revive_time = 0.0
-
-[node name="Checkpoint1" parent="." unique_id=550994364 instance=ExtResource("checkpoint")]
-position = Vector2(0, -597)
-
-[node name="Side7" parent="." unique_id=952741217 instance=ExtResource("wall")]
-position = Vector2(-168, -753)
-size = Vector2(16, 250)
-
-[node name="Side8" parent="." unique_id=1845606917 instance=ExtResource("wall")]
-position = Vector2(168, -753)
-size = Vector2(16, 250)
-
-[node name="Wall3" parent="." unique_id=1633611179 instance=ExtResource("wall")]
-position = Vector2(-80, -748)
-size = Vector2(16, 48)
-
-[node name="Wall4" parent="." unique_id=1478593328 instance=ExtResource("wall")]
-position = Vector2(80, -748)
-size = Vector2(16, 48)
-
-[node name="Gate1" parent="." unique_id=1103895085 instance=ExtResource("gate")]
-position = Vector2(0, -620)
-size = Vector2(64, 16)
-
-[node name="Gate2" parent="." unique_id=806691604 instance=ExtResource("gate")]
-position = Vector2(0, -886)
-size = Vector2(64, 16)
-
-[node name="Arena" parent="." unique_id=1784019397 node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
-position = Vector2(0, -753)
-size = Vector2(272, 202)
-entry_gates = [NodePath("../Gate1")]
-exit_gates = [NodePath("../Gate2")]
-
-[node name="Wave1" type="Node2D" parent="Arena" unique_id=1603559475]
-position = Vector2(0, 753)
-
-[node name="Runner1" parent="Arena/Wave1" unique_id=1471039009 instance=ExtResource("runner")]
-position = Vector2(-100, -828)
+[node name="Runner1" parent="Arena/Wave1" unique_id=1149400345 instance=ExtResource("runner")]
+position = Vector2(-70, -30)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Runner2" parent="Arena/Wave1" unique_id=1395773008 instance=ExtResource("runner")]
-position = Vector2(100, -828)
+[node name="Runner2" parent="Arena/Wave1" unique_id=1795015650 instance=ExtResource("runner")]
+position = Vector2(70, -30)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Shooter3" parent="Arena/Wave1" unique_id=1804750449 instance=ExtResource("shooter")]
-position = Vector2(0, -848)
+[node name="Shooter3" parent="Arena/Wave1" unique_id=1141359354 instance=ExtResource("shooter")]
+position = Vector2(0, -55)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Wave2" type="Node2D" parent="Arena" unique_id=1111879677]
-position = Vector2(0, 753)
+[node name="Wave2" type="Node2D" parent="Arena" unique_id=4721412]
 
-[node name="Runner1" parent="Arena/Wave2" unique_id=1338691516 instance=ExtResource("runner")]
-position = Vector2(-100, -688)
+[node name="Runner1" parent="Arena/Wave2" unique_id=190131960 instance=ExtResource("runner")]
+position = Vector2(-85, 10)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Shield2" parent="Arena/Wave2" unique_id=1749132451 instance=ExtResource("shield")]
-position = Vector2(0, -808)
+[node name="Shield2" parent="Arena/Wave2" unique_id=78136257 instance=ExtResource("shield")]
+position = Vector2(0, -40)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Shooter3" parent="Arena/Wave2" unique_id=1157861042 instance=ExtResource("shooter")]
-position = Vector2(110, -838)
+[node name="Shooter3" parent="Arena/Wave2" unique_id=118641134 instance=ExtResource("shooter")]
+position = Vector2(90, -50)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Flyer4" parent="Arena/Wave2" unique_id=774192076 instance=ExtResource("flyer")]
-position = Vector2(-60, -838)
+[node name="Flyer4" parent="Arena/Wave2" unique_id=696538676 instance=ExtResource("flyer")]
+position = Vector2(-50, -50)
 detection_range = 600.0
 revive_time = 0.0
 
-[node name="Side9" parent="." unique_id=372381924 instance=ExtResource("wall")]
-position = Vector2(-148, -1049)
-size = Vector2(16, 310)
+[node name="Checkpoint2" parent="." unique_id=1093009926 instance=ExtResource("checkpoint")]
+position = Vector2(288, -400)
 
-[node name="Side10" parent="." unique_id=1385238927 instance=ExtResource("wall")]
-position = Vector2(148, -1049)
-size = Vector2(16, 310)
-
-[node name="Hole3" parent="." unique_id=1187777801 instance=ExtResource("hole")]
-position = Vector2(-80, -989)
-size = Vector2(120, 110)
-
-[node name="Hole4" parent="." unique_id=1555991766 instance=ExtResource("hole")]
-position = Vector2(80, -989)
-size = Vector2(120, 110)
-
-[node name="Spikes2" parent="." unique_id=528112046 instance=ExtResource("spikes")]
-position = Vector2(0, -989)
-size = Vector2(40, 20)
-
-[node name="Flyer1" parent="." unique_id=1571245410 instance=ExtResource("flyer")]
-position = Vector2(-80, -994)
+[node name="Flyer1" parent="." unique_id=1405496544 instance=ExtResource("flyer")]
+position = Vector2(440, -440)
 revive_time = 0.0
 
-[node name="Flyer2" parent="." unique_id=2139485197 instance=ExtResource("flyer")]
-position = Vector2(80, -994)
+[node name="Flyer2" parent="." unique_id=989667978 instance=ExtResource("flyer")]
+position = Vector2(560, -500)
 revive_time = 0.0
-
-[node name="Shooter1" parent="." unique_id=1258710683 instance=ExtResource("shooter")]
-position = Vector2(-90, -1074)
-revive_time = 0.0
-
-[node name="Hole5" parent="." unique_id=2083539578 instance=ExtResource("hole")]
-position = Vector2(0, -1109)
-size = Vector2(280, 48)
-
-[node name="Shooter2" parent="." unique_id=1580250318 instance=ExtResource("shooter")]
-position = Vector2(90, -1169)
-revive_time = 0.0
-
-[node name="Runner2" parent="." unique_id=1965308121 instance=ExtResource("runner")]
-position = Vector2(-60, -1174)
-revive_time = 0.0
-
-[node name="Side11" parent="." unique_id=978191285 instance=ExtResource("wall")]
-position = Vector2(-108, -1275)
-size = Vector2(16, 110)
-
-[node name="Side12" parent="." unique_id=1896802785 instance=ExtResource("wall")]
-position = Vector2(108, -1275)
-size = Vector2(16, 110)
-
-[node name="Checkpoint2" parent="." unique_id=1317107267 instance=ExtResource("checkpoint")]
-position = Vector2(0, -1270)
 
 [node name="Dialogue1" type="Node2D" parent="." unique_id=1420137088]
-position = Vector2(0, -1300)
+position = Vector2(600, -480)
 script = ExtResource("dialogue")
 dialogue_id = "fase1_boss"
-size = Vector2(200, 28)
+size = Vector2(48, 32)
 story_only = true
 
-[node name="Side13" parent="." unique_id=194603463 instance=ExtResource("wall")]
-position = Vector2(-168, -1476)
-size = Vector2(16, 260)
+[node name="BossBarrier" parent="." unique_id=1352595136 instance=ExtResource("fire")]
+material = SubResource("CanvasItemMaterial_v6ha0")
+position = Vector2(608, -672)
+size = Vector2(288, 192)
 
-[node name="Side14" parent="." unique_id=1330849356 instance=ExtResource("wall")]
-position = Vector2(168, -1476)
-size = Vector2(16, 260)
-
-[node name="Gate3" parent="." unique_id=233106330 instance=ExtResource("gate")]
-position = Vector2(0, -1338)
-size = Vector2(64, 16)
-
-[node name="Gate4" parent="." unique_id=1404990580 instance=ExtResource("gate")]
-position = Vector2(0, -1614)
-size = Vector2(64, 16)
-
-[node name="BossArena" parent="." unique_id=1039827364 node_paths=PackedStringArray("entry_gates", "exit_gates") instance=ExtResource("arena")]
-position = Vector2(0, -1476)
-size = Vector2(272, 212)
-entry_gates = [NodePath("../Gate3")]
-exit_gates = [NodePath("../Gate4")]
+[node name="BossArena" parent="." unique_id=695628389 node_paths=PackedStringArray("barriers") instance=ExtResource("arena")]
+position = Vector2(608, -672)
+size = Vector2(240, 144)
+barriers = [NodePath("../BossBarrier")]
 spawn_stun = 1.2
 instant_retry = true
-retry_offset = Vector2(0, 90)
+retry_offset = Vector2(0, 60)
 
-[node name="Wave1" type="Node2D" parent="BossArena" unique_id=1304205257]
-position = Vector2(0, 1476)
+[node name="Wave1" type="Node2D" parent="BossArena" unique_id=1651289562]
 
-[node name="Boss" parent="BossArena/Wave1" unique_id=1817767979 instance=ExtResource("ram")]
-position = Vector2(0, -1528)
-arena_rect = Rect2(-160, -1606, 320, 260)
+[node name="Boss" parent="BossArena/Wave1" unique_id=1331774552 instance=ExtResource("ram")]
+position = Vector2(0, -40)
+arena_rect = Rect2(464, -768, 288, 192)
 boss_name = "BODE"
 
-[node name="Pillar1" parent="." unique_id=663138398 instance=ExtResource("pillar")]
-position = Vector2(-89.6, -1507.2)
+[node name="Pillar1" parent="." unique_id=1226293502 instance=ExtResource("pillar")]
+position = Vector2(518, -703)
 
-[node name="Pillar2" parent="." unique_id=361107653 instance=ExtResource("pillar")]
-position = Vector2(89.6, -1507.2)
+[node name="Pillar2" parent="." unique_id=1871325978 instance=ExtResource("pillar")]
+position = Vector2(698, -703)
 
-[node name="Pillar3" parent="." unique_id=581245269 instance=ExtResource("pillar")]
-position = Vector2(0, -1424)
-
-[node name="Side15" parent="." unique_id=86276456 instance=ExtResource("wall")]
-position = Vector2(-108, -1687)
-size = Vector2(16, 130)
-
-[node name="Side16" parent="." unique_id=630771712 instance=ExtResource("wall")]
-position = Vector2(108, -1687)
-size = Vector2(16, 130)
+[node name="Pillar3" parent="." unique_id=645999672 instance=ExtResource("pillar")]
+position = Vector2(608, -620)
 
 [node name="Exit" type="Node2D" parent="." unique_id=963292013]
-position = Vector2(0, -1692)
+position = Vector2(616, -832)
 script = ExtResource("exit")
 
-[node name="Edge2" parent="." unique_id=1301741375 instance=ExtResource("wall")]
-position = Vector2(-84, -158)
-size = Vector2(104, 16)
-
-[node name="Edge3" parent="." unique_id=1142888731 instance=ExtResource("wall")]
-position = Vector2(84, -158)
-size = Vector2(104, 16)
-
-[node name="Edge4" parent="." unique_id=85048221 instance=ExtResource("wall")]
-position = Vector2(-84, -414)
-size = Vector2(104, 16)
-
-[node name="Edge5" parent="." unique_id=484558496 instance=ExtResource("wall")]
-position = Vector2(84, -414)
-size = Vector2(104, 16)
-
-[node name="Edge6" parent="." unique_id=2100905452 instance=ExtResource("wall")]
-position = Vector2(-104, -620)
-size = Vector2(144, 16)
-
-[node name="Edge7" parent="." unique_id=149452876 instance=ExtResource("wall")]
-position = Vector2(104, -620)
-size = Vector2(144, 16)
-
-[node name="Edge8" parent="." unique_id=1069458950 instance=ExtResource("wall")]
-position = Vector2(-104, -886)
-size = Vector2(144, 16)
-
-[node name="Edge9" parent="." unique_id=543922204 instance=ExtResource("wall")]
-position = Vector2(104, -886)
-size = Vector2(144, 16)
-
-[node name="Edge10" parent="." unique_id=289561663 instance=ExtResource("wall")]
-position = Vector2(-94, -1212)
-size = Vector2(124, 16)
-
-[node name="Edge11" parent="." unique_id=762806267 instance=ExtResource("wall")]
-position = Vector2(94, -1212)
-size = Vector2(124, 16)
-
-[node name="Edge12" parent="." unique_id=545362370 instance=ExtResource("wall")]
-position = Vector2(-104, -1338)
-size = Vector2(144, 16)
-
-[node name="Edge13" parent="." unique_id=1019421316 instance=ExtResource("wall")]
-position = Vector2(104, -1338)
-size = Vector2(144, 16)
-
-[node name="Edge14" parent="." unique_id=345029366 instance=ExtResource("wall")]
-position = Vector2(-104, -1614)
-size = Vector2(144, 16)
-
-[node name="Edge15" parent="." unique_id=2109360734 instance=ExtResource("wall")]
-position = Vector2(104, -1614)
-size = Vector2(144, 16)
-
-[node name="Edge16" parent="." unique_id=2068087498 instance=ExtResource("wall")]
-position = Vector2(0, -1760)
-size = Vector2(232, 16)
-
-[node name="Plants" type="Node2D" parent="." unique_id=1434171340]
-script = ExtResource("plants")
-seed_value = 21
-
 [node name="Player" parent="." unique_id=1616120893 instance=ExtResource("player")]
-position = Vector2(0, -40)
+position = Vector2(72, -48)
 
 [node name="Stats" type="Node" parent="." unique_id=2083750943]
 script = ExtResource("stats")

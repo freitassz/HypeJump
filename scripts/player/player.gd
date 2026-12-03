@@ -517,7 +517,12 @@ func _try_wall_grab(incoming: Vector2) -> bool:
 	if incoming.length() < wall_grab_min_speed:
 		return false
 	for i in get_slide_collision_count():
-		var normal := get_slide_collision(i).get_normal()
+		var collision := get_slide_collision(i)
+		# Barreiras de fogo empurram, mas não dá para se agarrar nelas.
+		var collider := collision.get_collider() as Node
+		if collider and collider.is_in_group("no_wall_grab"):
+			continue
+		var normal := collision.get_normal()
 		if state == State.AIR and (normal.dot(_released_normal) > 0.9 or _jump_walls.has(normal.round())):
 			continue
 		if incoming.normalized().dot(-normal) >= wall_grab_alignment:
@@ -734,6 +739,8 @@ func get_spikes_at(point: Vector2) -> Spikes:
 
 
 func is_over_hole(point: Vector2) -> bool:
+	if BridgeFloor.is_void(point):
+		return true
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = point
 	query.collision_mask = HOLE_MASK

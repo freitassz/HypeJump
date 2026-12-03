@@ -19,6 +19,8 @@ enum State { IDLE, FIGHTING, CLEARED }
 @export var entry_gates: Array[Gate] = []
 ## Portões fechados até a arena ser limpa.
 @export var exit_gates: Array[Gate] = []
+## Barreiras de fogo acesas só durante a luta (prendem o player na arena).
+@export var barriers: Array[FireBarrier] = []
 ## Pausa entre uma onda e a próxima.
 @export var wave_delay: float = 0.8
 ## Tempo em que o inimigo recém-chegado fica parado.
@@ -75,6 +77,7 @@ func _start() -> void:
 	state = State.FIGHTING
 	_set_gates(entry_gates, true)
 	_set_gates(exit_gates, true)
+	_set_barriers(true)
 	_wave = -1
 	_wave_wait = 0.0
 	started.emit()
@@ -104,6 +107,7 @@ func _clear() -> void:
 	state = State.CLEARED
 	_set_gates(entry_gates, false)
 	_set_gates(exit_gates, false)
+	_set_barriers(false)
 	_remove_projectiles()
 	cleared.emit()
 
@@ -112,6 +116,7 @@ func _reset() -> void:
 	state = State.IDLE
 	_set_gates(entry_gates, false)
 	_set_gates(exit_gates, true)
+	_set_barriers(false)
 	for wave in _waves:
 		for enemy: Enemy in wave:
 			enemy.make_dormant()
@@ -132,6 +137,12 @@ func _set_gates(gates: Array[Gate], closed: bool) -> void:
 	for gate in gates:
 		if gate:
 			gate.closed = closed
+
+
+func _set_barriers(on: bool) -> void:
+	for barrier in barriers:
+		if barrier:
+			barrier.active = on
 
 
 func _remove_projectiles() -> void:

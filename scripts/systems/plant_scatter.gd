@@ -34,8 +34,11 @@ func _scatter() -> void:
 	for child in level.get_children():
 		if child is Polygon2D and child.name.begins_with("Floor"):
 			floors.append(_bounds(child))
+		elif child is BridgeFloor:
+			floors.append_array(child.get_floor_rects())
 		# A arena é só uma área de gatilho: o mato pode crescer dentro dela.
-		elif child is Node2D and not child is ArenaZone and child.get("size") is Vector2:
+		elif (child is Node2D and not child is ArenaZone and not child is FireBarrier
+				and child.get("size") is Vector2):
 			var box: Vector2 = child.get("size")
 			avoid.append(Rect2(child.position - box * 0.5, box).grow(avoid_margin))
 	var points: Array[Vector2] = []

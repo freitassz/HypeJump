@@ -303,6 +303,8 @@ func _hole_ahead(direction: Vector2, distance: float) -> bool:
 
 
 func is_over_hole(point: Vector2) -> bool:
+	if BridgeFloor.is_void(point):
+		return true
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = point
 	query.collision_mask = HOLE_MASK

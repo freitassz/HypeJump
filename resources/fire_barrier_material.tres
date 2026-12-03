@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d3gb8ulmne4lt"]
+
+[ext_resource type="Shader" uid="uid://bwgk6tdrbcoth" path="res://resources/fire_barrier.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/side_mode = 0
+shader_parameter/base_line = 0.0
+shader_parameter/span = Vector2(0, 100)
+shader_parameter/power = 1.0
+shader_parameter/focus = 50.0
+shader_parameter/proximity = 0.0
+shader_parameter/idle_height = 7.0
+shader_parameter/rise_height = 46.0
+shader_parameter/rise_spread = 46.0
+shader_parameter/column_ratio = 0.2
+shader_parameter/glow_length = 14.0
+shader_parameter/glow_strength = 0.45
+shader_parameter/pixel_size = 2.0
+shader_parameter/anim_fps = 14.0
+shader_parameter/rise_speed = 70.0
+shader_parameter/noise_scale = 11.0
+shader_parameter/flicker = 0.75
+shader_parameter/color_ember = Color(0.55, 0.06, 0.03, 1)
+shader_parameter/color_flame = Color(1, 0.32, 0.05, 1)
+shader_parameter/color_bright = Color(1, 0.68, 0.16, 1)
+shader_parameter/color_core = Color(1, 0.95, 0.72, 1)
+shader_parameter/emission = 1.0
